@@ -1,0 +1,49 @@
+{
+  "mock": true,
+  "n_cases": 641,
+  "threshold": 0.05,
+  "seed": 0,
+  "methods": {
+    "causaltwin": {
+      "success_rate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "avg_cost": 3.30
+    },
+    "corr_top": {
+      "success_rate": 0.995,
+      "ci_low": 0.989,
+      "ci_high": 1.0,
+      "avg_cost": 2.29
+    },
+    "ml_recourse": {
+      "success_rate": 0.056,
+      "ci_low": 0.039,
+      "ci_high": 0.075,
+      "avg_cost": 0.03
+    }
+  },
+  "example_fix": {
+    "best": {
+      "actions": [
+        {"variable": "speed", "pct": -30.0, "label": "lower speed by 30% (-527.8 rpm)", "cost": 2.64},
+        {"variable": "valve", "pct": -30.0, "label": "lower valve by 30% (-19.6 %)", "cost": 0.98}
+      ],
+      "cost": 3.62,
+      "p_fail": 0.00003
+    },
+    "p_fail_before": 0.061,
+    "threshold": 0.05,
+    "message": "lower speed by 30% (-527.8 rpm), lower valve by 30% (-19.6 %): P(fail) 0.061 -> 0.0000 (cost 3.62).",
+    "sentence": "Lowering speed by 30% and valve by 30% prevents the failure: P(fail) drops from 0.061 to 0.000. Changing fan_rpm: no effect (it is a controllable decoy, not a cause of failure).",
+    "agreement": 1.0,
+    "identifiable": true,
+    "reason": "Backdoor criterion satisfied on the learned graph; speed and valve are ancestors of failure, no hidden confounders in the synthetic machine."
+  },
+  "per_lever_effect": {
+    "speed": -0.060,
+    "valve": -0.045,
+    "fan_rpm": 0.0
+  },
+  "note": "MOCK DATA - replace with results/synth_fix.json from scripts/run_synth.py"
+}

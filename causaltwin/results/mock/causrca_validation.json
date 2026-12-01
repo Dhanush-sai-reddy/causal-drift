@@ -1,0 +1,31 @@
+{
+  "mock": true,
+  "subsystem": "hydraulics",
+  "seed": 0,
+  "interventional_auroc": 0.83,
+  "brier": 0.12,
+  "n_fault_runs": 19,
+  "map_at_3": 0.77,
+  "oracle_fix_success": {
+    "causaltwin": 0.85,
+    "rf_baseline": 0.6,
+    "mi_baseline": 0.5,
+    "note": "semi-synthetic: expert graph as ground truth; parents outside subsystem are hidden confounders"
+  },
+  "fixes": [
+    {
+      "levers": [{"var": "Hyd_Pump_Ok", "change": "flip to False"}],
+      "cost": 1.0,
+      "p_before": 0.62,
+      "p_after": 0.04,
+      "agreement": 0.9,
+      "identifiable": true,
+      "reason": "Backdoor criterion satisfied on expert graph.",
+      "sentence": "Setting Hyd_Pump_Ok=False prevents the alarm: P(alarm) 0.62 -> 0.04."
+    }
+  ],
+  "notes": [
+    "MOCK DATA - replace with results/causrca_validation.json from scripts/eval_real.py",
+    "Learned graph on steady-state real_op scored directed F1 0.0 (GATE B not met); oracle validation uses the expert graph."
+  ]
+}
