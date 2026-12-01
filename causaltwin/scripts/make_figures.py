@@ -70,6 +70,39 @@ def _style(ax: plt.Axes) -> None:
     ax.tick_params(colors=MUTED, labelsize=9)
 
 
+def _layered_layout(nodes: list[str], edges: list[tuple[str, str]]) -> dict:
+    """Layered (longest-path) layout for a DAG.
+
+    Causes sit at the top, the failure node at the bottom, and nodes inside a
+    layer are spread horizontally. Far more readable than a spring layout for a
+    causal graph, and identical for the true and learned panels because both
+    are laid out from the SAME edge set.
+    """
+    g = nx.DiGraph()
+    g.add_nodes_from(nodes)
+    g.add_edges_from(edges)
+
+    layer: dict[str, int] = {}
+    for n in nx.topological_sort(g):
+        parents = list(g.predecessors(n))
+        layer[n] = 0 if not parents else 1 + max(layer[p] for p in parents)
+
+    by_layer: dict[int, list[str]] = {}
+    for n in nodes:
+        by_layer.setdefault(layer[n], []).append(n)
+
+    pos: dict[str, tuple[float, float]] = {}
+    n_layers = max(by_layer) if by_layer else 0
+    for lv in range(n_layers + 1):
+        group = sorted(by_layer.get(lv, []))
+        k = len(group)
+        for i, n in enumerate(group):
+            x = 0.0 if k == 1 else -1.0 + 2.0 * i / (k - 1)
+            y = 1.0 - (lv / n_layers if n_layers else 0.0)
+            pos[n] = (x, y)
+    return pos
+
+
 # ------------------------------------------------------- 1. learned vs true graph
 def figure_graph() -> None:
     """Synthetic learned DAG over the true DAG, edge width = bootstrap confidence."""
@@ -86,7 +119,12 @@ def figure_graph() -> None:
     truth_set = set(truth)
     learned_set = set(learned)
 
-    fig, axes = plt.subplots(1, 2, figsize=(13.5, 6.2))
+    # ONE shared layered layout, computed from the union of both graphs, so the
+    # two panels are visually comparable edge by edge.
+    union_edges = sorted(set(truth) | set(learned))
+    pos = _layered_layout(nodes, union_edges)
+
+    fig, axes = plt.subplots(1, 2, figsize=(14.5, 8.0))
     for ax, edges, title in (
         (axes[0], truth, "True SCM (we wrote it)"),
         (axes[1], learned, "Learned by CausalTwin"),
@@ -94,21 +132,20 @@ def figure_graph() -> None:
         g = nx.DiGraph()
         g.add_nodes_from(nodes)
         g.add_edges_from(edges)
-        pos = nx.spring_layout(g, seed=0, k=1.1)
         if title.startswith("Learned"):
             for u, v in edges:
                 c = conf.get(f"{u}->{v}", 0.5)
                 nx.draw_networkx_edges(
                     g, pos, edgelist=[(u, v)], ax=ax, arrows=True,
-                    arrowsize=16, node_size=1500,
-                    edge_color=ACCENT, width=0.6 + 3.4 * float(c), alpha=0.75,
-                    connectionstyle="arc3,rad=0.12",
+                    arrowsize=20, node_size=1450,
+                    edge_color=ACCENT, width=0.8 + 4.0 * float(c), alpha=0.75,
+                    connectionstyle="arc3,rad=0.16",
                 )
         else:
             nx.draw_networkx_edges(
-                g, pos, ax=ax, arrows=True, arrowsize=16, node_size=1500,
-                edge_color=ACCENT, width=1.6, alpha=0.7,
-                connectionstyle="arc3,rad=0.12",
+                g, pos, ax=ax, arrows=True, arrowsize=20, node_size=1450,
+                edge_color=ACCENT, width=1.8, alpha=0.75,
+                connectionstyle="arc3,rad=0.16",
             )
         node_colors = []
         for n in nodes:
@@ -118,11 +155,17 @@ def figure_graph() -> None:
                 node_colors.append(WARN)
             else:
                 node_colors.append(LIGHT)
-        nx.draw_networkx_nodes(g, pos, ax=ax, node_size=1500, node_color=node_colors,
-                               edgecolors=INK, linewidths=1.4)
-        nx.draw_networkx_labels(g, pos, ax=ax, font_size=9.5, font_color=INK,
-                                font_weight="bold")
+        nx.draw_networkx_nodes(g, pos, ax=ax, node_size=2400, node_color=node_colors,
+                               edgecolors=INK, linewidths=1.6)
+        # Labels sit just above the node: the layered layout leaves the space
+        # between layers empty, so they never collide with a node.
+        label_pos = {n: (pos[n][0], pos[n][1] + 0.095) for n in nodes}
+        nx.draw_networkx_labels(g, label_pos, ax=ax, font_size=10.5, font_color=INK,
+                                font_weight="bold",
+                                bbox=dict(boxstyle="round,pad=0.15", fc="white",
+                                           ec="none", alpha=0.85))
         ax.set_title(title, fontsize=13, color=INK, pad=12)
+        ax.margins(0.38)
         ax.axis("off")
 
     n_learned = len(learned_set)
@@ -268,9 +311,7 @@ def figure_decoys() -> None:
         return
 
     corr = demo.get("correlations_with_failure", {})
-    conf = graph["learned"]["edge_confidence"]
     truth = set(tuple(e) for e in graph["true_edges"])
-    failure_parents = set(graph["learned"].get("failure_parents", []))
 
     # A variable is a true ancestor of failure only via a directed path.
     g = nx.DiGraph()
@@ -286,28 +327,32 @@ def figure_decoys() -> None:
             kind, color = "DECOY", BAD
         rows.append((var, float(corr[var]), kind, color))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.8),
-                                   gridspec_kw={"width_ratios": [1.35, 1]})
-
     # ---- left: correlation ranking, coloured by causal truth
+    fig = plt.figure(figsize=(14.5, 7.4))
+    ax1 = fig.add_axes([0.055, 0.20, 0.46, 0.60])
+
     labels = [r[0] for r in rows]
     vals = [abs(r[1]) for r in rows]
     colors = [r[3] for r in rows]
-    bars = ax1.barh(labels[::-1], vals[::-1], color=colors[::-1], zorder=3,
-                    edgecolor="white", linewidth=1.2)
-    for bar, r in zip(bars, rows[::-1]):
-        ax1.text(bar.get_width() + 0.006, bar.get_y() + bar.get_height() / 2,
-                 f"  |r| = {abs(r[1]):.3f}   {r[2]}",
-                 va="center", fontsize=9, color=INK)
-    ax1.set_xlim(0, max(vals) * 1.42)
+    ypos = list(range(len(rows)))[::-1]
+    bars = ax1.barh(ypos, vals, color=colors, zorder=3,
+                    edgecolor="white", linewidth=1.2, height=0.72)
+    for bar, r, y in zip(bars, rows, ypos):
+        ax1.text(bar.get_width() + 0.008, y,
+                 f"|r|={abs(r[1]):.3f}   {r[2]}",
+                 va="center", fontsize=9.5, color=INK, fontweight="bold")
+    ax1.set_yticks(ypos)
+    ax1.set_yticklabels(labels, fontsize=10.5, color=INK)
+    ax1.set_xlim(0, max(vals) * 1.55)
     ax1.set_xlabel("absolute correlation with failure", fontsize=10, color=INK)
     ax1.set_title("Correlation alone cannot tell a cause from a decoy",
-                  fontsize=12.5, color=INK, pad=12)
+                  fontsize=12.5, color=INK, pad=12, loc="left")
     ax1.grid(axis="x", color=LIGHT, linewidth=1.0, zorder=0)
     ax1.set_axisbelow(True)
     _style(ax1)
 
     # ---- right: what the causal engine actually recommends
+    ax2 = fig.add_axes([0.565, 0.08, 0.40, 0.76])
     ax2.axis("off")
     best = demo.get("fix", {}).get("best", {})
     actions = best.get("actions", [])
@@ -315,51 +360,54 @@ def figure_decoys() -> None:
     corr_base = demo.get("correlation_baseline", {})
     lever_usage = fix.get("lever_usage", {}) if fix else {}
 
-    lines = []
-    lines.append(("What CausalTwin does", INK, 12.5, "bold"))
-    lines.append(("", INK, 0, ""))
+    blocks = [("What CausalTwin does", INK, 12.5, "bold", 0.0)]
     for a in actions:
-        lines.append((f"  do({a.get('label', a)})", GOOD, 11, "normal"))
+        blocks.append((f"do({a.get('label', a)})", GOOD, 11.0, "normal", 0.028))
     if p_fail is not None:
-        lines.append((f"  P(failure) after fix: {float(p_fail):.5f}", INK, 11, "normal"))
-        lines.append((f"  total cost: {best.get('cost', float('nan')):.2f}", INK, 11, "normal"))
-    lines.append(("", INK, 0, ""))
-    lines.append(("What the correlation baseline does", INK, 12.5, "bold"))
-    lines.append(("", INK, 0, ""))
+        blocks.append((f"P(failure) after fix: {float(p_fail):.5f}", INK, 11.0,
+                       "normal", 0.028))
+        blocks.append((f"total cost: {best.get('cost', float('nan')):.2f}", INK, 11.0,
+                       "normal", 0.028))
+    blocks.append(("", INK, 0, "", 0.030))
+    blocks.append(("What the correlation baseline does", INK, 12.5, "bold", 0.0))
     if corr_base.get("label"):
-        lines.append((f"  {corr_base.get('label')}", BAD, 11, "normal"))
-    if corr_base.get("message"):
-        lines.append((f"  ({corr_base.get('lever')} is the biggest |r|)",
-                      MUTED, 9.5, "normal"))
-    lines.append(("", INK, 0, ""))
-    lines.append(("Why it matters", INK, 12.5, "bold"))
-    lines.append(("", INK, 0, ""))
-    lines.append(("  temp and fan_rpm correlate with failure", BAD, 10.5, "normal"))
-    lines.append(("  but neither is on a causal path to it.", BAD, 10.5, "normal"))
-    lines.append(("  Changing them changes nothing.", BAD, 10.5, "normal"))
+        blocks.append((corr_base.get("label"), BAD, 11.0, "normal", 0.028))
+    if corr_base.get("lever"):
+        blocks.append((f"it picks '{corr_base.get('lever')}' - the biggest |r|",
+                       MUTED, 9.5, "normal", 0.022))
+    blocks.append(("", INK, 0, "", 0.030))
+    blocks.append(("Why it matters", INK, 12.5, "bold", 0.0))
+    blocks.append(("temp and fan_rpm correlate with failure", BAD, 10.5, "normal", 0.026))
+    blocks.append(("but neither is on a causal path to it.", BAD, 10.5, "normal", 0.026))
+    blocks.append(("Changing them changes nothing.", BAD, 10.5, "normal", 0.026))
 
     y = 0.97
-    for text, color, size, weight in lines:
+    for text, color, size, weight, gap in blocks:
         if text:
             ax2.text(0.0, y, text, transform=ax2.transAxes, fontsize=size,
                      color=color, va="top", fontweight=weight)
-        y -= (size / 100.0 + 0.030) if size else 0.018
+        y -= gap if gap else 0.030
 
     if lever_usage:
         cu = lever_usage.get("causal", {})
         co = lever_usage.get("correlation", {})
         mlu = lever_usage.get("ml_recourse", {})
-        ax2.text(0.0, y - 0.02,
-                 f"Levers used over all cases - causal: {cu}  correlation: {co}  "
-                 f"ml_recourse: {mlu}",
-                 transform=ax2.transAxes, fontsize=9, color=MUTED, va="top")
+        ax2.text(0.0, max(y - 0.02, 0.02),
+                 f"Levers used over all cases\n  causal:        {cu}\n"
+                 f"  correlation:  {co}\n  ml_recourse:   {mlu}",
+                 transform=ax2.transAxes, fontsize=9.5, color=MUTED, va="top",
+                 family="monospace")
 
     ax2.set_title("Only the causal engine fixes the right variable",
                   fontsize=12.5, color=INK, pad=12, loc="left")
 
     fig.suptitle("Correlation is not causation: the decoys are the point",
-                 fontsize=15, color=INK, y=0.995)
-    fig.tight_layout(rect=[0, 0.02, 1, 0.93])
+                 fontsize=15, color=INK, y=0.965)
+    fig.text(0.055, 0.055,
+             "Green = on a causal path to failure.  Red = correlated but not causal.  "
+             "The causal engine only moves variables that are ancestors of failure, "
+             "so it never wastes a fix on a decoy.",
+             fontsize=9.5, color=MUTED)
     _save(fig, "decoy_panel.png",
           ["synth_demo_case.json", "synth_graph.json", "synth_fix.json"])
 
