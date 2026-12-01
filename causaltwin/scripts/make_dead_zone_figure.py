@@ -61,9 +61,9 @@ def main() -> int:
     rp = dead["per_subsystem"]["real_op"]
     dt = dead["per_subsystem"]["dig_twin"]
 
-    fig = plt.figure(figsize=(14.5, 7.0))
-    ax1 = fig.add_axes([0.055, 0.20, 0.55, 0.60])
-    ax2 = fig.add_axes([0.655, 0.12, 0.32, 0.68])
+    fig = plt.figure(figsize=(14.5, 7.8))
+    ax1 = fig.add_axes([0.055, 0.235, 0.55, 0.515])
+    ax2 = fig.add_axes([0.655, 0.20, 0.32, 0.59])
 
     # ---------------- left: ever-vary counts, production vs fault
     labels = []
@@ -94,12 +94,13 @@ def main() -> int:
     ax1.set_xticklabels(labels, rotation=20, ha="right", fontsize=9.5, color=INK)
     ax1.set_ylabel("variables that ever change value", fontsize=10, color=INK)
     ax1.set_title("During normal production, most of this machine does not move",
-                  fontsize=12.5, color=INK, pad=12, loc="left")
+                  fontsize=12.5, color=INK, pad=32, loc="left")
     ax1.grid(axis="y", color=LIGHT, linewidth=1.0, zorder=0)
     ax1.set_axisbelow(True)
     for spine in ("top", "right"):
         ax1.spines[spine].set_visible(False)
-    ax1.legend(loc="upper left", frameon=False, fontsize=9.5)
+    ax1.legend(loc="lower left", bbox_to_anchor=(0.0, 1.02), ncol=2,
+               frameon=False, fontsize=9.5)
 
     # ---------------- right: the Hydraulics breakdown
     hyd = rp["Lathe/Hydraulics"]
@@ -141,12 +142,12 @@ def main() -> int:
     fig.suptitle("The observational dead zone: why F1 = 0 on Hydraulics is the "
                  "correct answer, not a broken pipeline",
                  fontsize=14.5, color=INK, y=0.965)
-    fig.text(0.055, 0.055,
-             "A conditional-independence test on a variable that never changes has "
-             "no signal. The published causRCA baselines are obtained in a regime "
-             "that pools fault-injected data into structure learning; we reproduce "
-             "that protocol and report it separately.",
-             fontsize=9.5, color=MUTED)
+    fig.text(0.055, 0.155,
+             "A conditional-independence test on a variable that never changes has\n"
+             "no signal. The published causRCA baselines are obtained in a regime that\n"
+             "pools fault-injected data into structure learning; we reproduce that\n"
+             "protocol and report it separately.",
+             fontsize=9.5, color=MUTED, va="top")
 
     FIGURES.mkdir(parents=True, exist_ok=True)
     out = FIGURES / "observational_dead_zone.png"
