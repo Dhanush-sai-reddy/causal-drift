@@ -135,10 +135,37 @@ def load_recording(path: Path, subsystem_nodes: Iterable[str] | None = None) -> 
 
 
 # ---------------------------------------------------------------- subsystem nodes
+# The causRCA folder name is not always the path prefix in all_nodes.csv:
+# "probe" -> "Lathe/MeasuringProbe", "hydraulics" -> "Lathe/Hydraulics",
+# "coolant" -> "Lathe/Coolant". Map explicitly so no subsystem loads empty.
+SUBSYSTEM_PATH_PREFIX = {
+    "hydraulics": "Lathe/Hydraulics",
+    "coolant": "Lathe/Coolant",
+    "probe": "Lathe/MeasuringProbe",
+    "monitoring": "Lathe/Monitoring",
+    "program": "Lathe/Program",
+    "spindle": "Lathe/Spindle",
+    "workpiecesupply": "Lathe/WorkpieceSupply",
+    "movingsteadyrest": "Lathe/MovingSteadyRest",
+    "extractionunit": "Lathe/ExtractionUnit",
+    "lubrication": "Lathe/Lubrication",
+    "tool": "Lathe/Tool",
+}
+
+
+def subsystem_path_prefix(subsystem: str) -> str:
+    """Path prefix in all_nodes.csv for a causRCA subsystem folder name."""
+    key = subsystem.strip().lower().replace("_", "").replace("-", "")
+    if key in SUBSYSTEM_PATH_PREFIX:
+        return SUBSYSTEM_PATH_PREFIX[key]
+    # Fall back to the old convention for unknown names.
+    return f"Lathe/{subsystem.capitalize()}"
+
+
 def subsystem_nodes(subsystem: str) -> list[str]:
     """Labels belonging to a subsystem, from all_nodes.csv path prefix."""
     nodes_df = pd.read_csv(data_dir() / "expert_graph" / "all_nodes.csv")
-    top = f"Lathe/{subsystem.capitalize()}"
+    top = subsystem_path_prefix(subsystem)
     sub = nodes_df[(nodes_df["path"] == top) | nodes_df["path"].str.startswith(top + "/", na=False)]
     return sub["label"].tolist()
 
