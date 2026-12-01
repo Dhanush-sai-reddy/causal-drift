@@ -70,13 +70,13 @@
       ]
     ],
     "edge_confidence": {
-      "load->temp": 1.0,
       "valve->pressure": 0.88,
-      "speed->pressure": 0.92,
-      "load->speed": 0.96,
       "load->vibration": 1.0,
-      "vibration->stress": 0.96,
+      "load->speed": 0.96,
       "temp->fan_rpm": 0.86,
+      "speed->pressure": 0.92,
+      "load->temp": 1.0,
+      "vibration->stress": 0.96,
       "pressure->stress": 0.54,
       "speed->temp": 0.6,
       "speed->vibration": 0.72,

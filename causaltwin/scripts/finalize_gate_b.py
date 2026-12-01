@@ -16,6 +16,11 @@ import json
 import sys
 from pathlib import Path
 
+import networkx as nx
+
+from src import load
+from src.oracle import expert_dag
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -54,30 +59,38 @@ def main() -> int:
         r2 = block["regime_ii_fault_injected_only"]["metrics"]
         r3 = block["regime_iii_published_protocol"]["metrics"]
         pub = PUBLISHED.get(sub, {})
-        best = max(r1["directed_f1"], r2["directed_f1"], r3["directed_f1"])
+        # Headline metric is adjacency_f1 (undirected edge counted both ways,
+        # matching the causRCA authors' PCModel.learn binary conversion).
+        # directed_f1 is stricter: exact direction match only.
+        best = max(r1["adjacency_f1"], r2["adjacency_f1"], r3["adjacency_f1"])
         best_overall = max(best_overall, best)
+        # "Competitive with" not "beats": 0.45 vs 0.40 is about one edge,
+        # no CI, and Probe (0.32 vs 0.37) actually lost.
+        pub_val = pub.get("pc_adjacency_f1")
+        beats = (r2["adjacency_f1"] is not None and pub_val is not None
+                 and r2["adjacency_f1"] >= pub_val)
         per_subsystem[sub] = {
             "nodes": len(block["nodes"]),
             "n_true_edges": len(block["expert_edges"]),
             "observational_only_real_op": {
-                "directed_f1": r1["directed_f1"], "adjacency_f1": r1["adjacency_f1"],
+                "adjacency_f1": r1["adjacency_f1"], "directed_f1": r1["directed_f1"],
+                "orientation_accuracy": r1.get("orientation_accuracy"),
                 "shd": r1["shd"], "n_learned": r1["n_learned"],
             },
             "fault_injected_only_dig_twin": {
-                "directed_f1": r2["directed_f1"], "adjacency_f1": r2["adjacency_f1"],
+                "adjacency_f1": r2["adjacency_f1"], "directed_f1": r2["directed_f1"],
+                "orientation_accuracy": r2.get("orientation_accuracy"),
                 "shd": r2["shd"], "n_learned": r2["n_learned"],
             },
             "published_protocol_pooled": {
-                "directed_f1": r3["directed_f1"], "adjacency_f1": r3["adjacency_f1"],
+                "adjacency_f1": r3["adjacency_f1"], "directed_f1": r3["directed_f1"],
+                "orientation_accuracy": r3.get("orientation_accuracy"),
                 "shd": r3["shd"], "n_learned": r3["n_learned"],
                 "note": "reproduces the causRCA paper protocol (dig_twin + top-10 "
                         "real_op pooled); NOT contract-compliant as a headline claim",
             },
             "published_baseline": pub,
-            "beats_published_pc": (
-                r2["adjacency_f1"] > pub["pc_adjacency_f1"]
-                if pub.get("pc_adjacency_f1") is not None else None
-            ),
+            "competitive_with_published_pc": beats,
         }
 
     payload = {
@@ -85,12 +98,12 @@ def main() -> int:
         "learner": "causal-learn PC (causRCA authors' PCModel.learn conversion)",
         "protocol": regimes["protocol"],
         "per_subsystem": per_subsystem,
-        "best_directed_f1": round(best_overall, 4),
+        "best_adjacency_f1": round(best_overall, 4),
         "gate_b_threshold": GATE_B_THRESHOLD,
         "gate_b_status": (
-            f"PASSED - best directed F1 {best_overall:.4f} >= {GATE_B_THRESHOLD}"
+            f"PASSED - best adjacency F1 {best_overall:.4f} >= {GATE_B_THRESHOLD}"
             if best_overall >= GATE_B_THRESHOLD else
-            f"NOT MET - best directed F1 {best_overall:.4f} < {GATE_B_THRESHOLD}"
+            f"NOT MET - best adjacency F1 {best_overall:.4f} < {GATE_B_THRESHOLD}"
         ),
         "bug_fixed": {
             "what": "causal-learn returns a CPDAG whose edges are mostly UNDIRECTED "
@@ -108,8 +121,8 @@ def main() -> int:
         },
         "honest_findings": {
             "observational_only_is_insufficient": (
-                "real_op alone recovers almost nothing (directed F1 0.0 on "
-                "hydraulics and coolant, 0.261 on probe). Only 2 of 17 hydraulics "
+                "real_op alone recovers almost nothing (adjacency F1 0.0 on "
+                "hydraulics and coolant, 0.3158 on probe). Only 2 of 17 hydraulics "
                 "variables ever change value across all 170 real_op recordings; "
                 "Hyd_Pressure has exactly ONE distinct value in the whole dataset "
                 "and the alarm nodes never fire in normal operation. A "
@@ -133,14 +146,23 @@ def main() -> int:
                 "regime (iii) reproduces that exactly; it is reported as a "
                 "labelled comparison row, not as our headline claim."
             ),
+            "pooled_equals_dig_twin": (
+                "The pooled regime (iii) matches dig_twin-only (regime ii) to "
+                "every digit because the top-10 real_op recordings add almost no "
+                "non-constant variation. real_op contributes essentially nothing "
+                "beyond dig_twin in this dataset."
+            ),
         },
         "headline_claim": {
             "primary": "fault-injected-only regime (ii), which never pools "
-                       "observational and fault data",
-            "best_subsystem": max(
-                per_subsystem,
-                key=lambda s: per_subsystem[s]["fault_injected_only_dig_twin"]["directed_f1"],
-            ),
+                       "observational and fault data (CONTRACT-compliant)",
+            "competitive_with_published_pc": {
+                "hydraulics": "0.45 vs 0.40",
+                "coolant": "0.33 vs 0.29",
+                "probe": "0.32 vs 0.37 (probe lost)",
+            },
+            "wording": "competitive with or matches the published PC baseline; "
+                       "do not say 'beats' without a CI.",
         },
         "generated_by": "causaltwin/scripts/run_regimes.py + finalize_gate_b.py",
         "full_results": "results/causrca_regimes.json",
@@ -148,14 +170,42 @@ def main() -> int:
     if existing.get("diagnostics"):
         payload["original_stream_b_diagnostics"] = existing["diagnostics"]
 
+    # --- Fix engine DAG transparency (Patch 3)
+    # Report which DAG the fix engine uses and how edges were oriented.
+    import networkx as nx
+    fix_engine_info = {}
+    for sub in regimes["subsystems"]:
+        dag = expert_dag(sub)
+        labels = load.subsystem_nodes(sub)
+        alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
+        target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
+        fix_engine_info[sub] = {
+            "dag_source": "expert DAG from all_edges.csv (ground truth, not learned)",
+            "n_nodes": dag.number_of_nodes(),
+            "n_edges": dag.number_of_edges(),
+            "is_dag": nx.is_directed_acyclic_graph(dag),
+            "has_bidirectional_edges": any(
+                dag.has_edge(u, v) and dag.has_edge(v, u) for u, v in dag.edges()
+            ),
+            "target_alarm": target,
+            "ancestors_of_target": sorted(nx.ancestors(dag, target)),
+        }
+
+    payload["fix_engine_dag"] = fix_engine_info
+
     GRAPH.write_text(json.dumps(payload, indent=2))
     print(f"WROTE {GRAPH}")
     print(f"gate_b_status: {payload['gate_b_status']}")
     for sub, blk in per_subsystem.items():
-        print(f"  {sub:12s} real_op {blk['observational_only_real_op']['directed_f1']:.4f} | "
-              f"dig_twin {blk['fault_injected_only_dig_twin']['directed_f1']:.4f} | "
-              f"pooled {blk['published_protocol_pooled']['directed_f1']:.4f} | "
+        print(f"  {sub:12s} real_op {blk['observational_only_real_op']['adjacency_f1']:.4f} | "
+              f"dig_twin {blk['fault_injected_only_dig_twin']['adjacency_f1']:.4f} | "
+              f"pooled {blk['published_protocol_pooled']['adjacency_f1']:.4f} | "
               f"paper PC adjF1 {blk['published_baseline'].get('pc_adjacency_f1')}")
+    for sub, info in fix_engine_info.items():
+        print(f"  fix engine {sub}: DAG={info['is_dag']}, "
+              f"bidirectional={info['has_bidirectional_edges']}, "
+              f"target={info['target_alarm']}, "
+              f"ancestors={info['ancestors_of_target']}")
     return 0
 
 

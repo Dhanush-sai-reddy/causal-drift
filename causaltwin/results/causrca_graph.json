@@ -15,20 +15,23 @@
       "nodes": 17,
       "n_true_edges": 18,
       "observational_only_real_op": {
-        "directed_f1": 0.0,
         "adjacency_f1": 0.0,
+        "directed_f1": 0.0,
+        "orientation_accuracy": null,
         "shd": 18,
         "n_learned": 0
       },
       "fault_injected_only_dig_twin": {
-        "directed_f1": 0.45,
         "adjacency_f1": 0.6207,
+        "directed_f1": 0.45,
+        "orientation_accuracy": null,
         "shd": 22,
         "n_learned": 22
       },
       "published_protocol_pooled": {
-        "directed_f1": 0.45,
         "adjacency_f1": 0.6207,
+        "directed_f1": 0.45,
+        "orientation_accuracy": null,
         "shd": 22,
         "n_learned": 22,
         "note": "reproduces the causRCA paper protocol (dig_twin + top-10 real_op pooled); NOT contract-compliant as a headline claim"
@@ -40,26 +43,29 @@
         "fges_adjacency_f1": 0.27,
         "pcmci_adjacency_f1": 0.16
       },
-      "beats_published_pc": true
+      "competitive_with_published_pc": true
     },
     "coolant": {
       "nodes": 15,
       "n_true_edges": 10,
       "observational_only_real_op": {
-        "directed_f1": 0.0,
         "adjacency_f1": 0.0,
+        "directed_f1": 0.0,
+        "orientation_accuracy": null,
         "shd": 12,
         "n_learned": 2
       },
       "fault_injected_only_dig_twin": {
-        "directed_f1": 0.3333,
         "adjacency_f1": 0.5385,
+        "directed_f1": 0.3333,
+        "orientation_accuracy": null,
         "shd": 28,
         "n_learned": 32
       },
       "published_protocol_pooled": {
-        "directed_f1": 0.3333,
         "adjacency_f1": 0.5385,
+        "directed_f1": 0.3333,
+        "orientation_accuracy": null,
         "shd": 28,
         "n_learned": 32,
         "note": "reproduces the causRCA paper protocol (dig_twin + top-10 real_op pooled); NOT contract-compliant as a headline claim"
@@ -68,26 +74,29 @@
         "pc_adjacency_f1": 0.29,
         "pc_shd": 14
       },
-      "beats_published_pc": true
+      "competitive_with_published_pc": true
     },
     "probe": {
       "nodes": 11,
       "n_true_edges": 15,
       "observational_only_real_op": {
-        "directed_f1": 0.2609,
         "adjacency_f1": 0.3158,
+        "directed_f1": 0.2609,
+        "orientation_accuracy": null,
         "shd": 17,
         "n_learned": 8
       },
       "fault_injected_only_dig_twin": {
-        "directed_f1": 0.32,
         "adjacency_f1": 0.4,
+        "directed_f1": 0.32,
+        "orientation_accuracy": null,
         "shd": 17,
         "n_learned": 10
       },
       "published_protocol_pooled": {
-        "directed_f1": 0.32,
         "adjacency_f1": 0.4,
+        "directed_f1": 0.32,
+        "orientation_accuracy": null,
         "shd": 17,
         "n_learned": 10,
         "note": "reproduces the causRCA paper protocol (dig_twin + top-10 real_op pooled); NOT contract-compliant as a headline claim"
@@ -96,12 +105,12 @@
         "pc_adjacency_f1": 0.37,
         "pc_shd": 10
       },
-      "beats_published_pc": true
+      "competitive_with_published_pc": true
     }
   },
-  "best_directed_f1": 0.45,
+  "best_adjacency_f1": 0.6207,
   "gate_b_threshold": 0.25,
-  "gate_b_status": "PASSED - best directed F1 0.4500 >= 0.25",
+  "gate_b_status": "PASSED - best adjacency F1 0.6207 >= 0.25",
   "bug_fixed": {
     "what": "causal-learn returns a CPDAG whose edges are mostly UNDIRECTED (graph[i,j] == graph[j,i] == -1). The original extraction kept only strictly directed edges, so 0 edges were found.",
     "fix": "convert the CPDAG to a BINARY adjacency matrix exactly as causRCA's PCModel.learn does: an undirected edge i --- j becomes an edge in BOTH directions.",
@@ -109,15 +118,58 @@
     "secondary_fix": "load.py mapped subsystem 'probe' to 'Lathe/Probe', but all_nodes.csv uses 'Lathe/MeasuringProbe', so the Probe subsystem silently loaded zero nodes and was never evaluated."
   },
   "honest_findings": {
-    "observational_only_is_insufficient": "real_op alone recovers almost nothing (directed F1 0.0 on hydraulics and coolant, 0.261 on probe). Only 2 of 17 hydraulics variables ever change value across all 170 real_op recordings; Hyd_Pressure has exactly ONE distinct value in the whole dataset and the alarm nodes never fire in normal operation. A conditional-independence test on a constant variable has no signal. This is a property of normal-production OPC UA data, not an algorithm failure.",
+    "observational_only_is_insufficient": "real_op alone recovers almost nothing (adjacency F1 0.0 on hydraulics and coolant, 0.3158 on probe). Only 2 of 17 hydraulics variables ever change value across all 170 real_op recordings; Hyd_Pressure has exactly ONE distinct value in the whole dataset and the alarm nodes never fire in normal operation. A conditional-independence test on a constant variable has no signal. This is a property of normal-production OPC UA data, not an algorithm failure.",
     "fault_data_makes_targets_move": "In dig_twin the same variables move: Hyd_A_700202 varies in 19 of 41 fault files and Hyd_Pressure takes 287 distinct values; MPA_A_701124 varies in 22 of 34 probe fault files.",
     "caveat_on_fault_data": "Graphs learned from fault-injected data may have inverted direction, because the injection forces the alarm and the physical cause together.",
-    "published_protocol_pools": "The causRCA paper's own eval/cd/cd_eval.py pools dig_twin with the top-10 real_op recordings for structure learning. Our regime (iii) reproduces that exactly; it is reported as a labelled comparison row, not as our headline claim."
+    "published_protocol_pools": "The causRCA paper's own eval/cd/cd_eval.py pools dig_twin with the top-10 real_op recordings for structure learning. Our regime (iii) reproduces that exactly; it is reported as a labelled comparison row, not as our headline claim.",
+    "pooled_equals_dig_twin": "The pooled regime (iii) matches dig_twin-only (regime ii) to every digit because the top-10 real_op recordings add almost no non-constant variation. real_op contributes essentially nothing beyond dig_twin in this dataset."
   },
   "headline_claim": {
-    "primary": "fault-injected-only regime (ii), which never pools observational and fault data",
-    "best_subsystem": "hydraulics"
+    "primary": "fault-injected-only regime (ii), which never pools observational and fault data (CONTRACT-compliant)",
+    "competitive_with_published_pc": {
+      "hydraulics": "0.45 vs 0.40",
+      "coolant": "0.33 vs 0.29",
+      "probe": "0.32 vs 0.37 (probe lost)"
+    },
+    "wording": "competitive with or matches the published PC baseline; do not say 'beats' without a CI."
   },
   "generated_by": "causaltwin/scripts/run_regimes.py + finalize_gate_b.py",
-  "full_results": "results/causrca_regimes.json"
+  "full_results": "results/causrca_regimes.json",
+  "fix_engine_dag": {
+    "hydraulics": {
+      "dag_source": "expert DAG from all_edges.csv (ground truth, not learned)",
+      "n_nodes": 17,
+      "n_edges": 18,
+      "is_dag": true,
+      "has_bidirectional_edges": false,
+      "target_alarm": "Hyd_A_700202",
+      "ancestors_of_target": [
+        "Hyd_Pressure"
+      ]
+    },
+    "coolant": {
+      "dag_source": "expert DAG from all_edges.csv (ground truth, not learned)",
+      "n_nodes": 15,
+      "n_edges": 10,
+      "is_dag": true,
+      "has_bidirectional_edges": false,
+      "target_alarm": "CLF_A_700307",
+      "ancestors_of_target": [
+        "CLF_Filter_Ok"
+      ]
+    },
+    "probe": {
+      "dag_source": "expert DAG from all_edges.csv (ground truth, not learned)",
+      "n_nodes": 11,
+      "n_edges": 15,
+      "is_dag": true,
+      "has_bidirectional_edges": false,
+      "target_alarm": "MPC_open",
+      "ancestors_of_target": [
+        "MPA_InitPos",
+        "MPA_toInitPos",
+        "MPC_close"
+      ]
+    }
+  }
 }

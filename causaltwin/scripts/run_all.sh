@@ -3,7 +3,7 @@
 # Run from the project root:  PYTHONWARNINGS=ignore bash scripts/run_all.sh
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
 log() { echo "[$(date +%H:%M:%S)] $*"; }

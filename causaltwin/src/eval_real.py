@@ -77,14 +77,63 @@ def _train_sim(subsystem: str, seed: int, sample: pd.DataFrame | None = None):
 
 # ---------------------------------------------------------------- B6(a)
 def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> dict:
-    sim, train, target = _train_sim(subsystem, seed)
-    labels = load.subsystem_nodes(subsystem)
+    """Interventional validation on dig_twin fault runs.
 
+    Split fault runs 70/30 by run id (seed 0): train the BN on train runs,
+    evaluate AUROC/Brier on held-out test runs only. This avoids circular
+    evaluation where the same fault runs are used for both learning and
+    testing.
+
+    NOTE: The BN structure comes from the expert DAG (ground truth), not
+    from learning. CPTs are fit from real_op data. Training on dig_twin
+    runs means fitting CPTs on fault-injected data, which reflects how
+    often faults were injected, not machine reliability. Results are
+    indicative, not proof.
+    """
+    labels = load.subsystem_nodes(subsystem)
+    real_dfs = load.load_subsystem_real_op(subsystem, thin=4)
+    aligned = [d.reindex(columns=labels).fillna(0.0) for d in real_dfs.values()]
+    train = pd.concat(aligned, ignore_index=True)
+
+    # All dig_twin runs for this subsystem, split 70/30 by run id.
+    all_runs = sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv"))
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(len(all_runs))
+    n_train = int(0.7 * len(all_runs))
+    train_runs = [all_runs[i] for i in perm[:n_train]]
+    test_runs = [all_runs[i] for i in perm[n_train:]]
+
+    # Fit CPTs on train dig_twin runs (concatenated), using expert DAG structure.
+    train_frames = []
+    for run_csv in train_runs:
+        df = pd.read_csv(run_csv)
+        df = df[df["node"].isin(labels)]
+        if df.empty:
+            continue
+        df_wide = df.pivot_table(index="time_s", columns="node", values="value", aggfunc="last")
+        df_wide = df_wide.reindex(columns=labels).fillna(0.0)
+        train_frames.append(df_wide)
+    if train_frames:
+        train_dig = pd.concat(train_frames, ignore_index=True)
+    else:
+        train_dig = pd.DataFrame(columns=labels)
+
+    sim = model_mod.DiscreteBNSimulator(target="failure", seed=seed)
+    sim.controllable = set(labels)
+    if not train_dig.empty:
+        sim.fit(train_dig, expert_dag(subsystem))
+    else:
+        sim.fit(train, expert_dag(subsystem))
+    alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
+    target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
+    sim.target = target
+
+    # Evaluate on held-out test runs only.
     predicted: list[float] = []
     actual: list[int] = []
     mapping: list[dict] = []
 
-    for run_csv in sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv")):
+    for run_csv in test_runs:
         run_df = pd.read_csv(run_csv)
         run_vals: dict[str, float] = {}
         for mv in labels:
@@ -128,15 +177,36 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
         except Exception:
             brier = float("nan")
 
+    # Bootstrap CI for AUROC.
+    auroc_ci = (float("nan"), float("nan"))
+    if len(actual) > 0 and len(set(actual.tolist())) > 1:
+        rng = np.random.default_rng(seed)
+        boot_aurocs = []
+        for _ in range(2000):
+            idx = rng.integers(0, len(actual), len(actual))
+            if len(set(actual[idx].tolist())) > 1:
+                try:
+                    boot_aurocs.append(float(roc_auc_score(actual[idx], predicted[idx])))
+                except Exception:
+                    pass
+        if boot_aurocs:
+            auroc_ci = (float(np.quantile(boot_aurocs, 0.025)),
+                        float(np.quantile(boot_aurocs, 0.975)))
+
     return {
         "interventional_auroc": auroc,
+        "auroc_ci": list(auroc_ci),
         "brier": brier,
         "n_fault_runs": int(len(actual)),
+        "n_train_runs": int(len(train_runs)),
+        "n_test_runs": int(len(test_runs)),
         "target_alarm": target,
         "mapping": mapping[:10],
         "note": (
-            "trained on real_op, evaluated on dig_twin fault runs; "
-            "interventions = each variable set to its settled fault value"
+            "trained on dig_twin train runs (70%), evaluated on held-out test "
+            "runs (30%). Structure = expert DAG (ground truth); CPTs fit from "
+            "train dig_twin runs. Circularity avoided: no run is used for both "
+            "training and testing."
         ),
     }
 

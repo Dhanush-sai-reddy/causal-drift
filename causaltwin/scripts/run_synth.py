@@ -111,17 +111,23 @@ def run_headline(
         "causal": [],
         "correlation": [],
         "ml_recourse": [],
+        "do_nothing": [],
+        "random_lever": [],
     }
     lever_usage: dict[str, dict[str, int]] = {
         "causal": {}, "correlation": {}, "ml_recourse": {}
     }
     examples: list[dict] = []
 
+    # Build the list of (current, noise_row) pairs for the budget curve.
+    case_list: list[tuple] = []
+
     for case_id, row_idx in enumerate(fail_idx):
         row = frame.iloc[row_idx]
         current = {v: float(row[v]) for v in synth.ORDER}
         # a single row's worth of exogenous noise: one scalar per variable
         noise_row = {v: vec[row_idx] for v, vec in noise.items()}
+        case_list.append((current, noise_row))
 
         # --- causal fix
         # Baseline risk with NO intervention, marginal (no evidence pinned):
@@ -213,6 +219,41 @@ def run_headline(
         for v in actions:
             lever_usage["ml_recourse"][v] = lever_usage["ml_recourse"].get(v, 0) + 1
 
+        # --- do-nothing baseline (no intervention; every failing case stays failing)
+        outcomes["do_nothing"].append(
+            ev.FixOutcome(
+                "do_nothing", int(row_idx), False, 0.0,
+                float("nan"), float("nan"), {},
+            )
+        )
+
+        # --- random-lever baseline (random controllable + random pct from grid)
+        rl = ev.random_lever_baseline(
+            current, sorted(sim.controllable), seed=SEED + case_id,
+        )
+        rl_lever = rl.get("lever")
+        rl_pct = rl.get("pct")
+        if rl_lever is not None and rl_pct is not None:
+            std_iv = {
+                rl_lever: float(
+                    (current[rl_lever] * (1.0 + rl_pct / 100.0) - synth.SPECS[rl_lever].baseline)
+                    / synth.SPECS[rl_lever].scale
+                )
+            }
+            truth_after = synth.recompute(noise_row, std_iv)
+            success = not bool(truth_after)
+            actions = {rl_lever: rl_pct}
+        else:
+            success = False
+            actions = {}
+        outcomes["random_lever"].append(
+            ev.FixOutcome(
+                "random_lever", int(row_idx), success,
+                rl.get("cost", 0.0),
+                float("nan"), float("nan"), actions,
+            )
+        )
+
         if case_id < 5:
             examples.append(
                 {
@@ -230,6 +271,19 @@ def run_headline(
             print(f"  ... {case_id + 1}/{len(fail_idx)} cases", flush=True)
 
     summary = {m: ev.success_summary(o, seed=SEED) for m, o in outcomes.items()}
+
+    # --- success vs budget curve for the causal engine
+    budget_curve = ev.success_vs_budget(
+        case_list, sim, synth_mod=synth, max_levers=2,
+        budgets=(3, 5, 10, 15, 20, 30), seed=SEED,
+    )
+
+    # --- correlations of each controllable with failure
+    correlations = {
+        v: round(float(frame[v].corr(frame["failure"].astype(float))), 4)
+        for v in synth.CONTROLLABLE
+    }
+
     payload = {
         "n_cases": len(fail_idx),
         "threshold": FAIL_THRESHOLD,
@@ -240,6 +294,8 @@ def run_headline(
         "summary": summary,
         "lever_usage": lever_usage,
         "examples": examples,
+        "success_vs_budget": budget_curve,
+        "correlations_with_failure": correlations,
     }
     _json_dump(payload, ROOT / "results" / "synth_fix.json")
     return payload

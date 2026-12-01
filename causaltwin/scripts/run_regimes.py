@@ -216,38 +216,54 @@ def main() -> int:
         truth = expert_edges(sub)
         print(f"\n=== {sub}: {len(names)} nodes, {len(truth)} expert edges ===", flush=True)
 
-        t0 = time.time()
+        # Load all three frame sets first, then compute metrics.
         real_op = load.load_subsystem_real_op(sub)
         op_frames = list(real_op.values())
-        l1 = majority_vote(op_frames, names)
-        m1 = graph_metrics(l1, truth)
-        m1["seconds"] = round(time.time() - t0, 1)
-        m1["n_recordings"] = len(op_frames)
-        print(f"  (i)   real_op only     : dirF1={m1['directed_f1']} adjF1={m1['adjacency_f1']} "
-              f"shd={m1['shd']} learned={m1['n_learned']} ({m1['seconds']}s)", flush=True)
 
-        t0 = time.time()
         try:
             dt = load.load_subsystem_fault_runs(sub)
             dt_frames = list(dt.values())
         except Exception as exc:
             dt_frames = []
             print(f"  (ii)  dig_twin load failed: {exc}", flush=True)
+
+        top_paths = score_real_op(names)
+        top_frames = [real_op[p.stem] for p in top_paths if p.stem in real_op]
+
+        # --- Pooling diagnostics: row counts and non-constant columns per source
+        op_nonconst = sum(1 for c in names if op_frames and c in op_frames[0].columns
+                          and op_frames[0][c].nunique() > 1) if op_frames else 0
+        dt_nonconst = sum(1 for c in names if dt_frames and c in dt_frames[0].columns
+                          and dt_frames[0][c].nunique() > 1) if dt_frames else 0
+        top_nonconst = sum(1 for c in names if top_frames and c in top_frames[0].columns
+                           and top_frames[0][c].nunique() > 1) if top_frames else 0
+        print(f"    [pooling diag] real_op rows={len(op_frames)} nonconst_cols={op_nonconst}/"
+              f"{len(names)} | dig_twin rows={len(dt_frames)} nonconst_cols={dt_nonconst}/"
+              f"{len(names)} | top_real_op rows={len(top_frames)} nonconst_cols={top_nonconst}/"
+              f"{len(names)}", flush=True)
+
+        t0 = time.time()
+        l1 = majority_vote(op_frames, names)
+        m1 = graph_metrics(l1, truth)
+        m1["seconds"] = round(time.time() - t0, 1)
+        m1["n_recordings"] = len(op_frames)
+        print(f"  (i)   real_op only     : adjF1={m1['adjacency_f1']:.4f} dirF1={m1['directed_f1']:.4f} "
+              f"shd={m1['shd']} learned={m1['n_learned']} ({m1['seconds']}s)", flush=True)
+
+        t0 = time.time()
         l2 = majority_vote(dt_frames, names)
         m2 = graph_metrics(l2, truth)
         m2["seconds"] = round(time.time() - t0, 1)
         m2["n_recordings"] = len(dt_frames)
-        print(f"  (ii)  dig_twin only    : dirF1={m2['directed_f1']} adjF1={m2['adjacency_f1']} "
+        print(f"  (ii)  dig_twin only    : adjF1={m2['adjacency_f1']:.4f} dirF1={m2['directed_f1']:.4f} "
               f"shd={m2['shd']} learned={m2['n_learned']} ({m2['seconds']}s)", flush=True)
 
         t0 = time.time()
-        top_paths = score_real_op(names)
-        top_frames = [real_op[p.stem] for p in top_paths if p.stem in real_op]
         l3 = majority_vote(dt_frames + top_frames, names)
         m3 = graph_metrics(l3, truth)
         m3["seconds"] = round(time.time() - t0, 1)
         m3["n_recordings"] = len(dt_frames) + len(top_frames)
-        print(f"  (iii) published protocol: dirF1={m3['directed_f1']} adjF1={m3['adjacency_f1']} "
+        print(f"  (iii) published protocol: adjF1={m3['adjacency_f1']:.4f} dirF1={m3['directed_f1']:.4f} "
               f"shd={m3['shd']} learned={m3['n_learned']} ({m3['seconds']}s)", flush=True)
 
         result["subsystems"][sub] = {

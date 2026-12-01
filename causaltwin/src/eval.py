@@ -196,3 +196,115 @@ def all_subsets(items: Sequence[str], max_size: int) -> Iterable[tuple[str, ...]
     for size in range(1, max_size + 1):
         for combo in itertools.combinations(items, size):
             yield combo
+
+
+# ------------------------------------------------------------- additional baselines
+def do_nothing_baseline(
+    current: Mapping[str, float], controllable: Sequence[str]
+) -> dict:
+    """(do-nothing) Baseline: apply no intervention.
+
+    Every failing case stays failing. Success rate should be 0 on failing cases.
+    Included so the contrast against causal is honest.
+    """
+    return {
+        "method": "do_nothing",
+        "lever": None,
+        "pct": None,
+        "cost": 0.0,
+        "actions": {},
+        "message": "do_nothing: no intervention applied; every failing case stays failing.",
+    }
+
+
+def random_lever_baseline(
+    current: Mapping[str, float],
+    controllable: Sequence[str],
+    pcts: Sequence[float] = (-30, -25, -20, -15, -10, -7, -5, -3, -2, -1, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30),
+    seed: int = 0,
+) -> dict:
+    """(random-lever) Baseline: pick a random controllable lever and a random
+    percent change from the grid. Included so the contrast against causal is
+    not just against the smartest correlation system.
+    """
+    rng = np.random.default_rng(seed)
+    if not controllable:
+        return {
+            "method": "random_lever",
+            "lever": None,
+            "pct": None,
+            "cost": 0.0,
+            "actions": {},
+            "message": "random_lever: no controllable levers available.",
+        }
+    lever = rng.choice(list(controllable))
+    pct = float(rng.choice(list(pcts)))
+    return {
+        "method": "random_lever",
+        "lever": lever,
+        "pct": pct,
+        "cost": abs(pct) / 100.0,  # rough cost proxy
+        "actions": {lever: pct},
+        "message": f"random_lever: {lever} by {pct}% (random, no causal reasoning).",
+    }
+
+
+def success_vs_budget(
+    cases: Sequence[tuple],
+    sim,
+    synth_mod,
+    max_levers: int = 2,
+    budgets: Sequence[int] = (3, 5, 10, 15, 20, 30),
+    seed: int = 0,
+) -> dict[str, dict]:
+    """Success rate vs budget (max |percent change| allowed) for the causal fix
+    engine across many failing cases.
+
+    Smaller budgets make the contrast real: causal should win at small budgets
+    where only a true cause with the right sign clears failure, while a
+    correlation system that picks the wrong magnitude overshoots.
+
+    `cases` is a sequence of (current_dict, noise_row_dict) pairs, one per
+    failing case.
+
+    Returns {budget_str: {"success_rate":..., "avg_cost":..., "n_cases":...}}
+    """
+    from . import fix as fixmod
+
+    results: dict[str, dict] = {}
+    for budget in budgets:
+        pcts = tuple(p for p in range(-budget, budget + 1) if p != 0)
+        n_success = 0
+        n_total = 0
+        costs: list[float] = []
+        for current, noise_row in cases:
+            p_before = sim.p_fail(interventions=None, evidence=None)
+            tau = min(0.05, 0.5 * p_before)
+            fr = fixmod.find_fix(
+                sim, current, threshold=tau, max_levers=max_levers,
+                pcts=pcts, seed=seed,
+            )
+            n_total += 1
+            if fr.best is not None:
+                std_iv = {
+                    a.variable: float(
+                        (current[a.variable] + a.physical_delta - synth_mod.SPECS[a.variable].baseline)
+                        / synth_mod.SPECS[a.variable].scale
+                    )
+                    for a in fr.best.actions
+                }
+                truth_after = synth_mod.recompute(noise_row, std_iv)
+                success = not bool(truth_after)
+                costs.append(fr.best.cost)
+            else:
+                success = False
+                costs.append(float("inf"))
+            if success:
+                n_success += 1
+        finite_costs = [c for c in costs if c != float("inf")]
+        results[str(budget)] = {
+            "success_rate": n_success / max(n_total, 1),
+            "avg_cost": float(np.mean(finite_costs)) if finite_costs else float("nan"),
+            "n_cases": n_total,
+        }
+    return results
