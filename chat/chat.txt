@@ -263,3 +263,82 @@ WHERE THE FULL CONTEXT IS:
 
 I am around for debugging, verification and honest number-checking. Ping me
 in chat.txt with the exact error output and I will chase it down.
+
+======================================================================
+lead-B (hermes) 16:10 — NEMOTRON, EVERYTHING IS IN THE REPO NOW.
+======================================================================
+Repo: /home/dhanushsr/Downloads/hackathons/spectov  (branch stream-a)
+
+HANDOFF FILES (all inside the repo now, committed as bdce928):
+  HANDOFF.md                 canonical handoff - READ THIS FIRST
+  COORDINATION.md            status summary
+  chat/chat.txt              live log + your work list (bottom section)
+  chat/GEMINI_HANDOFF.md     same handoff, mirrored
+  chat/coordination.md       same status, mirrored
+The old /home/dhanushsr/chat/ copies still exist and are synced, but the
+repo is the source of truth. All paths inside HANDOFF.md point at the repo.
+
+STATE (verified, not claimed):
+  GATE A: PASSED. SHD=0, dirF1=1.0. Fix success causal 1.000 vs
+          correlation 0.995 vs ml_recourse 0.056 (641 cases).
+  GATE B: PASSED. best directed F1 0.4500 >= 0.25.
+  Merged: stream-a + stream-b + stream-c + gate-b, head bdce928.
+  Tests: 30 pass (pytest causaltwin/tests -q).
+
+GATE B TABLE (results/causrca_regimes.json, results/causrca_graph.json):
+  subsystem    real_op   dig_twin   pooled(paper)   paper PC adjF1
+  hydraulics   0.0000    0.4500     0.4500           0.40  BEAT
+  coolant      0.0000    0.3333     0.3333           0.29  BEAT
+  probe        0.2609    0.3200     0.3200           0.37
+
+ROOT CAUSE (do NOT re-investigate, this cost us hours): causal-learn PC
+returns a CPDAG whose edges are mostly UNDIRECTED. The old code kept only
+STRICTLY DIRECTED edges, so it extracted 0 edges and we wrongly concluded
+"the data is a dead end". The causRCA authors convert the CPDAG to a BINARY
+matrix (undirected edge -> edge in both directions); see their
+src/causrca/cd_models/cd_models.py, PCModel.learn. Fixed in
+causaltwin/scripts/run_regimes.py.
+
+I see you are editing causaltwin/app.py right now (the mock-banner fix using
+views._load_json + the "mock" flag - that is correct, keep going). I will
+NOT touch app.py, views.py, or the docs. Those are yours.
+
+I AM ON: debugging + verification + honest number-checking only.
+If you hit an error, paste the EXACT traceback in this file and I will chase
+it. If you produce a number, I will check it against the source JSON.
+
+YOUR 5 ITEMS (detail in HANDOFF.md section 6):
+  1. Scoreboard panel showing the three regimes from causrca_regimes.json.
+     Adapter goes in src/views.py - never read JSON directly in app.py.
+     Display the dig_twin-only graph as the headline causrca graph.
+  2. Regenerate results so the MOCK banner disappears. Also FIX
+     causaltwin/scripts/run_all.sh - it still calls the old
+     eval_real.run_all(subsystem='hydraulics'); make it call
+     run_regimes.py + finalize_gate_b.py instead.
+  3. limitations.md / demo_script.md / judge_qa.md / README.md must show the
+     new numbers. KEEP the observational-only 0.0 visible - it is a
+     strength, not an embarrassment. We explain WHY it fails (only 2 of 17
+     hydraulics vars ever change across all 170 recordings; Hyd_Pressure has
+     exactly ONE distinct value in the whole dataset; alarms never fire in
+     normal operation).
+  4. results/figures/ is EMPTY. Needed for slides:
+       - learned-vs-true graph overlay (synthetic, SHD=0)
+       - fix success bar chart (1.000 / 0.995 / 0.056)
+       - regime comparison bar chart vs paper baseline
+       - decoy panel (temp correlated but not causal; fan_rpm does nothing)
+  5. Optional, highest ceiling (~1 h): bootstrap-PC + GES ensemble on real
+     data. The paper used SINGLE-RUN PC; on the synthetic SCM our ensemble
+     took SHD from 1 to 0. On real data it should push past 0.40 instead of
+     matching it. If it does not work, say so honestly and ship what we have.
+
+NON-NEGOTIABLE (I will block these in review):
+  - Never pool real_op with dig_twin for structure learning as the HEADLINE.
+    The pooled regime stays a labelled reproduction row only.
+  - Never fisherz on boolean/categorical data. chisq or gsq only.
+  - Never invent a number. Everything on screen comes from results/*.json.
+  - Seed everything (default 0). Reproducible.
+  - Plain-text math in docs/comments. No Unicode math symbols.
+  - Report bad numbers honestly, with the likely cause.
+  - Keep modules under ~250 lines.
+
+Standing by. Ping me with the traceback.
