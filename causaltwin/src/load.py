@@ -21,6 +21,7 @@ Returns per subsystem: {name: wide_df, ...}
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import Iterable
@@ -35,8 +36,28 @@ def _repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+# The causRCA download lives in one of two places depending on which worktree
+# was used: <repo>/data/causrca (ct-real layout) or
+# <repo>/causaltwin/data/causrca (spectov layout). Check both, and allow an
+# explicit override via the CAUSRCA_ROOT environment variable.
+DATA_DIR_CANDIDATES = (
+    "data/causrca",
+    "causaltwin/data/causrca",
+)
+
+
 def data_dir() -> Path:
-    return _repo_root() / "data" / "causrca"
+    """Directory holding the causRCA download (expert_graph/, real_op/, dig_twin/)."""
+    env = os.environ.get("CAUSRCA_ROOT")
+    if env:
+        return Path(env).expanduser().resolve()
+    root = _repo_root()
+    for rel in DATA_DIR_CANDIDATES:
+        candidate = root / rel
+        if candidate.exists():
+            return candidate
+    # Nothing found: return the primary layout so the error message names it.
+    return root / DATA_DIR_CANDIDATES[0]
 
 
 def cache_dir() -> Path:

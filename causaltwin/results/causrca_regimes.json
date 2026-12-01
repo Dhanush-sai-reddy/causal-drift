@@ -114,7 +114,7 @@
           "reversed": 0,
           "n_learned": 0,
           "n_true": 18,
-          "seconds": 8.8,
+          "seconds": 6.6,
           "n_recordings": 170
         },
         "edges": []
@@ -130,7 +130,7 @@
           "reversed": 0,
           "n_learned": 22,
           "n_true": 18,
-          "seconds": 2.2,
+          "seconds": 1.8,
           "n_recordings": 41
         },
         "edges": [
@@ -235,7 +235,7 @@
           "reversed": 0,
           "n_learned": 22,
           "n_true": 18,
-          "seconds": 2.6,
+          "seconds": 1.9,
           "n_recordings": 51
         },
         "edges": [
@@ -401,7 +401,7 @@
           "reversed": 0,
           "n_learned": 2,
           "n_true": 10,
-          "seconds": 7.6,
+          "seconds": 5.8,
           "n_recordings": 170
         },
         "edges": [
@@ -426,7 +426,7 @@
           "reversed": 0,
           "n_learned": 32,
           "n_true": 10,
-          "seconds": 2.3,
+          "seconds": 1.6,
           "n_recordings": 25
         },
         "edges": [
@@ -571,7 +571,7 @@
           "reversed": 0,
           "n_learned": 32,
           "n_true": 10,
-          "seconds": 2.7,
+          "seconds": 2.6,
           "n_recordings": 35
         },
         "edges": [
@@ -793,7 +793,7 @@
           "reversed": 0,
           "n_learned": 8,
           "n_true": 15,
-          "seconds": 16.8,
+          "seconds": 14.1,
           "n_recordings": 170
         },
         "edges": [
@@ -842,7 +842,7 @@
           "reversed": 0,
           "n_learned": 10,
           "n_true": 15,
-          "seconds": 5.3,
+          "seconds": 4.0,
           "n_recordings": 34
         },
         "edges": [
@@ -899,7 +899,7 @@
           "reversed": 0,
           "n_learned": 10,
           "n_true": 15,
-          "seconds": 7.6,
+          "seconds": 5.9,
           "n_recordings": 44
         },
         "edges": [
@@ -947,5 +947,5 @@
       }
     }
   },
-  "total_seconds": 55.8
+  "total_seconds": 44.4
 }
