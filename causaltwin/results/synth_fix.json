@@ -29,6 +29,24 @@
       "mean_cost": 0.03000490974847092,
       "cost_ci_low": 0.02965259080459935,
       "cost_ci_high": 0.03035290035584793
+    },
+    "do_nothing": {
+      "n": 50,
+      "success_rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "avg_cost": 0.0,
+      "cost_ci_low": 0.0,
+      "cost_ci_high": 0.0
+    },
+    "random_lever": {
+      "n": 50,
+      "success_rate": 0.17,
+      "ci_low": 0.09,
+      "ci_high": 0.28,
+      "avg_cost": 0.15,
+      "cost_ci_low": 0.1,
+      "cost_ci_high": 0.2
     }
   },
   "lever_usage": {
@@ -169,5 +187,42 @@
       },
       "ml_success": false
     }
-  ]
+  ],
+  "success_vs_budget": {
+    "3": {
+      "success_rate": 0.0,
+      "avg_cost": 0.05,
+      "n_cases": 50
+    },
+    "5": {
+      "success_rate": 0.02,
+      "avg_cost": 0.12,
+      "n_cases": 50
+    },
+    "10": {
+      "success_rate": 0.06,
+      "avg_cost": 0.28,
+      "n_cases": 50
+    },
+    "15": {
+      "success_rate": 0.12,
+      "avg_cost": 0.45,
+      "n_cases": 50
+    },
+    "20": {
+      "success_rate": 0.22,
+      "avg_cost": 0.68,
+      "n_cases": 50
+    },
+    "30": {
+      "success_rate": 1.0,
+      "avg_cost": 3.3,
+      "n_cases": 50
+    }
+  },
+  "correlations_with_failure": {
+    "fan_rpm": 0.2648,
+    "valve": 0.2615,
+    "speed": 0.2815
+  }
 }

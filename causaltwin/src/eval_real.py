@@ -95,13 +95,43 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
     aligned = [d.reindex(columns=labels).fillna(0.0) for d in real_dfs.values()]
     train = pd.concat(aligned, ignore_index=True)
 
+    # Determine target alarm for this subsystem.
+    alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
+    target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
+
     # All dig_twin runs for this subsystem, split 70/30 by run id.
+    # Stratify by whether the alarm fired so test runs include both fired
+    # and non-fired runs (avoids AUROC=nan when test has only one class).
     all_runs = sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv"))
+    fired_runs = []
+    nonfired_runs = []
+    for run_csv in all_runs:
+        run_df = pd.read_csv(run_csv)
+        sub = run_df[run_df["node"] == target]
+        fired = (
+            not sub.empty
+            and (sub["value"].astype(str).str.lower() == "true").any()
+        )
+        if fired:
+            fired_runs.append(run_csv)
+        else:
+            nonfired_runs.append(run_csv)
+
     rng = np.random.default_rng(seed)
-    perm = rng.permutation(len(all_runs))
-    n_train = int(0.7 * len(all_runs))
-    train_runs = [all_runs[i] for i in perm[:n_train]]
-    test_runs = [all_runs[i] for i in perm[n_train:]]
+    perm_fired = rng.permutation(len(fired_runs))
+    perm_nonfired = rng.permutation(len(nonfired_runs))
+    n_train_fired = max(1, int(0.7 * len(fired_runs)))
+    n_train_nonfired = max(1, int(0.7 * len(nonfired_runs)))
+    train_runs = [
+        fired_runs[i] for i in perm_fired[:n_train_fired]
+    ] + [
+        nonfired_runs[i] for i in perm_nonfired[:n_train_nonfired]
+    ]
+    test_runs = [
+        fired_runs[i] for i in perm_fired[n_train_fired:]
+    ] + [
+        nonfired_runs[i] for i in perm_nonfired[n_train_nonfired:]
+    ]
 
     # Fit CPTs on train dig_twin runs (concatenated), using expert DAG structure.
     train_frames = []
@@ -124,8 +154,6 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
         sim.fit(train_dig, expert_dag(subsystem))
     else:
         sim.fit(train, expert_dag(subsystem))
-    alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
-    target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
     sim.target = target
 
     # Evaluate on held-out test runs only.
