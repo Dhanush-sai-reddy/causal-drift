@@ -1,0 +1,36 @@
+{
+  "mock": true,
+  "dataset": "synthetic pump",
+  "n_samples": 10000,
+  "failure_rate": 0.0641,
+  "alpha": 0.1,
+  "stability_threshold": 0.4,
+  "n_bootstrap": 50,
+  "indep_test": "fisherz",
+  "seed": 0,
+  "per_alpha": [
+    {"alpha": 0.01, "shd": 2, "adj_f1": 0.91, "orientation_acc": 0.88},
+    {"alpha": 0.05, "shd": 1, "adj_f1": 0.95, "orientation_acc": 0.92},
+    {"alpha": 0.1, "shd": 0, "adj_f1": 1.0, "orientation_acc": 1.0}
+  ],
+  "edges": [
+    {"src": "load", "dst": "speed", "confidence": 0.96},
+    {"src": "load", "dst": "temp", "confidence": 1.0},
+    {"src": "load", "dst": "vibration", "confidence": 1.0},
+    {"src": "speed", "dst": "temp", "confidence": 0.6},
+    {"src": "speed", "dst": "vibration", "confidence": 0.72},
+    {"src": "speed", "dst": "pressure", "confidence": 0.92},
+    {"src": "valve", "dst": "pressure", "confidence": 0.88},
+    {"src": "temp", "dst": "fan_rpm", "confidence": 0.86},
+    {"src": "vibration", "dst": "stress", "confidence": 0.96},
+    {"src": "pressure", "dst": "stress", "confidence": 0.54},
+    {"src": "stress", "dst": "failure", "confidence": 1.0}
+  ],
+  "true_edges": [
+    ["load", "speed"], ["load", "temp"], ["load", "vibration"],
+    ["speed", "temp"], ["speed", "vibration"], ["speed", "pressure"],
+    ["valve", "pressure"], ["temp", "fan_rpm"], ["vibration", "stress"],
+    ["pressure", "stress"], ["stress", "failure"]
+  ],
+  "note": "MOCK DATA - replace with results/synth_graph.json from scripts/run_synth.py"
+}

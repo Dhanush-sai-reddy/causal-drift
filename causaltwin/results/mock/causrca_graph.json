@@ -1,0 +1,26 @@
+{
+  "mock": true,
+  "subsystem": "hydraulics",
+  "learner": "pc+ges (causal-learn, stable=True)",
+  "alpha": 0.01,
+  "directed_f1": 0.4,
+  "skeleton_f1": 0.6,
+  "shd": 7,
+  "orientation_acc": 0.75,
+  "published_baseline": {
+    "pc_f1": 0.40,
+    "note": "from the paper, not verified by us (Hydraulics F1 0.40 / SHD 13)"
+  },
+  "edges": [
+    {"src": "Hyd_Pressure", "dst": "Hyd_A_700202", "confidence": 0.72, "comment": "hydraulic pressure out of range -> alarm"},
+    {"src": "Hyd_Pump_Ok", "dst": "Hyd_Pump_On", "confidence": 0.68, "comment": "pump not ok -> pump off"},
+    {"src": "Hyd_Filter_Ok", "dst": "Hyd_A_700207", "confidence": 0.55, "comment": "filter clogged -> alarm"},
+    {"src": "Hyd_Temp_lt_70", "dst": "Hyd_A_700203", "confidence": 0.6, "comment": "temp >= 70C -> warning alarm"}
+  ],
+  "expert_edges": [
+    ["Hyd_Pressure", "Hyd_A_700202"], ["Hyd_Pressure", "Hyd_Valve_P_Up"],
+    ["Hyd_Pump_Ok", "Hyd_Pump_On"], ["Hyd_Filter_Ok", "Hyd_A_700207"],
+    ["Hyd_Temp_lt_70", "Hyd_A_700203"]
+  ],
+  "note": "MOCK DATA - replace with results/causrca_graph.json. Real learned graph scored directed F1 0.0 on steady-state real_op (GATE B not met)."
+}

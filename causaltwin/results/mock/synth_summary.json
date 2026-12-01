@@ -1,0 +1,15 @@
+{
+  "mock": true,
+  "phase": 1,
+  "n_samples": 10000,
+  "failure_rate": 0.0641,
+  "graph_metrics": {"shd": 0, "directed_f1": 1.0, "adjacency_f1": 1.0, "orientation_accuracy": 1.0},
+  "fix_summary": {
+    "causal": {"n": 641, "success_rate": 1.0, "ci_low": 1.0, "ci_high": 1.0, "avg_cost": 3.30, "cost_ci_low": 3.1, "cost_ci_high": 3.5},
+    "correlation": {"n": 641, "success_rate": 0.995, "ci_low": 0.989, "ci_high": 1.0, "avg_cost": 2.29, "cost_ci_low": 2.27, "cost_ci_high": 2.31},
+    "ml_recourse": {"n": 641, "success_rate": 0.056, "ci_low": 0.039, "ci_high": 0.075, "avg_cost": 0.03, "cost_ci_low": 0.029, "cost_ci_high": 0.031}
+  },
+  "lever_usage": {"causal": {"speed": 641, "valve": 641}},
+  "method": "each recommendation applied as do() on the TRUE SCM with same exogenous noise",
+  "note": "MOCK DATA - replace with results/synth_summary.json"
+}

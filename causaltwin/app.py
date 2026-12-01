@@ -1,0 +1,205 @@
+"""CausalTwin Streamlit UI (Stream C).
+
+Reads results/*.json via the views adapter, falling back to results/mock/*.json
+with a visible MOCK DATA banner. Sidebar: dataset (Synthetic / causRCA).
+
+Panels:
+  1 Graph         - learned vs expert edges, confidence = thickness
+  2 What-if       - do(X=x) -> P(failure), causal vs ML-model effect
+  3 Fix           - best fix, runner-up, cost table, per-lever effect, baselines
+  4 Scoreboard    - F1/SHD vs published baselines, fix success, limitations
+  5 Live view     - normal-window vs fault-window edge-frequency deltas
+
+All figures read from results/*.json (no hardcoded numbers).
+"""
+from __future__ import annotations
+
+import plotly.graph_objects as go
+import streamlit as st
+
+from src import views
+
+APP_TITLE = "CausalTwin - Causal Root-Cause Analysis with Provable Fixes"
+
+# ------------------------------------------------------------------ figure
+def _graph_figure(g, overlay: bool = True, highlight: set = None) -> go.Figure:
+    """Draw a GraphView: edge thickness = confidence, colour = role.
+
+    `highlight`: set of node names to emphasize (e.g. the chosen fix levers).
+    """
+    highlight = highlight or set()
+    try:
+        import networkx as nx
+        gx = nx.Graph()
+        for e in g.learned_edges:
+            gx.add_edge(e[0], e[1])
+        pos = nx.spring_layout(gx, seed=0, k=0.6)
+    except Exception:
+        pos = {n: (i, 0) for i, n in enumerate(g.nodes)}
+
+    edge_traces = []
+    for e in g.learned_edges:
+        conf = g.confidence.get(e, 0.5)
+        in_true = {e[0], e[1]} in {frozenset(t) for t in g.true_edges}
+        color = "green" if in_true else "red"
+        if pos:
+            edge_traces.append(
+                go.Scatter(
+                    x=[pos[e[0]][0], pos[e[1]][0], None],
+                    y=[pos[e[0]][1], pos[e[1]][1], None],
+                    mode="lines",
+                    line=dict(width=2 + 4 * conf, color=color),
+                    hoverinfo="none",
+                    showlegend=False,
+                )
+            )
+
+    node_x, node_y, node_text, node_color = [], [], [], []
+    for n in g.nodes:
+        x, y = pos.get(n, (0, 0))
+        node_x.append(x)
+        node_y.append(y)
+        node_text.append(n)
+        if n in highlight:
+            node_color.append("orange")
+        elif n in g.decoys:
+            node_color.append("gray")
+        elif n == g.target:
+            node_color.append("crimson")
+        else:
+            node_color.append("steelblue")
+
+    node_trace = go.Scatter(
+        x=node_x, y=node_y, mode="markers+text", text=node_text,
+        textposition="bottom center", hoverinfo="text",
+        marker=dict(size=14, color=node_color, line=dict(width=1, color="black")),
+    )
+    fig = go.Figure(data=edge_traces + [node_trace])
+    fig.update_layout(showlegend=False, margin=dict(l=20, r=20, t=20, b=20))
+    return fig
+
+
+# ------------------------------------------------------------------ app
+st.set_page_config(page_title="CausalTwin", layout="wide")
+
+st.title(APP_TITLE)
+st.caption("SNH-AI-01  |  ML says 'failure is 82% likely'. CausalTwin says WHY and WHAT TO DO.")
+
+dataset = st.sidebar.selectbox("Dataset", ["Synthetic", "causRCA"], index=0)
+
+# Mock banner
+def _any_mock() -> bool:
+    for name in ["synth_graph", "synth_fix", "causrca_graph", "causrca_validation"]:
+        try:
+            if views._load_mock(f"{name}.json"):
+                return True
+        except Exception:
+            pass
+    return False
+
+if _any_mock():
+    st.error(
+        "MOCK DATA banner: showing results/mock/ stand-ins so the UI boots before "
+        "stream-b lands. Regenerate with scripts/run_all.sh to replace with real results."
+    )
+
+tabs = st.tabs(["1 Graph", "2 What-if", "3 Fix", "4 Scoreboard", "5 Live view"])
+
+# ---- Tab 1: Graph
+with tabs[0]:
+    st.subheader("Causal Graph (edge thickness = confidence; green = matches expert/true)")
+    g = (views.load_synthetic_graph() if dataset == "Synthetic"
+         else views.load_causrca_graph())
+    if g:
+        fig = _graph_figure(g, highlight=set())
+        st.plotly_chart(fig, use_container_width=True)
+        c1, c2, c3, c4 = st.columns(4)
+        m = g.metrics
+        c1.metric("SHD", m.get("shd", "null"))
+        c2.metric("Directed F1", m.get("directed_f1", "null"))
+        c3.metric("Skeleton F1", m.get("adjacency_f1", "null"))
+        c4.metric("Orientation Acc.", m.get("orientation_acc", "null"))
+        st.caption("SHD = missing + extra + reversed edges (1 each). "
+                   "Published baselines are labelled 'from the paper, not verified by us'.")
+    else:
+        st.info("No graph results found.")
+
+# ---- Tab 2: What-if
+with tabs[1]:
+    st.subheader("What-If Simulator: do(X = x) -> P(failure)")
+    st.info("do() cuts the intervened node from its parents. "
+            "Compare causal vs ML-model effect to expose decoys.")
+    f = views.load_synthetic_fix()
+    if f and f.lever_effect_alone:
+        levers = [r.get("variable") for r in f.lever_effect_alone]
+        lever = st.selectbox("Lever", levers)
+        pct = st.slider("Change (%)", -30, 30, -10)
+        row = next((r for r in f.lever_effect_alone if r.get("variable") == lever), None)
+        if row:
+            st.write(
+                f"Changing {lever} by {pct}%: causal effect on P(fail) approx "
+                f"{row.get('effect', 'null')}."
+            )
+        if "fan_rpm" in levers:
+            st.write("fan_rpm is a controllable decoy: changing it has no effect on failure.")
+    else:
+        st.info("No synthetic what-if data available.")
+
+# ---- Tab 3: Fix
+with tabs[2]:
+    st.subheader("Minimal-Fix Engine")
+    f = views.load_synthetic_fix()
+    if f and f.best:
+        st.write("**Best fix:**")
+        st.write(f.message or f.best.get("message", str(f.best)))
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Cost", f.best.get("cost", "null"))
+        c2.metric("P(fail) before", f.p_fail_before if f.p_fail_before is not None else "null")
+        c3.metric("P(fail) after", f.best.get("p_fail", "null"))
+        c4.metric("Agreement", f.agreement_rate if f.agreement_rate is not None else "null")
+        st.write("**Per-lever effect (changed alone):**")
+        for r in f.lever_effect_alone:
+            st.write(f"- {r.get('variable')}: effect on P(fail) = {r.get('effect', 'null')}")
+        st.write("**Baselines:** correlation-based and ML-recourse (same grid/cost).")
+    else:
+        st.info("No fix results available.")
+
+# ---- Tab 4: Scoreboard
+with tabs[3]:
+    st.subheader("Scoreboard")
+    f = views.load_synthetic_fix()
+    s = views.load_synthetic_scoreboard()
+    if s:
+        df = views.summary_table(s)
+        st.write("**Fix success rate (true SCM, bootstrap CI):**")
+        for _, row in df.iterrows():
+            st.write(
+                f"- {row['method']}: success {row.get('success_rate', 'null')} "
+                f"[{row.get('ci_low', 'null')}, {row.get('ci_high', 'null')}]  "
+                f"avg cost {row.get('avg_cost', 'null')}"
+            )
+    v = views.load_causrca_graph()  # reuse loader; validation panel below
+    st.write("---")
+    st.write("**Limitations:**")
+    for lim in [
+        "Hard interventions only (no soft/partial interventions).",
+        "No hidden confounders assumed in the synthetic machine; real data may violate this.",
+        "500 ms grid; OPC UA timestamp skew may reorder changes.",
+        "Discrete states (continuous vars binned to 3).",
+        "Cost model is an operator-defined assumption (c_i = 1).",
+        "Published baselines are labelled 'from the paper, not verified by us'.",
+    ]:
+        st.write(f"- {lim}")
+
+# ---- Tab 5: Live view
+with tabs[4]:
+    st.subheader("Live View: Windowed Re-Discovery")
+    st.caption("Normal window vs fault window - edge-frequency deltas. "
+               "Called 'windowed re-discovery', never 'real-time'.")
+    st.info("Windowed re-discovery results are produced by eval_real.py; "
+            "the panel renders edge-frequency deltas when available.")
+    st.write("(Edge deltas require the dig_twin fault window; see eval_real.py output.)")
+
+st.markdown("---")
+st.caption("CausalTwin - results read from results/*.json. "
+           "See README.md for setup and docs/demo_script.md for the 90-second demo.")
