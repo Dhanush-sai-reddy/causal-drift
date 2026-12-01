@@ -1,0 +1,96 @@
+{
+  "question": "which of our metrics is comparable to the causRCA paper's F1",
+  "answer": "directed_f1 (castle MetricsDAG on our binary matrix)",
+  "max_abs_diff_directed": 0.0,
+  "max_abs_diff_adjacency": 0.2052,
+  "rows": [
+    {
+      "subsystem": "hydraulics",
+      "regime": "dig-twin",
+      "our_directed_f1": 0.45,
+      "our_adjacency_f1": 0.6207,
+      "castle_f1": 0.45,
+      "castle_precision": 0.4091,
+      "castle_recall": 0.5,
+      "castle_shd": 11,
+      "nnz": 22
+    },
+    {
+      "subsystem": "hydraulics",
+      "regime": "pooled",
+      "our_directed_f1": 0.45,
+      "our_adjacency_f1": 0.6207,
+      "castle_f1": 0.45,
+      "castle_precision": 0.4091,
+      "castle_recall": 0.5,
+      "castle_shd": 11,
+      "nnz": 22
+    },
+    {
+      "subsystem": "coolant",
+      "regime": "obs-only",
+      "our_directed_f1": 0.0,
+      "our_adjacency_f1": 0.0,
+      "castle_f1": NaN,
+      "castle_precision": 0.0,
+      "castle_recall": 0.0,
+      "castle_shd": 11,
+      "nnz": 2
+    },
+    {
+      "subsystem": "coolant",
+      "regime": "dig-twin",
+      "our_directed_f1": 0.3333,
+      "our_adjacency_f1": 0.5385,
+      "castle_f1": 0.3333,
+      "castle_precision": 0.2188,
+      "castle_recall": 0.7,
+      "castle_shd": 12,
+      "nnz": 32
+    },
+    {
+      "subsystem": "coolant",
+      "regime": "pooled",
+      "our_directed_f1": 0.3333,
+      "our_adjacency_f1": 0.5385,
+      "castle_f1": 0.3333,
+      "castle_precision": 0.2188,
+      "castle_recall": 0.7,
+      "castle_shd": 12,
+      "nnz": 32
+    },
+    {
+      "subsystem": "probe",
+      "regime": "obs-only",
+      "our_directed_f1": 0.2609,
+      "our_adjacency_f1": 0.3158,
+      "castle_f1": 0.2609,
+      "castle_precision": 0.375,
+      "castle_recall": 0.2,
+      "castle_shd": 13,
+      "nnz": 8
+    },
+    {
+      "subsystem": "probe",
+      "regime": "dig-twin",
+      "our_directed_f1": 0.32,
+      "our_adjacency_f1": 0.4,
+      "castle_f1": 0.32,
+      "castle_precision": 0.4,
+      "castle_recall": 0.2667,
+      "castle_shd": 12,
+      "nnz": 10
+    },
+    {
+      "subsystem": "probe",
+      "regime": "pooled",
+      "our_directed_f1": 0.32,
+      "our_adjacency_f1": 0.4,
+      "castle_f1": 0.32,
+      "castle_precision": 0.4,
+      "castle_recall": 0.2667,
+      "castle_shd": 12,
+      "nnz": 10
+    }
+  ]
+}
