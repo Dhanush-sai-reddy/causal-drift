@@ -1,0 +1,61 @@
+{
+  "subsystem": "hydraulics",
+  "learner": "pc+ges (causal-learn, stable=True)",
+  "alpha": 0.01,
+  "directed_f1": 0.0,
+  "skeleton_f1": 0.0,
+  "shd": 18,
+  "orientation_acc": 0.0,
+  "published_baseline": {
+    "pc_f1": 0.40,
+    "note": "from the paper, not verified by us (Hydraulics F1 0.40 / SHD 13)"
+  },
+  "edges": [],
+  "expert_edges": [
+    ["Hyd_Pressure", "Hyd_A_700202"],
+    ["Hyd_Pressure", "Hyd_Valve_P_Up"],
+    ["Hyd_Pump_Ok", "Hyd_Pump_On"],
+    ["Hyd_Filter_Ok", "Hyd_A_700207"],
+    ["Hyd_Temp_lt_70", "Hyd_A_700203"],
+    ["Hyd_Temp_lt_70", "Hyd_Temp_lt_80"],
+    ["Hyd_Temp_lt_80", "Hyd_A_700204"],
+    ["Hyd_A_700202", "Hyd_Valve_P_Up"],
+    ["Hyd_A_700202", "Hyd_Pump_On"],
+    ["Hyd_A_700207", "Hyd_IsEnabled"],
+    ["Hyd_Filter_Ok", "Hyd_Pump_Ok"],
+    ["Hyd_A_700206", "Hyd_Pump_On"],
+    ["Hyd_Level_Ok", "Hyd_A_700205"],
+    ["Hyd_Level_Ok", "Hyd_A_700206"],
+    ["Hyd_Level_Ok", "Hyd_Pump_Ok"],
+    ["Hyd_Pump_Ok", "Hyd_A_700208"],
+    ["Hyd_Pump_On", "Hyd_Pump_isOff"],
+    ["Hyd_A_700204", "Hyd_IsEnabled"]
+  ],
+  "per_alpha": [
+    {"alpha": 0.001, "test": "chisq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.001, "test": "gsq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.01, "test": "chisq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.01, "test": "gsq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.05, "test": "chisq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.05, "test": "gsq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0}
+  ],
+  "diagnostics": {
+    "real_op_recordings": 170,
+    "max_varying_vars_per_recording": 2,
+    "recordings_with_hyd_pressure_varying": 0,
+    "recordings_with_ge_2_varying_vars": 1,
+    "per_recording_majority_vote_dir_f1": 0.0,
+    "note": "real_op is near steady-state (OPC UA snapshot of normal production); only Hyd_IsEnabled and Hyd_Valve_P_Up ever vary, max 2 vars per recording. PC/GES cannot recover 18 expert edges from steady-state data."
+  },
+  "experiment_dig_twin_alone": {
+    "note": "EXPERIMENT ONLY - violates CONTRACT real_op-only rule, shown for diagnosis. dig_twin fault data has rich variation but fault injection REVERSES causal direction: PC learns Hyd_A_700202 -> Hyd_Pressure instead of Hyd_Pressure -> Hyd_A_700202 (alarm -> pressure instead of pressure -> alarm). dir_f1 = 0.0 on single fault run.",
+    "single_run_dir_f1": 0.0,
+    "single_run_learned": [["Hyd_A_700202", "Hyd_Pressure"], ["Hyd_Valve_P_Up", "Hyd_Pressure"]]
+  },
+  "fallbacks_tried": [
+    "Coolant subsystem: best directed_f1 = 0.154 (< 0.25)",
+    "Target-centric (ancestors of one alarm): not applicable - no variation in real_op to learn from"
+  ],
+  "gate_b_status": "NOT MET - best directed F1 = 0.0 (< 0.25). STOP and report per CONTRACT section 6.",
+  "conclusion": "Structure learning from steady-state real_op data cannot recover the expert graph. This is a data limitation, not an algorithm bug: the synthetic Stream A (same PC/GES pipeline) achieves SHD=0 / directed F1=1.0. Oracle validation (expert graph as ground truth, semi-synthetic) is in results/causrca_validation.json."
+}

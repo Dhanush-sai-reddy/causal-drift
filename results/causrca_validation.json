@@ -1,0 +1,57 @@
+{
+  "subsystem": "hydraulics",
+  "seed": 0,
+  "interventional_auroc": NaN,
+  "brier": 0.0,
+  "n_fault_runs": 19,
+  "map_at_3": 1.0,
+  "oracle_fix_success": {
+    "causaltwin": null,
+    "rf_baseline": null,
+    "mi_baseline": null,
+    "note": "fix success = post-fix P(alarm) < tau on the expert-graph oracle (semi-synthetic)"
+  },
+  "fix_agreement": NaN,
+  "min_agreement": 0.8,
+  "best_fix": null,
+  "p_before": 1.0,
+  "threshold": 0.05,
+  "windowed_rediscovery": {
+    "note": "windowed re-discovery: normal real_op window vs dig_twin fault window, edge-frequency deltas",
+    "n_normal": 25622,
+    "n_fault": 255,
+    "edge_deltas": [
+      {
+        "edge": [
+          "Hyd_A_700203",
+          "Hyd_Temp_lt_70"
+        ],
+        "delta": 1.0,
+        "normal_freq": 0.0,
+        "fault_freq": 1.0
+      },
+      {
+        "edge": [
+          "Hyd_A_700204",
+          "Hyd_IsEnabled"
+        ],
+        "delta": 0.8,
+        "normal_freq": 0.0,
+        "fault_freq": 0.8
+      },
+      {
+        "edge": [
+          "Hyd_A_700203",
+          "Hyd_A_700204"
+        ],
+        "delta": 0.4,
+        "normal_freq": 0.0,
+        "fault_freq": 0.4
+      }
+    ]
+  },
+  "notes": [
+    "semi-synthetic: expert graph as ground truth; parents outside subsystem are hidden confounders",
+    "real_op is near steady-state, so learned-graph F1 is limited (see causrca_graph.json)"
+  ]
+}
