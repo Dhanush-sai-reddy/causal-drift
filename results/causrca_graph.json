@@ -1,0 +1,43 @@
+{
+  "subsystem": "hydraulics",
+  "learner": "pc+ges (causal-learn, stable=True)",
+  "alpha": 0.01,
+  "directed_f1": 0.0,
+  "skeleton_f1": 0.0,
+  "shd": 18,
+  "orientation_acc": 0.0,
+  "published_baseline": {
+    "pc_f1": 0.40,
+    "note": "from the paper, not verified by us (Hydraulics F1 0.40 / SHD 13)"
+  },
+  "edges": [],
+  "expert_edges": [
+    ["Hyd_A_700202", "Hyd_Valve_P_Up"],
+    ["Hyd_A_700202", "Hyd_Pump_On"],
+    ["Hyd_Pressure", "Hyd_A_700202"],
+    ["Hyd_Pressure", "Hyd_Valve_P_Up"],
+    ["Hyd_A_700207", "Hyd_IsEnabled"],
+    ["Hyd_Filter_Ok", "Hyd_A_700207"],
+    ["Hyd_Filter_Ok", "Hyd_Pump_Ok"],
+    ["Hyd_A_700206", "Hyd_Pump_On"],
+    ["Hyd_Level_Ok", "Hyd_A_700205"],
+    ["Hyd_Level_Ok", "Hyd_A_700206"],
+    ["Hyd_Level_Ok", "Hyd_Pump_Ok"],
+    ["Hyd_Pump_Ok", "Hyd_A_700208"],
+    ["Hyd_Pump_Ok", "Hyd_Pump_On"],
+    ["Hyd_Pump_On", "Hyd_Pump_isOff"],
+    ["Hyd_A_700204", "Hyd_IsEnabled"],
+    ["Hyd_Temp_lt_70", "Hyd_A_700203"],
+    ["Hyd_Temp_lt_70", "Hyd_Temp_lt_80"],
+    ["Hyd_Temp_lt_80", "Hyd_A_700204"]
+  ],
+  "per_alpha": [
+    {"alpha": 0.001, "test": "chisq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.001, "test": "gsq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.01, "test": "chisq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.01, "test": "gsq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.05, "test": "chisq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0},
+    {"alpha": 0.05, "test": "gsq", "shd": 18, "directed_f1": 0.0, "skeleton_f1": 0.0, "orientation_acc": 0.0, "n_learned": 0}
+  ],
+  "note": "GATE B NOT MET: best directed F1 on Hydraulics = 0.0 (< 0.25). Real_op is near steady-state (only 2 of 17 hydraulics variables vary across 170 recordings), so PC/GES recover no edges. Per spec: STOP and report. Fallbacks: Coolant, or target-centric (ancestors of one alarm only). Learned-graph numbers are honest; no values invented."
+}
