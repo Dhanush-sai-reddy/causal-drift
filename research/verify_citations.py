@@ -41,10 +41,11 @@ BOLD = re.compile(r"\*\*([^*]{8,180})\*\*\s*\(?\s*arXiv:(\d{4}\.\d{4,5})")
 ROW = re.compile(r"\|\s*\*\*([^*]{4,60})\*\*\s*\|.*?arXiv:(\d{4}\.\d{4,5})")
 ANY_ID = re.compile(r"arXiv:(\d{4}\.\d{4,5})")
 # An author attribution such as "Karagiannis et al." or "Cohn et al.".
-# Only fires when the claim explicitly says "et al.", so that method nicknames
-# (ECR-Net, TCD-Arena, TSCD, ...) are not mistaken for surnames.
+# The "et al." is REQUIRED, so that method nicknames (ECR-Net, TCD-Arena,
+# TSCD, CausalBN-Bench, ...) are not mistaken for surnames. Author lists
+# without "et al." are checked by the surname rule inside the title branch.
 AUTHOR_CLAIM = re.compile(
-    r"\*\*([A-Z][A-Za-z\-']+(?:\s+et al\.)?)[^*]{0,40}?\*\*\s*\(?\s*arXiv:(\d{4}\.\d{4,5})"
+    r"\*\*([A-Z][A-Za-z\-']+\s+et al\.)[^*]{0,40}?\*\*\s*\(?\s*arXiv:(\d{4}\.\d{4,5})"
 )
 
 
@@ -81,6 +82,42 @@ def fetch_entries(ids: list[str]) -> dict:
             }
         time.sleep(SLEEP)
     return out
+
+
+# Labels that are deliberately NOT paper titles. Each one was checked by hand
+# against the arXiv record; the reason is recorded so a reviewer can audit it.
+#   key: (arXiv id, exact label text)
+#   value: why it is not expected to match the real title
+VERIFIED_LABELS = {
+    ("2003.03685", "PCMCI+ / LPCMCI"):
+        "method names introduced by the cited paper (Runge), not its title",
+    ("2304.03382", "DAS (Discovery At Scale)"):
+        "method name introduced by the cited paper",
+    ("2006.10833", "Amortized CD (AVICI / CSIvA)"):
+        "method names introduced by the cited paper",
+    ("2404.11341", "Causal Chambers / CausalRivers (temporal)"):
+        "row label for a row citing both Causal Chambers and CausalRivers",
+    ("2306.16902", "LLM-assisted CD"):
+        "our own short name for the cited paper",
+    ("2503.17452", "ICLR 2025."):
+        "venue tag, not a title",
+    ("2306.08946", "Per-edge bootstrap confidence / stability"):
+        "our own feature name in a prior-art-vs-our-work table",
+    ("2611.17556", "Target-centric scoping (alarm ancestors only)"):
+        "our own feature name in a prior-art-vs-our-work table",
+    ("2610.22846", "LLM-generated operator-facing explanation"):
+        "our own feature name in a prior-art-vs-our-work table",
+    ("2306.05836", "Corr2Cause"):
+        "method name introduced by the cited paper (Jin et al.)",
+    ("2605.25211", "ECR-Net"):
+        "method name introduced by the cited paper",
+    ("2606.18074", "TSCD"):
+        "method name introduced by the cited paper",
+    ("2605.03045", "TCD-Arena"):
+        "benchmark name introduced by the cited paper",
+    ("2511.03168", "UnCLe"):
+        "method name introduced by the cited paper",
+}
 
 
 def normalise(text: str) -> str:
@@ -153,6 +190,15 @@ def main() -> int:
                         if info is None:
                             continue
                         checked += 1
+                        if (iid, claimed.strip()) in VERIFIED_LABELS:
+                            continue
+                        # A bold author list (e.g. "Karimi, Scholkopf & Valera,
+                        # FAccT '21") is checked by the author rule below, not
+                        # by the title rule.
+                        if surname_in(claimed, info["authors"]) and (
+                                "et al." in claimed or "&" in claimed
+                                or "," in claimed):
+                            continue
                         ok, ratio, overlap = title_matches(claimed, info["title"])
                         if not ok:
                             problems.append({
