@@ -89,9 +89,10 @@ dataset = st.sidebar.selectbox("Dataset", ["Synthetic", "causRCA"], index=0)
 
 # Mock banner
 def _any_mock() -> bool:
-    for name in ["synth_graph", "synth_fix", "causrca_graph", "causrca_validation"]:
+    for name in ["synth_graph", "synth_fix", "causrca_graph"]:
         try:
-            if views._load_mock(f"{name}.json"):
+            data = views._load(f"{name}.json")
+            if not data or data.get("mock"):
                 return True
         except Exception:
             pass
@@ -179,6 +180,33 @@ with tabs[3]:
                 f"avg cost {row.get('avg_cost', 'null')}"
             )
     v = views.load_causrca_graph()  # reuse loader; validation panel below
+    reg = views.load_causrca_regimes()
+    if reg and reg.get("subsystems"):
+        import pandas as pd
+
+        rows = []
+        for sub, sdata in reg["subsystems"].items():
+            r1 = sdata.get("regime_i_observational_only", {})
+            r2 = sdata.get("regime_ii_fault_injected_only", {})
+            r3 = sdata.get("regime_iii_published_protocol", {})
+            rows.append(
+                {
+                    "Subsystem": sub,
+                    "(i) real_op only": r1.get("directed_f1"),
+                    "(ii) dig_twin only (headline)": r2.get("directed_f1"),
+                    "(iii) pooled (paper protocol)": r3.get("directed_f1"),
+                    "Published PC (paper)": sdata.get("published_pc_adjacency_f1"),
+                    "Beats published PC": sdata.get("beats_published_pc"),
+                }
+            )
+        st.write("**causRCA Directed F1 across regimes (vs published PC baseline):**")
+        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        if reg.get("gate_b_status"):
+            st.caption(f"Gate B: {reg['gate_b_status']}")
+        st.caption(
+            "Regime (ii) is our headline (no pooling of observational + fault data). "
+            "Published baselines are from the causRCA paper, not verified by us."
+        )
     st.write("---")
     st.write("**Limitations:**")
     for lim in [

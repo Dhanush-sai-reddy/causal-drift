@@ -15,23 +15,24 @@ run_stream_a() {
   log "Stream A done in $(( $(date +%s) - start ))s"
 }
 
-run_stream_b_validation() {
-  log "=== Stream B: causRCA validation (eval_real.py) ==="
+run_stream_b_regimes() {
+  log "=== Stream B: causRCA three-regime graph experiment (run_regimes.py) ==="
   local start=$(date +%s)
-  PYTHONWARNINGS=ignore .venv/bin/python -c "
-import sys; sys.path.insert(0,'causaltwin')
-from src import eval_real
-eval_real.run_all(subsystem='hydraulics', seed=0)
-"
-  log "Stream B validation done in $(( $(date +%s) - start ))s"
+  PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/run_regimes.py
+  log "Stream B regimes done in $(( $(date +%s) - start ))s"
+
+  log "=== Stream B: finalize Gate B (finalize_gate_b.py) ==="
+  local start2=$(date +%s)
+  PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/finalize_gate_b.py
+  log "Stream B Gate B finalized in $(( $(date +%s) - start2 ))s"
 }
 
 case "${1:-all}" in
   a) run_stream_a ;;
-  b) run_stream_b_validation ;;
+  b) run_stream_b_regimes ;;
   all|*)
     run_stream_a
-    run_stream_b_validation
+    run_stream_b_regimes
     ;;
 esac
 log "ALL DONE. Results in causaltwin/results/"

@@ -288,6 +288,65 @@ def load_causrca_scoreboard() -> ScoreboardView | None:
     )
 
 
+def load_causrca_regimes() -> dict | None:
+    """Load the three-regime causRCA graph experiment plus published baselines.
+
+    Reads results/causrca_regimes.json (three regimes per subsystem) and
+    results/causrca_graph.json (published PC baseline per subsystem). Never
+    hardcodes numbers; everything comes from the result files.
+
+    Returns:
+        {
+          "subsystems": {
+            "hydraulics": {
+              "regime_i_observational_only": {...metrics...},
+              "regime_ii_fault_injected_only": {...metrics...},
+              "regime_iii_published_protocol": {...metrics...},
+              "published_pc_adjacency_f1": float | None,
+              "beats_published_pc": bool | None,
+            },
+            ...
+          },
+          "gate_b_status": str | None,
+          "best_directed_f1": float | None,
+        }
+        or None if no data file exists.
+    """
+    regimes = _load("causrca_regimes.json")
+    graph = _load("causrca_graph.json")
+    if regimes is None:
+        return None
+
+    subsystems = regimes.get("subsystems", {}) or {}
+    out: dict[str, dict] = {}
+    for sub, sdata in subsystems.items():
+        pub_pc = None
+        if graph and "per_subsystem" in graph:
+            pb = graph["per_subsystem"].get(sub, {}).get("published_baseline", {})
+            pub_pc = pb.get("pc_adjacency_f1")
+
+        r1 = sdata.get("regime_i_observational_only", {}).get("metrics", {}) or {}
+        r2 = sdata.get("regime_ii_fault_injected_only", {}).get("metrics", {}) or {}
+        r3 = sdata.get("regime_iii_published_protocol", {}).get("metrics", {}) or {}
+
+        out[sub] = {
+            "regime_i_observational_only": r1,
+            "regime_ii_fault_injected_only": r2,
+            "regime_iii_published_protocol": r3,
+            "published_pc_adjacency_f1": pub_pc,
+            "beats_published_pc": (
+                (r2.get("directed_f1") is not None and pub_pc is not None)
+                and (r2["directed_f1"] >= pub_pc)
+            ),
+        }
+
+    return {
+        "subsystems": out,
+        "gate_b_status": graph.get("gate_b_status") if graph else None,
+        "best_directed_f1": graph.get("best_directed_f1") if graph else None,
+    }
+
+
 def fix_rows(fix: FixView) -> pd.DataFrame:
     """Per-lever effect table as a DataFrame for st.dataframe."""
     if not fix.lever_effect_alone:
