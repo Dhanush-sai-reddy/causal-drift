@@ -1,0 +1,156 @@
+{
+  "dataset": "synthetic pump",
+  "n_samples": 10000,
+  "failure_rate": 0.0641,
+  "alpha": 0.1,
+  "stability_threshold": 0.4,
+  "n_bootstrap": 50,
+  "indep_test": "fisherz",
+  "failure_method": "binary failure node attached as leaf by gradient-boosting permutation importance (Fisher-Z is invalid on binary variables)",
+  "failure_parents": [
+    "stress"
+  ],
+  "metrics": {
+    "shd": 0,
+    "adjacency_precision": 1.0,
+    "adjacency_recall": 1.0,
+    "adjacency_f1": 1.0,
+    "directed_precision": 1.0,
+    "directed_recall": 1.0,
+    "directed_f1": 1.0,
+    "orientation_accuracy": 1.0,
+    "n_true_edges": 11,
+    "n_learned_edges": 11
+  },
+  "learned": {
+    "edges": [
+      [
+        "load",
+        "speed"
+      ],
+      [
+        "load",
+        "temp"
+      ],
+      [
+        "load",
+        "vibration"
+      ],
+      [
+        "pressure",
+        "stress"
+      ],
+      [
+        "speed",
+        "pressure"
+      ],
+      [
+        "speed",
+        "temp"
+      ],
+      [
+        "speed",
+        "vibration"
+      ],
+      [
+        "stress",
+        "failure"
+      ],
+      [
+        "temp",
+        "fan_rpm"
+      ],
+      [
+        "valve",
+        "pressure"
+      ],
+      [
+        "vibration",
+        "stress"
+      ]
+    ],
+    "edge_confidence": {
+      "load->temp": 1.0,
+      "valve->pressure": 0.88,
+      "speed->pressure": 0.92,
+      "load->speed": 0.96,
+      "load->vibration": 1.0,
+      "vibration->stress": 0.96,
+      "temp->fan_rpm": 0.86,
+      "pressure->stress": 0.54,
+      "speed->temp": 0.6,
+      "speed->vibration": 0.72,
+      "stress->failure": 1.0
+    },
+    "alpha": 0.1,
+    "n_bootstrap": 50,
+    "stability_threshold": 0.4,
+    "indep_test": "fisherz",
+    "failure_parents": [
+      "stress"
+    ],
+    "failure_method": "binary failure node attached as leaf by gradient-boosting permutation importance (Fisher-Z is invalid on binary variables)",
+    "undirected_remaining": [
+      [
+        "speed",
+        "temp"
+      ],
+      [
+        "speed",
+        "vibration"
+      ]
+    ],
+    "orientation_log": [
+      "speed-temp: BIC 47048.02 vs 112677.18 -> speed->temp",
+      "speed-vibration: BIC 14533.65 vs 106420.81 -> speed->vibration",
+      "GES second opinion added 0 directed edges"
+    ]
+  },
+  "true_edges": [
+    [
+      "load",
+      "speed"
+    ],
+    [
+      "load",
+      "temp"
+    ],
+    [
+      "load",
+      "vibration"
+    ],
+    [
+      "pressure",
+      "stress"
+    ],
+    [
+      "speed",
+      "pressure"
+    ],
+    [
+      "speed",
+      "temp"
+    ],
+    [
+      "speed",
+      "vibration"
+    ],
+    [
+      "stress",
+      "failure"
+    ],
+    [
+      "temp",
+      "fan_rpm"
+    ],
+    [
+      "valve",
+      "pressure"
+    ],
+    [
+      "vibration",
+      "stress"
+    ]
+  ],
+  "true_dag_note": "temp is a decoy (correlated with failure, no causal path); fan_rpm is a controllable decoy (descendant of temp, no path to failure)"
+}

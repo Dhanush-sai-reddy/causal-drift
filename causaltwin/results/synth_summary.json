@@ -1,0 +1,59 @@
+{
+  "phase": 1,
+  "n_samples": 10000,
+  "failure_rate": 0.0641,
+  "graph_metrics": {
+    "shd": 0,
+    "adjacency_precision": 1.0,
+    "adjacency_recall": 1.0,
+    "adjacency_f1": 1.0,
+    "directed_precision": 1.0,
+    "directed_recall": 1.0,
+    "directed_f1": 1.0,
+    "orientation_accuracy": 1.0,
+    "n_true_edges": 11,
+    "n_learned_edges": 11
+  },
+  "fix_summary": {
+    "causal": {
+      "n": 641,
+      "success_rate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "mean_cost": 3.301470653802994,
+      "cost_ci_low": 3.290248979503165,
+      "cost_ci_high": 3.312771957139251
+    },
+    "correlation": {
+      "n": 641,
+      "success_rate": 0.9953198127925117,
+      "ci_low": 0.9890795631825273,
+      "ci_high": 1.0,
+      "mean_cost": 2.292287194461565,
+      "cost_ci_low": 2.2782894559881104,
+      "cost_ci_high": 2.3055508658537986
+    },
+    "ml_recourse": {
+      "n": 641,
+      "success_rate": 0.056162246489859596,
+      "ci_low": 0.0390015600624025,
+      "ci_high": 0.0748829953198128,
+      "mean_cost": 0.03000490974847092,
+      "cost_ci_low": 0.02965259080459935,
+      "cost_ci_high": 0.03035290035584793
+    }
+  },
+  "lever_usage": {
+    "causal": {
+      "speed": 641,
+      "valve": 641
+    },
+    "correlation": {
+      "speed": 641
+    },
+    "ml_recourse": {
+      "valve": 641
+    }
+  },
+  "runtime_seconds": 438.1
+}

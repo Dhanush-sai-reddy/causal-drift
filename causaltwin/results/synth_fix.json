@@ -1,0 +1,173 @@
+{
+  "n_cases": 641,
+  "threshold": 0.05,
+  "method": "each recommendation is applied as do() on the TRUE SCM using the same exogenous noise row as the original failure",
+  "summary": {
+    "causal": {
+      "n": 641,
+      "success_rate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "mean_cost": 3.301470653802994,
+      "cost_ci_low": 3.290248979503165,
+      "cost_ci_high": 3.312771957139251
+    },
+    "correlation": {
+      "n": 641,
+      "success_rate": 0.9953198127925117,
+      "ci_low": 0.9890795631825273,
+      "ci_high": 1.0,
+      "mean_cost": 2.292287194461565,
+      "cost_ci_low": 2.2782894559881104,
+      "cost_ci_high": 2.3055508658537986
+    },
+    "ml_recourse": {
+      "n": 641,
+      "success_rate": 0.056162246489859596,
+      "ci_low": 0.0390015600624025,
+      "ci_high": 0.0748829953198128,
+      "mean_cost": 0.03000490974847092,
+      "cost_ci_low": 0.02965259080459935,
+      "cost_ci_high": 0.03035290035584793
+    }
+  },
+  "lever_usage": {
+    "causal": {
+      "speed": 641,
+      "valve": 641
+    },
+    "correlation": {
+      "speed": 641
+    },
+    "ml_recourse": {
+      "valve": 641
+    }
+  },
+  "examples": [
+    {
+      "case_row": 6,
+      "current": {
+        "load": 126.08,
+        "speed": 1759.327,
+        "valve": 65.307,
+        "temp": 78.606,
+        "vibration": 7.501,
+        "pressure": 5.34,
+        "fan_rpm": 2339.489,
+        "stress": 95.089
+      },
+      "causal_actions": {
+        "valve": -1.0
+      },
+      "causal_success": true,
+      "correlation_actions": {
+        "speed": -25.0
+      },
+      "correlation_success": true,
+      "ml_actions": {
+        "valve": -1.0
+      },
+      "ml_success": false
+    },
+    {
+      "case_row": 39,
+      "current": {
+        "load": 129.869,
+        "speed": 1629.488,
+        "valve": 62.529,
+        "temp": 80.789,
+        "vibration": 5.828,
+        "pressure": 5.425,
+        "fan_rpm": 2265.276,
+        "stress": 72.8
+      },
+      "causal_actions": {
+        "valve": -1.0
+      },
+      "causal_success": true,
+      "correlation_actions": {
+        "speed": -30.0
+      },
+      "correlation_success": true,
+      "ml_actions": {
+        "valve": -1.0
+      },
+      "ml_success": false
+    },
+    {
+      "case_row": 53,
+      "current": {
+        "load": 113.129,
+        "speed": 1527.705,
+        "valve": 64.052,
+        "temp": 75.666,
+        "vibration": 3.888,
+        "pressure": 7.004,
+        "fan_rpm": 2274.888,
+        "stress": 74.166
+      },
+      "causal_actions": {
+        "valve": -1.0
+      },
+      "causal_success": true,
+      "correlation_actions": {
+        "speed": -30.0
+      },
+      "correlation_success": true,
+      "ml_actions": {
+        "valve": -1.0
+      },
+      "ml_success": false
+    },
+    {
+      "case_row": 66,
+      "current": {
+        "load": 131.669,
+        "speed": 1548.454,
+        "valve": 50.558,
+        "temp": 81.87,
+        "vibration": 5.156,
+        "pressure": 5.885,
+        "fan_rpm": 2465.3,
+        "stress": 71.219
+      },
+      "causal_actions": {
+        "valve": -1.0
+      },
+      "causal_success": true,
+      "correlation_actions": {
+        "speed": -30.0
+      },
+      "correlation_success": true,
+      "ml_actions": {
+        "valve": -1.0
+      },
+      "ml_success": false
+    },
+    {
+      "case_row": 67,
+      "current": {
+        "load": 126.407,
+        "speed": 1486.762,
+        "valve": 66.846,
+        "temp": 77.577,
+        "vibration": 5.262,
+        "pressure": 5.846,
+        "fan_rpm": 2194.363,
+        "stress": 70.512
+      },
+      "causal_actions": {
+        "valve": -1.0
+      },
+      "causal_success": true,
+      "correlation_actions": {
+        "speed": -30.0
+      },
+      "correlation_success": true,
+      "ml_actions": {
+        "valve": -1.0
+      },
+      "ml_success": false
+    }
+  ]
+}

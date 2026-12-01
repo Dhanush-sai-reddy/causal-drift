@@ -198,7 +198,6 @@ def find_fix(
     seed: int = 0,
     levers: Sequence[str] | None = None,
     report_levers: Sequence[str] | None = None,
-    use_evidence: bool = True,
     evaluate_lever_effect_alone: bool = True,
 ) -> FixResult:
     """Search for the cheapest intervention set that pushes P(fail) below threshold.
@@ -217,8 +216,10 @@ def find_fix(
 
     def evaluate(actions: tuple[Action, ...]) -> FixCandidate:
         iv = _interventions_from_actions(actions, current)
-        ev = _valid_evidence(simulator, current, iv) if use_evidence else None
-        p_fail = simulator.p_fail(interventions=iv, evidence=ev)
+        # Evaluate interventions MARGINALLY (no evidence pinned). Pinning the
+        # observed state -- which includes the failure mediator stress -- would
+        # bias every candidate and make decoys look effective.
+        p_fail = simulator.p_fail(interventions=iv, evidence=None)
         return FixCandidate(
             actions=actions,
             cost=sum(a.cost for a in actions),
@@ -244,16 +245,17 @@ def find_fix(
                     evaluated.append(evaluate((a1, a2)))
 
     feasible = sorted(
-        (c for c in evaluated if c.p_fail < threshold), key=lambda c: (c.cost, c.p_fail)
+        (c for c in evaluated if c.p_fail < threshold), key=lambda c: (c.p_fail, c.cost)
     )
     all_sorted = sorted(evaluated, key=lambda c: (c.cost, c.p_fail))
 
     best = feasible[0] if feasible else None
     runner_up = feasible[1] if len(feasible) > 1 else None
 
-    # Baseline probability under the same evidence, no intervention.
-    base_ev = _valid_evidence(simulator, current, {}) if use_evidence else None
-    before_p = simulator.p_fail(interventions=None, evidence=base_ev)
+    # Baseline probability with no intervention, marginal (no evidence pinned).
+    # Pinning the failure mediator as evidence would understate risk for failing
+    # cases whose failure noise pushed them over the threshold.
+    before_p = simulator.p_fail(interventions=None, evidence=None)
 
     # Per-lever effect when changed alone. Reported for ALL controllable levers,
     # including non-ancestors, so a decoy shows up as "no effect".
