@@ -1,24 +1,198 @@
 {
   "subsystem": "hydraulics",
   "seed": 0,
-  "interventional_auroc": NaN,
-  "brier": NaN,
-  "n_fault_runs": 0,
-  "map_at_3": NaN,
-  "oracle_fix_success": {
-    "causaltwin": null,
-    "rf_baseline": null,
-    "mi_baseline": null,
-    "note": "fix success = post-fix P(alarm) < tau on the expert-graph oracle (semi-synthetic)"
-  },
+  "interventional_auroc": 0.0,
+  "auroc_ci": [
+    0.0,
+    0.0
+  ],
+  "brier": 0.5937120729988109,
+  "n_fault_runs": 13,
+  "n_train_runs": 28,
+  "n_test_runs": 13,
+  "map_at_3": 1.0,
+  "target_alarm": "Hyd_A_700202",
+  "mapping": [
+    {
+      "run": "faultDataset_hydraulics_exp8_run_3.csv",
+      "interventions": {
+        "Hyd_A_700202": 0.0,
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_Pressure": 10000.0,
+        "Hyd_Valve_P_Up": 0.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.0
+    },
+    {
+      "run": "faultDataset_hydraulics_exp15_run_3.csv",
+      "interventions": {
+        "Hyd_A_700202": 0.0,
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_Pressure": 10000.0,
+        "Hyd_Valve_P_Up": 0.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_On": 1.0,
+        "Hyd_A_700203": 0.0,
+        "Hyd_A_700204": 0.0,
+        "Hyd_Temp_lt_70": 1.0,
+        "Hyd_Temp_lt_80": 1.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.0
+    },
+    {
+      "run": "faultDataset_hydraulics_exp8_run_5.csv",
+      "interventions": {
+        "Hyd_A_700202": 0.0,
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_Pressure": 10000.0,
+        "Hyd_Valve_P_Up": 0.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.0
+    },
+    {
+      "run": "faultDataset_hydraulics_exp8_run_1.csv",
+      "interventions": {
+        "Hyd_A_700202": 0.0,
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_Pressure": 10000.0,
+        "Hyd_Valve_P_Up": 0.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.0
+    },
+    {
+      "run": "faultDataset_hydraulics_exp14_run_2.csv",
+      "interventions": {
+        "Hyd_A_700202": 0.0,
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_Pressure": 10000.0,
+        "Hyd_Valve_P_Up": 0.0,
+        "Hyd_A_700205": 0.0,
+        "Hyd_A_700206": 0.0,
+        "Hyd_Level_Ok": 1.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.0
+    },
+    {
+      "run": "faultDataset_hydraulics_exp9_run_2.csv",
+      "interventions": {
+        "Hyd_A_700202": 0.0,
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_Pressure": 10000.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.0
+    },
+    {
+      "run": "faultDataset_hydraulics_exp18_run_5.csv",
+      "interventions": {
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_A_700205": 0.0,
+        "Hyd_A_700206": 0.0,
+        "Hyd_Level_Ok": 1.0,
+        "Hyd_A_700208": 0.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_Ok": 1.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.49544452608376194
+    },
+    {
+      "run": "faultDataset_hydraulics_exp18_run_4.csv",
+      "interventions": {
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_A_700205": 0.0,
+        "Hyd_A_700206": 0.0,
+        "Hyd_Level_Ok": 1.0,
+        "Hyd_A_700208": 0.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_Ok": 1.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.49544452608376194
+    },
+    {
+      "run": "faultDataset_hydraulics_exp18_run_1.csv",
+      "interventions": {
+        "Hyd_A_700205": 0.0,
+        "Hyd_A_700206": 0.0,
+        "Hyd_Level_Ok": 1.0,
+        "Hyd_A_700208": 0.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_Ok": 1.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.49544452608376194
+    },
+    {
+      "run": "faultDataset_hydraulics_exp12_run_5.csv",
+      "interventions": {
+        "Hyd_IsEnabled": 1.0,
+        "Hyd_A_700205": 0.0,
+        "Hyd_A_700206": 0.0,
+        "Hyd_Level_Ok": 1.0,
+        "Hyd_Pump_isOff": 0.0,
+        "Hyd_Pump_On": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.49544452608376194
+    }
+  ],
   "fix_agreement": NaN,
   "min_agreement": 0.8,
   "best_fix": null,
   "p_before": 1.0,
   "threshold": 0.05,
   "windowed_rediscovery": {
-    "note": "no fault runs found",
-    "edge_deltas": []
+    "note": "windowed re-discovery: normal real_op window vs dig_twin fault window, edge-frequency deltas",
+    "n_normal": 25622,
+    "n_fault": 255,
+    "edge_deltas": [
+      {
+        "edge": [
+          "Hyd_A_700203",
+          "Hyd_Temp_lt_70"
+        ],
+        "delta": 1.0,
+        "normal_freq": 0.0,
+        "fault_freq": 1.0
+      },
+      {
+        "edge": [
+          "Hyd_A_700204",
+          "Hyd_IsEnabled"
+        ],
+        "delta": 0.8,
+        "normal_freq": 0.0,
+        "fault_freq": 0.8
+      },
+      {
+        "edge": [
+          "Hyd_A_700203",
+          "Hyd_A_700204"
+        ],
+        "delta": 0.4,
+        "normal_freq": 0.0,
+        "fault_freq": 0.4
+      }
+    ]
   },
   "notes": [
     "semi-synthetic: expert graph as ground truth; parents outside subsystem are hidden confounders",

@@ -1,4 +1,4 @@
-"""causRCA interventional validation (CONTRACT section 6 / B6).
+"""causalRCA interventional validation (CONTRACT section 6 / B6).
 
 (a) Interventional validation on dig_twin: predict P(alarm | do(cause = fault
     value)) with a model trained on real_op; compare with whether the alarm
@@ -30,7 +30,7 @@ from .oracle import expert_dag
 from .simulator import CausalSimulator
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data" / "causrca"
+DATA = load.data_dir()
 RESULTS = ROOT / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
 
@@ -61,16 +61,18 @@ def fault_metadata(subsystem: str = "hydraulics") -> list[dict]:
 
 
 # ---------------------------------------------------------------- helpers
-def _train_sim(subsystem: str, seed: int, sample: pd.DataFrame | None = None):
+def _train_sim(subsystem: str, seed: int):
     labels = load.subsystem_nodes(subsystem)
     real_dfs = load.load_subsystem_real_op(subsystem, thin=4)
     aligned = [d.reindex(columns=labels).fillna(0.0) for d in real_dfs.values()]
-    train = pd.concat(aligned, ignore_index=True) if sample is None else sample
+    train = pd.concat(aligned, ignore_index=True)
+
+    alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
+    target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
+
     sim = model_mod.DiscreteBNSimulator(target="failure", seed=seed)
     sim.controllable = set(labels)
     sim.fit(train, expert_dag(subsystem))
-    alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
-    target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
     sim.target = target
     return sim, train, target
 
@@ -95,13 +97,9 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
     aligned = [d.reindex(columns=labels).fillna(0.0) for d in real_dfs.values()]
     train = pd.concat(aligned, ignore_index=True)
 
-    # Determine target alarm for this subsystem.
     alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
     target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
 
-    # All dig_twin runs for this subsystem, split 70/30 by run id.
-    # Stratify by whether the alarm fired so test runs include both fired
-    # and non-fired runs (avoids AUROC=nan when test has only one class).
     all_runs = sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv"))
     fired_runs = []
     nonfired_runs = []
@@ -127,54 +125,44 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
     ] + [
         nonfired_runs[i] for i in perm_nonfired[:n_train_nonfired]
     ]
-    test_runs = [
-        fired_runs[i] for i in perm_fired[n_train_fired:]
-    ] + [
+    test_runs = [fired_runs[i] for i in perm_fired[n_train_fired:]] + [
         nonfired_runs[i] for i in perm_nonfired[n_train_nonfired:]
     ]
 
-    # Fit CPTs on train dig_twin runs (concatenated), using expert DAG structure.
     train_frames = []
     for run_csv in train_runs:
-        df = pd.read_csv(run_csv)
-        df = df[df["node"].isin(labels)]
+        df = load.load_recording(run_csv, subsystem_nodes=labels)
         if df.empty:
             continue
-        df_wide = df.pivot_table(index="time_s", columns="node", values="value", aggfunc="last")
-        df_wide = df_wide.reindex(columns=labels).fillna(0.0)
-        train_frames.append(df_wide)
-    if train_frames:
-        train_dig = pd.concat(train_frames, ignore_index=True)
-    else:
-        train_dig = pd.DataFrame(columns=labels)
+        train_frames.append(df)
+    train_dig = pd.concat(train_frames, ignore_index=True) if train_frames else pd.DataFrame(columns=labels)
 
-    sim = model_mod.DiscreteBNSimulator(target="failure", seed=seed)
+    sim = model_mod.DiscreteBNSimulator(target=target, seed=seed)
     sim.controllable = set(labels)
     if not train_dig.empty:
         sim.fit(train_dig, expert_dag(subsystem))
     else:
         sim.fit(train, expert_dag(subsystem))
-    sim.target = target
 
-    # Evaluate on held-out test runs only.
     predicted: list[float] = []
     actual: list[int] = []
     mapping: list[dict] = []
 
     for run_csv in test_runs:
-        run_df = pd.read_csv(run_csv)
+        run_df = load.load_recording(run_csv, subsystem_nodes=labels)
+        if run_df.empty:
+            continue
         run_vals: dict[str, float] = {}
         for mv in labels:
-            sub = run_df[run_df["node"] == mv]
-            if sub.empty:
-                continue
-            vals = pd.to_numeric(sub["value"], errors="coerce").dropna()
-            if vals.empty:
-                continue
-            run_vals[mv] = float(vals.iloc[-1])
+            if mv in run_df.columns:
+                vals = run_df[mv].dropna()
+                if vals.empty:
+                    continue
+                run_vals[mv] = float(vals.iloc[-1])
         if not run_vals:
             continue
-        fired_sub = run_df[run_df["node"] == target]
+        run_df_raw = pd.read_csv(run_csv)
+        fired_sub = run_df_raw[run_df_raw["node"] == target]
         fired = int(
             not fired_sub.empty
             and (fired_sub["value"].astype(str).str.lower() == "true").any()
@@ -205,7 +193,6 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
         except Exception:
             brier = float("nan")
 
-    # Bootstrap CI for AUROC.
     auroc_ci = (float("nan"), float("nan"))
     if len(actual) > 0 and len(set(actual.tolist())) > 1:
         rng = np.random.default_rng(seed)
@@ -239,6 +226,68 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
     }
 
 
+# ---------------------------------------------------------------- B6(b)
+def map_at_3(subsystem: str = "hydraulics", seed: int = 0) -> float:
+    sim, train, target = _train_sim(subsystem, seed)
+    labels = load.subsystem_nodes(subsystem)
+    p_before = sim.p_fail(interventions=None, evidence=None)
+
+    ap_scores = []
+    for run_csv in sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv")):
+        run_df = pd.read_csv(run_csv)
+        run_vals: dict[str, float] = {}
+        for mv in labels:
+            sub = run_df[run_df["node"] == mv]
+            if sub.empty:
+                continue
+            vals = pd.to_numeric(sub["value"], errors="coerce").dropna()
+            if vals.empty:
+                continue
+            run_vals[mv] = float(vals.iloc[-1])
+        if not run_vals:
+            continue
+        try:
+            p = sim.p_fail(interventions=run_vals, evidence=None)
+        except Exception:
+            p = float("nan")
+        predicted_p = p - p_before
+
+        # true cause = variable whose settled value differs most from real_op mean
+        true_var = None
+        max_delta = 0.0
+        for mv in labels:
+            sub = run_df[run_df["node"] == mv]
+            if sub.empty:
+                continue
+            vals = pd.to_numeric(sub["value"], errors="coerce").dropna()
+            if vals.empty:
+                continue
+            delta = abs(float(vals.iloc[-1]) - float(train[mv].mean()))
+            if delta > max_delta:
+                max_delta = delta
+                true_var = mv
+
+        # rank all controllable vars by causal effect
+        effect_rows = []
+        for mv in labels:
+            sub = run_df[run_df["node"] == mv]
+            if sub.empty:
+                continue
+            vals = pd.to_numeric(sub["value"], errors="coerce").dropna()
+            if vals.empty:
+                continue
+            val = float(vals.iloc[-1])
+            try:
+                p_mv = sim.p_fail(interventions={mv: val}, evidence=None)
+            except Exception:
+                continue
+            effect_rows.append((mv, p_mv - p_before))
+        effect_rows.sort(key=lambda x: -x[1])
+        top3 = [e[0] for e in effect_rows[:3]]
+        ap_scores.append(1.0 / (top3.index(true_var) + 1) if true_var in top3 else 0.0)
+    return float(np.mean(ap_scores)) if ap_scores else float("nan")
+
+
 # ---------------------------------------------------------------- B6(d)
 def fixes_with_agreement(
     subsystem: str = "hydraulics",
@@ -268,8 +317,8 @@ def fixes_with_agreement(
         sim.fit(sample, expert_dag(subsystem))
         return sim
 
-    base_sim = build_sim(train)
-    p_before = base_sim.p_fail(interventions=None, evidence=None)
+    sim = build_sim(train)
+    p_before = sim.p_fail(interventions=None, evidence=None)
 
     def search(sim) -> tuple | None:
         """Cheapest single/pair intervention getting P(alarm) < TAU."""
@@ -327,48 +376,41 @@ def fixes_with_agreement(
     }
 
 
-# ---------------------------------------------------------------- B6(b)
-def map_at_3(subsystem: str = "hydraulics", seed: int = 0) -> float:
-    sim, train, target = _train_sim(subsystem, seed)
-    labels = load.subsystem_nodes(subsystem)
-    p_base = sim.p_fail(interventions=None, evidence=None)
+# ---------------------------------------------------------------- driver
+def run_all(subsystem: str = "hydraulics", seed: int = 0) -> dict:
+    inter = interventional_validation(subsystem, seed=seed)
+    fix_ag = fixes_with_agreement(subsystem, seed=seed)
+    map3 = map_at_3(subsystem, seed=seed)
+    window = windowed_rediscovery(subsystem, seed=seed)
 
-    ap_scores = []
-    for run_csv in sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv")):
-        run_df = pd.read_csv(run_csv)
-        effects = []
-        for mv in labels:
-            sub = run_df[run_df["node"] == mv]
-            if sub.empty:
-                continue
-            vals = pd.to_numeric(sub["value"], errors="coerce").dropna()
-            if vals.empty:
-                continue
-            val = float(vals.iloc[-1])
-            try:
-                p = sim.p_fail(interventions={mv: val}, evidence=None)
-                effects.append((mv, p - p_base))
-            except Exception:
-                continue
-        effects.sort(key=lambda x: -x[1])
-        top3 = [e[0] for e in effects[:3]]
-        # true manipulated var = var whose settled value differs most from real_op mean
-        true_mv, max_delta = None, 0.0
-        for mv in labels:
-            sub = run_df[run_df["node"] == mv]
-            if sub.empty:
-                continue
-            vals = pd.to_numeric(sub["value"], errors="coerce").dropna()
-            if vals.empty:
-                continue
-            delta = abs(float(vals.iloc[-1]) - float(train[mv].mean()))
-            if delta > max_delta:
-                max_delta = delta
-                true_mv = mv
-        if true_mv is not None:
-            rank = top3.index(true_mv) + 1 if true_mv in top3 else None
-            ap_scores.append((1.0 / rank) if rank else 0.0)
-    return float(np.mean(ap_scores)) if ap_scores else float("nan")
+    payload = {
+        "subsystem": subsystem,
+        "seed": seed,
+        "interventional_auroc": inter["interventional_auroc"],
+        "auroc_ci": inter["auroc_ci"],
+        "brier": inter["brier"],
+        "n_fault_runs": inter["n_fault_runs"],
+        "n_train_runs": inter.get("n_train_runs"),
+        "n_test_runs": inter.get("n_test_runs"),
+        "map_at_3": map3,
+        "target_alarm": inter["target_alarm"],
+        "mapping": inter["mapping"][:10],
+        "fix_agreement": fix_ag["agreement"],
+        "min_agreement": fix_ag["min_agreement"],
+        "best_fix": fix_ag["best_fix"],
+        "p_before": fix_ag["p_before"],
+        "threshold": fix_ag["threshold"],
+        "windowed_rediscovery": window,
+        "notes": [
+            "semi-synthetic: expert graph as ground truth; parents outside subsystem are hidden confounders",
+            "real_op is near steady-state, so learned-graph F1 is limited (see causrca_graph.json)",
+        ],
+    }
+    out_path = RESULTS / f"causrca_validation.json"
+    with open(out_path, "w") as fh:
+        json.dump(payload, fh, indent=2, default=str)
+    print(f"wrote {out_path}")
+    return payload
 
 
 # ---------------------------------------------------------------- B6(e)
@@ -412,38 +454,5 @@ def windowed_rediscovery(subsystem: str = "hydraulics", seed: int = 0) -> dict:
         "note": "windowed re-discovery: normal real_op window vs dig_twin fault window, edge-frequency deltas",
         "n_normal": len(normal),
         "n_fault": len(fault),
-        "edge_deltas": deltas[:20],
+        "edge_deltas": deltas,
     }
-
-
-# ---------------------------------------------------------------- driver
-def run_all(subsystem: str = "hydraulics", seed: int = 0) -> dict:
-    inter = interventional_validation(subsystem, seed=seed)
-    fix_ag = fixes_with_agreement(subsystem, seed=seed)
-    map3 = map_at_3(subsystem, seed=seed)
-    window = windowed_rediscovery(subsystem, seed=seed)
-
-    payload = {
-        "subsystem": subsystem,
-        "seed": seed,
-        "interventional_auroc": inter["interventional_auroc"],
-        "brier": inter["brier"],
-        "n_fault_runs": inter["n_fault_runs"],
-        "map_at_3": map3,
-        "oracle_fix_success": fix_ag["oracle_fix_success"],
-        "fix_agreement": fix_ag["agreement"],
-        "min_agreement": fix_ag["min_agreement"],
-        "best_fix": fix_ag["best_fix"],
-        "p_before": fix_ag["p_before"],
-        "threshold": fix_ag["threshold"],
-        "windowed_rediscovery": window,
-        "notes": [
-            "semi-synthetic: expert graph as ground truth; parents outside subsystem are hidden confounders",
-            "real_op is near steady-state, so learned-graph F1 is limited (see causrca_graph.json)",
-        ],
-    }
-    out_path = RESULTS / f"causrca_validation.json"
-    with open(out_path, "w") as fh:
-        json.dump(payload, fh, indent=2, default=str)
-    print(f"wrote {out_path}")
-    return payload

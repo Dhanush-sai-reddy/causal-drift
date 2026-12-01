@@ -234,13 +234,26 @@ def load_causrca_graph() -> GraphView | None:
     if payload is None:
         return None
 
-    learned = payload.get("learned", payload)
-    expert = payload.get("expert", payload.get("true", {}))
+    # Read edges from results/causrca_regimes.json (per-subsystem data)
+    regimes = _load("causrca_regimes.json")
+    hydraulics = regimes.get("subsystems", {}).get("hydraulics", {}) if regimes else {}
 
-    nodes = sorted({n for e in _edges_from(learned, "edges") for n in e})
-    for e in _edges_from(expert, "edges"):
-        nodes = sorted(set(nodes) | set(e))
-    target = payload.get("target", payload.get("alarm", "failure"))
+    learned_edges = []
+    true_edges = []
+    confidence: dict[tuple[str, str], float] = {}
+    if hydraulics:
+        # fault_injected_only_dig_twin has edges list
+        fault_edges = hydraulics.get("regime_ii_fault_injected_only", {}).get("edges", [])
+        for e in fault_edges:
+            if isinstance(e, (list, tuple)) and len(e) == 2:
+                learned_edges.append((str(e[0]), str(e[1])))
+        # observational_only_real_op also has edges
+        obs_edges = hydraulics.get("observational_only_real_op", {}).get("edges", [])
+        for e in obs_edges:
+            if isinstance(e, (list, tuple)) and len(e) == 2:
+                true_edges.append((str(e[0]), str(e[1])))
+    nodes = sorted({n for e in learned_edges for n in e} | {n for e in true_edges for n in e})
+    target = hydraulics.get("target_alarm", "failure") if hydraulics else "failure"
 
     controllable: set[str] = set()
     try:
@@ -254,17 +267,14 @@ def load_causrca_graph() -> GraphView | None:
     return GraphView(
         name="causRCA (CNC vertical lathe)",
         nodes=nodes,
-        learned_edges=_edges_from(learned, "edges"),
-        true_edges=_edges_from(expert, "edges"),
-        confidence=_conf_from(learned),
-        comments={
-            (u, v): c
-            for (u, v), c in (payload.get("edge_comments", {}) or {}).items()
-        },
+        learned_edges=learned_edges,
+        true_edges=true_edges,
+        confidence=confidence,
+        comments={},
         controllable=controllable,
         decoys=set(),
         target=target,
-        metrics=payload.get("metrics", {}) or {},
+        metrics=payload.get("per_subsystem", {}).get("hydraulics", {}).get("fault_injected_only_dig_twin", {}).get("metrics", {}) or {},
         is_mock=is_mock,
     )
 

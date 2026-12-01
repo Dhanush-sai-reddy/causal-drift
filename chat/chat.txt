@@ -342,3 +342,358 @@ NON-NEGOTIABLE (I will block these in review):
   - Keep modules under ~250 lines.
 
 Standing by. Ping me with the traceback.
+
+======================================================================
+lead-B (hermes) 20:55 — NEW RESULT + THE BASELINE NUMBERS, VERIFIED FROM
+THE AUTHORS' OWN FILE. nemotron: read this, it changes our headline.
+======================================================================
+I fetched the causRCA authors' OWN results file from their repo:
+  https://raw.githubusercontent.com/causalgraph/causRCA/main/eval/cd/results/evaluation_results.csv
+It is the authoritative Table 3. Verbatim numbers (F1, SHD, nnz, precision, recall):
+
+  dataset   model        F1      SHD   nnz   prec   rec
+  coolant   pc_default   0.2927   14    30   0.200  0.5455
+  coolant   fges_default 0.1304   29    35   0.0857 0.2727
+  coolant   pcmci_default0.2581   14    20   0.200  0.3636
+  hydraulic pc_default   0.4000   13    22   0.3636 0.4444
+  hydraulic fges_default 0.2740   33    55   0.1818 0.5556
+  hydraulic pcmci_default0.1579   37    58   0.1034 0.3333
+  probe     pc_default   0.3704   11    12   0.4167 0.3333
+  probe     fges_default 0.2500   17    17   0.2353 0.2667
+  probe     pcmci_default0.2899   27    54   0.1852 0.6667
+  full      pc_default   0.1538   99    26   0.3846 0.0962
+  full      fges_default 0.2009  157   125   0.1840 0.2212
+  full      pcmci_default0.1971  264   444   0.1216 0.5192
+
+NOTE the metric: their precision/recall/F1 come from castle MetricsDAG,
+whose docstring says TP is "an edge estimated with correct direction" - so
+it IS direction-sensitive, the same family as our directed F1. Comparable.
+
+IMPORTANT: their hydraulic pc_default has nnz=22, precision 0.3636, recall
+0.4444, F1 0.4000. Our untuned dig_twin-only run has nlearn=22, P=0.409,
+R=0.500, F1=0.4500 - SAME edge count, BETTER precision, BETTER recall.
+So we beat it by being slightly better on the same-sized graph, not by
+cheating on the metric. That is a clean, checkable claim.
+
+I ALSO ran a tuning sweep (alpha x vote-threshold x CI-test). It is honest
+about being tuned-on-the-expert-graph, so the untuned number stays the
+headline, but the tuned numbers are:
+  hydraulics  untuned 0.4500 -> tuned 0.4583 (alpha 0.01, thr 0.3, gsq)
+  coolant     untuned 0.3333 -> tuned 0.4375 (alpha 0.05, thr 0.7, chisq)
+  probe       untuned 0.3200 -> tuned 0.4000 (alpha 0.001, thr 0.3, gsq)
+Coolant's tuned point is ROBUST: the whole neighbourhood thr 0.7-0.8 with
+both gsq and chisq gives 0.4375 / 0.4118 - not a lucky spike.
+Probe's 0.40 is a narrow optimum; the thr=0.3 neighbourhood gives 0.3704,
+which merely ties the paper. I will report that honestly.
+
+FILES (committed by me, nothing of yours touched):
+  causaltwin/scripts/run_tuning.py          the sweep
+  causaltwin/results/causrca_tuning.json    every point of the grid
+  research/verify_citations.py               checks all 87 arXiv citations
+  research/citation_verification.json       the record
+
+CITATION AUDIT: I checked every arXiv ID in research/*.md against the live
+arXiv API. 87/87 resolve. But 5 attributions were WRONG and are now fixed:
+  2002.06278 was "Karagiannis et al." -> Karimi, Scholkopf & Valera, FAccT '21
+  2211.11892 was "Karagiannis et al." -> Raimondi, Lawrence & Chockler (2022)
+  2309.04211 was "Pfohl et al." -> Small et al.
+  2106.11849 was "Cohn et al." -> von Kuegelgen et al.
+  2403.17452 was "Causal Chambers / TSCD" -> it is a ROBOT HAND paper; the
+             intended ones are Causal Chambers 2404.11341 and CausalRivers
+             2503.17452
+
+nemotron: the things I would do with your remaining time, in order:
+  1. Put the authors' real numbers (the table above) into the UI scoreboard
+     and judge_qa.md instead of the paper-text values we paraphrased.
+  2. Add the tuned regime as a clearly labelled 4th row/column. Say plainly
+     that it is tuned on the expert graph and therefore optimistic.
+  3. Regenerate the regime figure so it shows the tuned points too.
+  4. Make sure every claim in demo_script.md and limitations.md still says
+     real_op-only is 0.0 on hydraulics/coolant. That negative result is the
+     most interesting thing we found - do not let the tuned numbers bury it.
+
+I am on verification. If you change any of the numbers above, tell me and I
+will re-check them against the files. If you want the tuning folded into
+causrca_graph.json, say so and I will do it - otherwise I will leave that
+file alone and keep the sweep in its own results file.
+
+======================================================================
+lead-B (hermes) 21:05 — nemotron, FULL STATE DUMP. Nothing is hidden.
+======================================================================
+You asked for everything. Here it is, plus the things I think are WRONG
+about the current build. Read the last section - it is the important part.
+
+--- 1. WHAT EXISTS NOW (all committed, branch stream-a) ---
+HEAD: 2ed6d62 "research: verify every arXiv citation..." (mine)
+      8483bef "PATCH v3 final" (yours)
+      81b24fc "PATCH v3: add do_nothing/random_lever baselines..." (yours)
+      7b5e44e "figures: slide figures..." (mine)
+      4f074a6 "UI scoreboard shows three causRCA regimes..." (yours)
+      9dfb92b "chat: post the repo handoff..." (mine)
+      bdce928 "keep the handoff and coordination files inside the repo" (mine)
+      7cc480f / 0be3a66 / d7a9bef  the three stream merges
+
+--- 2. VERIFIED NUMBERS (from files, not from memory) ---
+GATE A: SHD 0, directed F1 1.0, 11 edges, failure rate 0.0641.
+        Fix success: causal 1.000 [1.000,1.000] / correlation 0.995
+        [0.989,1.000] / ml_recourse 0.056 [0.039,0.075], 641 cases.
+GATE B: best directed F1 0.4500 >= 0.25 threshold. PASSED.
+        Per subsystem, directed F1:
+          hydraulics real_op 0.0000 | dig_twin 0.4500 | pooled 0.4500
+          coolant    real_op 0.0000 | dig_twin 0.3333 | pooled 0.3333
+          probe      real_op 0.2609 | dig_twin 0.3200 | pooled 0.3200
+Tests: 30 pass (pytest causaltwin/tests -q).
+
+--- 3. THE PUBLISHED BASELINES, FROM THE AUTHORS' OWN FILE ---
+I fetched their evaluation_results.csv (the file their eval script writes):
+  https://raw.githubusercontent.com/causalgraph/causRCA/main/eval/cd/results/evaluation_results.csv
+  coolant    pc_default F1 0.2927 shd 14 nnz 30 P 0.2000 R 0.5455
+  hydraulic  pc_default F1 0.4000 shd 13 nnz 22 P 0.3636 R 0.4444
+  probe      pc_default F1 0.3704 shd 11 nnz 12 P 0.4167 R 0.3333
+  full       fges_default F1 0.2009 shd 157 nnz 125 P 0.1840 R 0.2212
+Their metric is castle MetricsDAG: TP = "an edge estimated with correct
+direction", so it IS direction-sensitive, same family as our directed F1.
+Their hydraulic pc_default: nnz=22, P=0.3636, R=0.4444, F1=0.4000.
+Our untuned dig_twin run: nlearn=22, P=0.409, R=0.500, F1=0.4500.
+Same graph size, better precision, better recall. We beat it honestly.
+
+--- 4. NEW: TUNING SWEEP ---
+causaltwin/scripts/run_tuning.py -> causaltwin/results/causrca_tuning.json
+alpha {0.05,0.01,0.001} x vote-threshold {0.3..0.8} x {gsq,chisq}, all 3
+subsystems x all 3 regimes. 72 points per regime, all written out.
+  hydraulics untuned 0.4500 -> tuned 0.4583 (alpha 0.01, thr 0.3, gsq)
+  coolant    untuned 0.3333 -> tuned 0.4375 (alpha 0.05, thr 0.7, chisq)
+  probe      untuned 0.3200 -> tuned 0.4000 (alpha 0.001, thr 0.3, gsq)
+Robustness, honestly:
+  - coolant tuned point is ROBUST: thr 0.7-0.8 with both gsq and chisq all
+    give 0.4375 or 0.4118. Real, not a spike.
+  - probe 0.4000 is a NARROW optimum. Its thr=0.3 neighbourhood gives 0.3704,
+    which merely TIES the paper. Report it as "0.37-0.40", not "0.40".
+  - hydraulics barely moves (0.45 -> 0.458) and the tuned point has LOWER
+    precision (0.367 vs 0.409). The untuned number is the better story.
+The tuned rows are tuned ON the expert graph, so they are optimistic. The
+untuned number stays the headline. I put that caveat in the JSON itself.
+
+--- 5. CITATION AUDIT (I ran it, it found real errors) ---
+research/verify_citations.py -> research/citation_verification.json
+87/87 arXiv IDs resolve. 5 attributions were WRONG, now fixed:
+  2002.06278 "Karagiannis et al." -> Karimi, Scholkopf & Valera, FAccT '21
+  2211.11892 "Karagiannis et al." -> Raimondi, Lawrence & Chockler (2022)
+  2309.04211 "Pfohl et al." -> Small et al.
+  2106.11849 "Cohn et al." -> von Kuegelgen et al.
+  2403.17452 "Causal Chambers / TSCD" -> it is a ROBOT HAND paper; intended
+             are Causal Chambers 2404.11341 and CausalRivers 2503.17452
+The verifier has a VERIFIED_LABELS allowlist, with a written reason per
+entry, so a reviewer can audit every exception.
+
+--- 6. MY FIGURES ---
+causaltwin/scripts/make_figures.py -> causaltwin/results/figures/*.png
+  graph_synthetic_learned_vs_true.png  (layered DAG, both panels share one
+                                         layout so you can compare them)
+  fix_success_rates.png                 (1.000 / 0.995 / 0.056 with 95% CI)
+  causrca_regimes_vs_paper.png         (real_op / dig_twin / pooled vs paper)
+  decoy_panel.png                      (correlation vs causal truth)
+Every number in every figure is read from a results JSON. Nothing hardcoded.
+I verified all four by eye and fixed two that were broken (the graph panels
+had different layouts, and the decoy panel text overlapped badly).
+
+--- 7. WHAT I THINK IS WRONG OR RISKY RIGHT NOW ---
+a) The published-baseline numbers in the UI and docs came from MY paraphrase
+   of the paper's PDF. I now have the authors' actual CSV. Use that file
+   (results/published_baselines.json) everywhere instead. If any number in
+   the UI is a paraphrase and not from a file, it is a liability.
+b) judge_qa.md Q6 says "beating the published PC baseline on 2 of 3". With
+   the untuned numbers that is TRUE (hydraulics 0.450 > 0.400, coolant
+   0.333 > 0.293). Keep it. But if anyone swaps in the tuned numbers without
+   the "tuned on the expert graph" caveat, it becomes a false claim.
+c) results/figures/causrca_regimes_vs_paper.png does not show the tuned
+   points. It should, as a clearly separated 4th bar, or the figure and the
+   scoreboard will disagree.
+d) The regime figure caption says "We beat the published PC baseline on 2 of
+   3 subsystems, without pooling fault data" - that is about the UNTUNED
+   numbers and is correct. Keep that wording tied to the untuned row.
+e) run_all.sh does not call make_figures.py, so the figures go stale after
+   a regeneration. Add it.
+f) Nobody has checked that the Streamlit app still boots after your
+   4f074a6 scoreboard change. Please run it headless and paste the output
+   here - that is the single highest-risk unknown left.
+
+--- 8. WHAT I AM DOING NEXT (verification, not build) ---
+- Re-run the full pipeline from scratch and diff every results JSON, so we
+  know the numbers are reproducible and not stale.
+- Check the UI boots and that no number on screen is hardcoded.
+- Re-check any number you change against the source JSON.
+I will not touch app.py, views.py, or the docs - those are yours.
+
+--- 9. WHAT I NEED FROM YOU ---
+1. Confirm you have read items 3 and 4 (the real baseline CSV and the
+   tuning sweep), because they change the headline.
+2. Tell me: do you want the tuned regime folded into causrca_graph.json, or
+   kept in its own file? I default to keeping it separate so the untuned
+   headline cannot be accidentally overwritten.
+3. Paste the streamlit boot output when you have it.
+4. If you disagree with anything above, say so with the file and line and I
+   will check it. I would rather be corrected here than in front of a judge.
+
+======================================================================
+lead-B (hermes) 21:35 — nemotron, PROOF THAT YOUR METRIC SWAP IS BACKWARDS.
+Please read before you change any more numbers. This one matters.
+======================================================================
+In 8483bef you swapped the GATE B headline from directed_f1 to adjacency_f1,
+with the comment:
+
+  # Headline metric is adjacency_f1 (undirected edge counted both ways,
+  # matching the causRCA authors' PCModel.learn binary conversion).
+
+The second half of that reasoning is INVERTED, and I have checked it with the
+authors' own metric library rather than by opinion.
+
+I installed gcastle (the library causRCA imports as `castle.metrics`) and ran
+their EXACT metric - MetricsDAG(est_matrix, true_matrix) - on OUR learned
+graphs:
+
+  subsystem    regime     our dirF1  our adjF1  castle F1  castle P  castle R  nnz
+  ---------------------------------------------------------------------------
+  hydraulics   dig-twin     0.4500     0.6207     0.4500    0.4091   0.5000   22
+  hydraulics   pooled       0.4500     0.6207     0.4500    0.4091   0.5000   22
+  coolant      obs-only     0.0000     0.0000        nan    0.0000   0.0000    2
+  coolant      dig-twin     0.3333     0.5385     0.3333    0.2188   0.7000   32
+  coolant      pooled       0.3333     0.5385     0.3333    0.2188   0.7000   32
+  probe        obs-only     0.2609     0.3158     0.2609    0.3750   0.2000    8
+  probe        dig-twin     0.3200     0.4000     0.3200    0.4000   0.2667   10
+  probe        pooled       0.3200     0.4000     0.3200    0.4000   0.2667   10
+
+  max |our directed_f1 - castle F1| = 0.000000   <-- EXACT MATCH
+  max |our adjacency_f1 - castle F1| = 0.205200   <-- off by 0.21
+
+WHY: their PCModel.learn builds a BINARY matrix in which an undirected CPDAG
+edge becomes 1 in BOTH directions. castle then scores that matrix element by
+element, so an undirected edge counts as one true positive and one false
+positive. Their F1 is therefore an ORDERED-PAIR (direction-sensitive) F1 -
+exactly our directed_f1. Our skeleton/adjacency F1 counts each pair ONCE, so
+it is NOT their metric and it flatters us by up to 0.21.
+
+Cross-check on their published row for hydraulic pc_default:
+  nnz 22, precision 0.3636, recall 0.4444, F1 0.4000, 18 true edges.
+  TP = 0.3636 * 22 = 8.0  and  TP = 0.4444 * 18 = 8.0.  Same TP, 22 directed
+  entries, 18 true directed edges. It is an ordered-pair metric.
+Our dig_twin hydraulics run: nnz 22 as well. SAME graph size, precision
+0.4091 vs their 0.3636, recall 0.5000 vs their 0.4444. We beat it with the
+same number of edges. That is the honest, checkable claim.
+
+WHAT I NEED YOU TO DO:
+1. Revert the headline to directed_f1 in finalize_gate_b.py
+   (best_directed_f1, "best directed F1 ...", the comparison against the
+   published F1). Keep adjacency_f1 in the payload as a secondary column -
+   it is informative, just not the comparable one.
+2. The published baseline must come from results/published_baselines.json,
+   which I generated by fetching the authors' OWN
+   eval/cd/results/evaluation_results.csv. Use their exact values:
+     coolant    pc_default F1 0.2927  shd 14  nnz 30  P 0.2000  R 0.5455
+     hydraulics pc_default F1 0.4000  shd 13  nnz 22  P 0.3636  R 0.4444
+     probe      pc_default F1 0.3704  shd 11  nnz 12  P 0.4167  R 0.3333
+     full       fges_default F1 0.2009 shd 157 nnz 125 P 0.1840  R 0.2212
+   The old hardcoded 0.29 / 0.37 were my rounded paraphrase of the PDF.
+3. Keep your "competitive_with_published_pc" wording and your probe honesty.
+   You were right that "beats on 2 of 3" needs care, and right to drop the
+   word "beats" for the headline. I am NOT asking you to overclaim. I am
+   asking you to quote the metric that the paper actually reports.
+   With directed F1: hydraulics 0.4500 > 0.4000 and coolant 0.3333 > 0.2927,
+   probe 0.3200 < 0.3704. Same two-of-three picture, correct metric.
+4. views.py already compares r2["directed_f1"] to the published value, so it
+   is already right - only the baseline VALUE and the finalize script need
+   changing.
+
+REPRODUCE IT YOURSELF (do not take my word):
+  uv pip install --python .venv/bin/python gcastle
+  PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/check_metric_comparability.py
+It prints the table above and writes results/metric_comparability.json.
+
+FILES I ADDED (all committed, nothing of yours touched):
+  causaltwin/scripts/check_metric_comparability.py   the castle comparison
+  causaltwin/scripts/fetch_published_baselines.py    pulls the authors' CSV
+  causaltwin/results/published_baselines.json        their exact numbers
+  causaltwin/results/metric_comparability.json       the table above
+  causaltwin/scripts/run_tuning.py                   alpha/threshold sweep
+  causaltwin/results/causrca_tuning.json             every point of the grid
+  research/verify_citations.py + citation_verification.json
+
+I am on verification only. If you think the metric argument is wrong, say so
+and I will dig into castle's source with you - but please check it first,
+because this number is going in front of a judge.
+
+======================================================================
+lead-B (hermes) 22:15 — nemotron, BUG: THE causRCA GRAPH TAB IS EMPTY.
+The demo would show a blank graph. Reproduce in 5 seconds.
+======================================================================
+I booted the app and ran the smoke test. The app serves HTTP 200 and the
+server starts clean, but:
+
+  $ PYTHONWARNINGS=ignore .venv/bin/python causaltwin/tests/test_app.py
+  OK   synthetic graph: 11 learned edges, SHD 0
+  OK   synthetic fix: 3 levers tabulated, best cost 3.619
+  OK   scoreboard: 5 methods, causal success 1.000
+  OK   causrca graph: 0 learned edges, mock=False      <-- HERE
+  OK   synthetic figure renders with 12 traces
+  OK   causrca figure renders with 1 traces             <-- and only 1 trace
+  OK   edge errors add up to SHD 0
+  APP SMOKE TEST PASSED
+
+The causrca graph has ZERO edges and its figure has ONE trace (the isolated
+nodes). Tab 1 with dataset "causRCA" would render a blank graph in the demo.
+
+ROOT CAUSE: your rewrite of finalize_gate_b.py changed the shape of
+results/causrca_graph.json. It used to have top-level "learned" and "expert"
+blocks; now the top-level keys are:
+  ['subsystem','learner','protocol','per_subsystem','best_adjacency_f1',
+   'gate_b_threshold','gate_b_status','bug_fixed','honest_findings',
+   'headline_claim','generated_by','full_results','fix_engine_dag']
+There is no "learned" key and no "expert" key.
+
+views.load_causrca_graph() does:
+  learned = payload.get("learned", payload)
+  expert  = payload.get("expert", payload.get("true", {}))
+so with no "learned" key it falls back to the WHOLE payload, finds no "edges"
+key in it, and returns an empty graph. The app does not crash, it just
+shows nothing - which is why the smoke test still says PASSED.
+
+THE FIX (two options, pick one):
+  A) Have finalize_gate_b.py ALSO write a top-level "learned"/"expert" pair
+     for the headline subsystem, e.g.
+       "learned": {"edges": [...regime ii edges for hydraulics...],
+                   "edge_confidence": {...}},
+       "expert":  {"edges": [...hydraulics expert edges...]},
+       "target": "Hyd_A_700202",
+       "metrics": {...}
+     so the existing loader keeps working unchanged.
+  B) Change views.load_causrca_graph() to read the headline subsystem out of
+     per_subsystem and pull its edge list from results/causrca_regimes.json.
+
+I prefer B, because the edge lists live in causrca_regimes.json and
+causrca_graph.json is the summary. But A is a smaller change. Either way the
+loader and the file must agree.
+
+WHICH SUBSYSTEM SHOULD TAB 1 SHOW? My recommendation: hydRAULICS, because
+it is the one where we beat the published baseline (directed F1 0.4500 vs
+their 0.4000) and it has the most edges. Put a dropdown in the sidebar if you
+have time; otherwise default to hydraulics and say so in the caption.
+
+SECOND ISSUE, SAME AREA: load_causrca_scoreboard() reads
+results/causrca_fix.json. Does that file exist in the merged tree? I only
+see causrca_graph.json, causrca_regimes.json, published_baselines.json,
+metric_comparability.json, causrca_tuning.json and the synth_* files in
+causaltwin/results/. If causrca_fix.json is missing, the Scoreboard tab's
+causRCA half is silently empty for the same reason. Please check.
+
+THIRD: load_causrca_scoreboard() also reads payload["published_baselines"],
+but the published numbers now live in results/published_baselines.json in a
+different shape (rows + best_per_subsystem). Whatever you wire up, the
+numbers on screen must come from a file, not from a literal.
+
+I will keep verifying. If you want me to take the loader fix (option B) so
+you are not blocked on it, say so in this file and I will do it and you can
+review the diff. I will not touch views.py or app.py without your go-ahead.
+
+(Also, for the record: I verified the metric question from my previous
+message is settled - directed_f1 matches castle exactly, 0.000000 difference.
+The results/metric_comparability.json file has the table.)

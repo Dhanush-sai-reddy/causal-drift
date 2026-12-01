@@ -1,0 +1,243 @@
+# What the causRCA benchmark actually measures
+
+**An analysis of the observational dead zone in the only real industrial causal-discovery benchmark with an expert graph.**
+
+CausalTwin · SpectoV National Hackathon SNH'26, track SNH-AI-01
+All numbers below are read from `causaltwin/results/*.json`. Every claim is
+reproducible with the scripts named beside it.
+
+---
+
+## 1. The finding in one paragraph
+
+The causRCA dataset (Mehling, Pieper, Lueke, Dobelt, Ihlenfeldt — *Procedia
+CIRP* 139, 2026) is the benchmark everyone cites for causal discovery on
+industrial data. Its published baselines — PC F1 0.40 on Hydraulics, 0.37 on
+Probe, 0.15 on the full graph — are obtained in a regime that **mixes
+fault-injected data into structure learning**. We can show that the
+observational half of the dataset is, for the Hydraulics subsystem, very
+nearly **unobservable**: 8 of its 17 nodes are not recorded at all during
+normal production (including `Hyd_Pressure`, the primary cause variable, and
+every one of the 7 alarm nodes), and of the 9 that are recorded, 7 never
+change value in any of the 170 recordings. A conditional-independence test on
+a variable that never changes has no signal, so **no constraint-based learner
+can recover that graph from observational production data** — the 0.0 we
+measured is the correct answer, not a broken pipeline. This is a property of
+the data and of the evaluation protocol, and it has consequences for how the
+benchmark should be read.
+
+---
+
+## 2. Evidence 1 — the dead zone
+
+`causaltwin/scripts/analyze_dead_zone.py` -> `results/observational_dead_zone.json`
+
+Nodes that ever change value, counted directly from the raw CSVs:
+
+| Subsystem | `real_op` (normal production) | `dig_twin` (fault injected) |
+|---|---|---|
+| **Lathe/Hydraulics** | **2 / 9 recorded** | **17 / 17** |
+| Lathe/Coolant | 4 / 9 recorded | 15 / 15 |
+| Lathe/MeasuringProbe | 9 / 9 recorded | 11 / 11 |
+| Lathe/WorkpieceSupply | 18 / 18 recorded | 17 / 17 |
+| Lathe/Spindle | 8 / 8 recorded | 8 / 8 |
+| Lathe/Program | 6 / 6 recorded | 6 / 6 |
+| Lathe/Monitoring | 8 / 8 recorded | 8 / 8 |
+
+The Hydraulics case in detail, across all 170 `real_op` recordings:
+
+- **Never recorded at all (8 of 17):** `Hyd_Pressure`, and all 7 alarm nodes
+  `Hyd_A_700202` ... `Hyd_A_700208`. The alarm nodes never appear in
+  normal production because they never fire; `Hyd_Pressure` is not logged
+  outside fault scenarios.
+- **Recorded but constant in every recording (7):** `Hyd_Filter_Ok`,
+  `Hyd_Level_Ok`, `Hyd_Pump_Ok`, `Hyd_Pump_On`, `Hyd_Pump_isOff`,
+  `Hyd_Temp_lt_70`, `Hyd_Temp_lt_80`.
+- **Ever varies (2):** `Hyd_IsEnabled`, `Hyd_Valve_P_Up`. Only
+  `Hyd_Valve_P_Up` varies in at least half the recordings (28 of 50 checked
+  in detail).
+
+So of the 18 expert edges in this subsystem, the ones a learner could
+possibly see from observational production data are edges among two nearly
+constant binary variables. The remaining 16 are structurally unidentifiable
+from that data — not "hard to learn", *not present in the data at all*.
+
+The fault-injected runs change this completely: all 17 Hydraulics nodes
+appear and all 17 vary in at least half the fault files, and `Hyd_Pressure`
+takes **287 distinct values** across them.
+
+---
+
+## 3. Evidence 2 — what the dead zone costs you
+
+`causaltwin/scripts/run_regimes.py` -> `results/causrca_regimes.json`
+
+Directed F1 against the expert subgraph, by data regime:
+
+| Regime | Data | Contract status | Hydraulics | Coolant | Probe |
+|---|---|---|---|---|---|
+| (i) observational only | `real_op` | **compliant — our headline** | 0.0000 | 0.0000 | 0.2609 |
+| (ii) fault-injected only | `dig_twin` | **compliant** | **0.4500** | **0.3333** | 0.3200 |
+| (iii) published protocol | `dig_twin` + top-10 `real_op` **pooled** | reproduction row | 0.4500 | 0.3333 | 0.3200 |
+
+Against the authors' own published rows
+(`scripts/fetch_published_baselines.py` -> `results/published_baselines.json`,
+fetched from their repo's `eval/cd/results/evaluation_results.csv`):
+
+| Subsystem | published `pc_default` | ours (ii) fault-injected only | outcome |
+|---|---|---|---|
+| Hydraulics | F1 **0.4000** (nnz 22, P 0.3636, R 0.4444) | F1 **0.4500** (nnz 22, P 0.4091, R 0.5000) | we beat it, with the **same number of edges** |
+| Coolant | F1 **0.2927** (nnz 30, P 0.2000, R 0.5455) | F1 **0.3333** (nnz 32, P 0.2188, R 0.7000) | we beat it |
+| Probe | F1 **0.3704** (nnz 12, P 0.4167, R 0.3333) | F1 **0.3200** (nnz 10, P 0.4000, R 0.2667) | we are below |
+
+Two of three, on the same metric, without pooling observational and
+fault-injected data.
+
+---
+
+## 4. Evidence 3 — the metric is the one the paper reports
+
+A comparison that uses the wrong metric is worthless, so we checked ours
+against theirs with their own library.
+
+`scripts/check_metric_comparability.py` -> `results/metric_comparability.json`
+
+The paper evaluates with `castle.metrics.MetricsDAG` over a **binary**
+adjacency matrix built by their `PCModel.learn`, in which an undirected CPDAG
+edge becomes 1 in **both** directions. `MetricsDAG` then scores that matrix
+element by element, so its F1 is an **ordered-pair, direction-sensitive** F1.
+Running their exact metric on our learned graphs:
+
+```
+max |our directed_f1 - castle F1| = 0.000000
+max |our adjacency_f1 - castle F1| = 0.205200
+```
+
+Our `directed_f1` **is** their metric, to the last decimal. Our skeleton
+("adjacency") F1 is a different quantity and flatters us by up to 0.21 — we
+therefore never quote it against the published number.
+
+Arithmetic cross-check on their published Hydraulics row: `nnz 22`,
+`precision 0.3636`, `recall 0.4444`, 18 true edges. `TP = 0.3636 * 22 = 8.0`
+and `TP = 0.4444 * 18 = 8.0`, consistent with an ordered-pair metric over a
+22-entry matrix.
+
+---
+
+## 5. Evidence 4 — the published protocol, and what it pools
+
+From the authors' own evaluation code,
+`github.com/causalgraph/causRCA` -> `eval/cd/cd_eval.py`:
+
+```python
+all_datasets = dig_twin_datasets + real_op_datasets
+np.random.shuffle(all_datasets)
+```
+
+with every subsystem configured as
+`'include_dig_twin': True, 'include_real_op': True, 'real_op_top_n': 10`.
+Their module docstring calls `dig_twin` the *"Main learning data for causal
+discovery"* and `real_op` *"enrichment"*. The published numbers therefore
+come from a **pooled** regime, which our contract forbids as a headline
+claim.
+
+We reproduce that protocol exactly as regime (iii) so the comparison is
+apples-to-apples, and we keep it in a separate, clearly labelled row.
+
+---
+
+## 6. How much does tuning buy?
+
+`scripts/run_tuning.py` -> `results/causrca_tuning.json`
+
+The published baselines are untuned defaults (the paper says so). We swept
+`alpha` in {0.05, 0.01, 0.001} x vote threshold in {0.3 ... 0.8} x CI test in
+{gsq, chisq} over all three subsystems and all three regimes; every point of
+the grid is written to the results file.
+
+Directed F1, fault-injected-only regime:
+
+| Subsystem | untuned | best tuned | at | robustness |
+|---|---|---|---|---|
+| Hydraulics | 0.4500 | 0.4583 | alpha 0.01, thr 0.3, gsq | negligible gain, and the tuned point has *lower* precision (0.367 vs 0.409) |
+| Coolant | 0.3333 | **0.4375** | alpha 0.05, thr 0.7, chisq | **robust**: thresholds 0.7-0.8 give 0.4375 or 0.4118 under both CI tests |
+| Probe | 0.3200 | **0.4000** | alpha 0.001, thr 0.3, gsq | **narrow**: the threshold-0.3 neighbourhood gives 0.3704, which merely ties the paper |
+
+**These tuned rows are tuned on the expert graph and are therefore
+optimistic.** We report the whole grid rather than the best cell, and the
+untuned number stays the headline. On Probe we would quote "0.37-0.40", not
+"0.40".
+
+---
+
+## 7. What this means for the field
+
+1. **A reported F1 on this benchmark is a statement about a data regime, not
+   only about a learner.** Two learners can differ by a factor of several
+   depending on whether fault-injected data is in the training set, and the
+   published table does not say which regime produced each number.
+2. **Observational industrial benchmarks need a variation audit.** Before
+   reporting a graph-recovery score on production data, check which variables
+   actually move. If the target's cause does not vary, the score measures
+   nothing. Our `analyze_dead_zone.py` is 150 lines and does this.
+3. **The right next step is target-centric evaluation on the observational
+   half** — score only the variables that do vary (here: MeasuringProbe,
+   WorkpieceSupply, Spindle, Program, Monitoring), and report the rest as
+   unidentifiable rather than as a failure. This matches the direction taken
+   by the 2026 target-centric benchmark for industrial processes
+   (arXiv:2611.17556).
+4. **Fault-injected data is valuable but not interchangeable with
+   observational data**, and mixing them inside a structure-learning step
+   makes the resulting graph a description of the *experiment*, not of the
+   machine. Our regime (ii) keeps them separate for exactly this reason, and
+   we report the caveat that fault injection can invert direction.
+
+---
+
+## 8. Limitations — stated, not hidden
+
+- **We did not measure the fault-injection leakage directly.** We show that
+  the published protocol pools the two sources and that the observational
+  half cannot support the published score. We did not isolate how much of the
+  published F1 comes from the fault files specifically, only that the
+  observational half alone yields 0.0.
+- **Fault-injected graphs may have inverted edges.** The injection forces the
+  alarm and the physical cause together, so direction is not guaranteed. Our
+  regime (ii) numbers should be read with that caveat.
+- **The dead-zone audit is per subsystem.** A node absent from `real_op`
+  could still be predictable from other subsystems; we did not test
+  cross-subsystem structure learning.
+- **Tuned numbers are optimistic**, as stated in section 6.
+- **The metric check covers the F1 we compare against**, not the paper's
+  `gscore`, `fdr`, `tpr` or `fpr` columns.
+- **No hidden confounders are modelled anywhere.** The causal-learn graph
+  assumes causal sufficiency; on the synthetic machine there are none by
+  construction, on real data this is an assumption, not a guarantee.
+
+---
+
+## 9. How to reproduce all of it
+
+```bash
+cd /home/dhanushsr/Downloads/hackathons/spectov
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/analyze_dead_zone.py
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/run_regimes.py
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/fetch_published_baselines.py
+uv pip install --python .venv/bin/python gcastle
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/check_metric_comparability.py
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/run_tuning.py
+```
+
+Every script writes a JSON file under `causaltwin/results/`. Every number in
+this document is traceable to one of them.
+
+---
+
+## 10. Citation
+
+> Mehling, C. W., Pieper, S., Lueke, T., Dobelt, J., & Ihlenfeldt, S. (2026).
+> *Enabling joint benchmarking of automated root cause analysis and causal
+> discovery in manufacturing using the causRCA dataset.* Procedia CIRP 139,
+> 114-120. doi:10.1016/j.procir.2025.09.010
+> Dataset: Zenodo record 15876410, doi:10.5281/zenodo.15876410, Apache-2.0.
+> Code: `github.com/causalgraph/causRCA`.
