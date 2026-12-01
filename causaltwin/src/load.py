@@ -113,7 +113,8 @@ def _value_to_numeric(s: pd.Series) -> pd.Series:
         mapping = {"true": 1.0, "false": 0.0, "1": 1.0, "0": 0.0,
                    "yes": 1.0, "no": 0.0}
         return lowered.map(mapping).astype(float)
-    return pd.factorize(s.astype(str))[0].astype(float)
+    codes = pd.factorize(s.astype(str))[0]
+    return pd.Series(codes, index=s.index).astype(float)
 
 
 def load_recording(path: Path, subsystem_nodes: Iterable[str] | None = None) -> pd.DataFrame:

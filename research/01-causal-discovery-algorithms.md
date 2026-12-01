@@ -64,7 +64,7 @@ Legend — ✅ realistic in a 6-day solo sprint · ⚠️ possible but risky · 
 | **DAG-GNN** | GNN encoder + learned adjacency, trained with a DAG decoder and acyclicity regulariser. | differentiable, i.i.d. | continuous | needs GPU | arXiv:1904.10098 | ❌ 6 days is not enough |
 | **Amortized CD (AVICI / CSIvA)** | Train one transformer to map a dataset → a graph, amortising per-dataset search. | i.i.d.; transfer depends on the training prior | mixed | training cost | arXiv:2006.10833; CSIvA critique arXiv:2405.16924 | ❌ skip |
 | **Foundation models (Arrow, TabCausal, CDFM)** | Pretrained transformer that factorises a DAG into skeleton + topological order, zero/few-shot on new tabular data. | pretraining distribution overlaps test SCMs | tabular | inference fast | arXiv:2605.07204 (Arrow), 2605.31156 (TabCausal), 2607.11508 (CDFM) | ❌ skip; **but cite** |
-| **Causal Chambers / TSCD (temporal)** | Uses recorded interventions + time-series meta-data to build a ground-truth causal graph for river discharge. | — | time series | — | arXiv:2403.17452 | ❌ dataset only |
+| **Causal Chambers / CausalRivers (temporal)** | Causal Chambers: physical lab systems with recorded interventions, for testing causal methods on real hardware. CausalRivers: 666-node river-discharge ground truth spanning 5 years of high-resolution time series. | — | time series | — | arXiv:2404.11341; arXiv:2503.17452 | ❌ dataset only |
 | **LLM-assisted CD** | LLM proposes a prior adjacency; data verifies it. | — | mixed | — | error-tolerant LLM CD arXiv:2306.16902; GUIDE arXiv:2509.23992 | ❌ for the graph; ✅ for the *explanation layer* |
 
 ---

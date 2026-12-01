@@ -1,0 +1,1687 @@
+{
+ "n_ids": 87,
+ "n_resolved": 87,
+ "missing_ids": [],
+ "n_title_contexts_checked": 74,
+ "problems": [
+  {
+   "kind": "title",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 60,
+   "id": "2003.03685",
+   "claimed": "PCMCI+ / LPCMCI",
+   "real": "Discovering contemporaneous and lagged causal relations in autocorrelated nonlinear time series datasets",
+   "ratio": 0.11,
+   "overlap": 0.0,
+   "real_authors": [
+    "Jakob Runge"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 63,
+   "id": "2304.03382",
+   "claimed": "DAS (Discovery At Scale)",
+   "real": "Scalable Causal Discovery with Score Matching",
+   "ratio": 0.537,
+   "overlap": 0.5,
+   "real_authors": [
+    "Francesco Montagna",
+    "Nicoletta Noceti",
+    "Lorenzo Rosasco",
+    "Kun Zhang",
+    "Francesco Locatello"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 65,
+   "id": "2006.10833",
+   "claimed": "Amortized CD (AVICI / CSIvA)",
+   "real": "Amortized Causal Discovery: Learning to Infer Causal Graphs from Time-Series Data",
+   "ratio": 0.404,
+   "overlap": 0.333,
+   "real_authors": [
+    "Sindy L\u00f6we",
+    "David Madras",
+    "Richard Zemel",
+    "Max Welling"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 67,
+   "id": "2404.11341",
+   "claimed": "Causal Chambers / CausalRivers (temporal)",
+   "real": "The Causal Chambers: Real Physical Systems as a Testbed for AI Methodology",
+   "ratio": 0.54,
+   "overlap": 0.5,
+   "real_authors": [
+    "Juan L. Gamella",
+    "Jonas Peters",
+    "Peter B\u00fchlmann"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 68,
+   "id": "2306.16902",
+   "claimed": "LLM-assisted CD",
+   "real": "Integrating Large Language Model for Improved Causal Discovery",
+   "ratio": 0.274,
+   "overlap": 0.0,
+   "real_authors": [
+    "Taiyu Ban",
+    "Lyuzhou Chen",
+    "Derui Lyu",
+    "Xiangyu Wang",
+    "Qinrui Zhu",
+    "Qiang Tu",
+    "Huanhuan Chen"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 125,
+   "id": "2406.04598",
+   "claimed": "OCDB",
+   "real": "OCDB: Revisiting Causal Discovery with a Comprehensive Benchmark and Evaluation Framework",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Wei Zhou",
+    "Hong Huang",
+    "Guowen Zhang",
+    "Ruize Shi",
+    "Kehan Yin",
+    "Yuanyuan Lin",
+    "Bang Liu"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 230,
+   "id": "2611.17556",
+   "claimed": "Target-centric",
+   "real": "A Synthetic Benchmark for Target-Centric Causal Discovery in Industrial Processes",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Angelo Ziletti"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "01-causal-discovery-algorithms.md",
+   "line": 238,
+   "id": "2512.01149",
+   "claimed": "Causal",
+   "real": "A Benchmark of Causal vs. Correlation AI for Predictive Maintenance",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Shaunak Dhande",
+    "Chutian Ma",
+    "Giacinto Paolo Saggese",
+    "Paul Smith",
+    "Krishna Taduri"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "03-datasets.md",
+   "line": 146,
+   "id": "2503.17452",
+   "claimed": "ICLR 2025.",
+   "real": "CausalRivers -- Scaling up benchmarking of causal discovery for real-world time-series",
+   "ratio": 0.094,
+   "overlap": 0.0,
+   "real_authors": [
+    "Gideon Stein",
+    "Maha Shadaydeh",
+    "Jan Blunk",
+    "Niklas Penzel",
+    "Joachim Denzler"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "03-datasets.md",
+   "line": 146,
+   "id": "2503.17452",
+   "claimed": "ICLR",
+   "real": "CausalRivers -- Scaling up benchmarking of causal discovery for real-world time-series",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Gideon Stein",
+    "Maha Shadaydeh",
+    "Jan Blunk",
+    "Niklas Penzel",
+    "Joachim Denzler"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 93,
+   "id": "2306.05836",
+   "claimed": "Corr2Cause",
+   "real": "Can Large Language Models Infer Causation from Correlation?",
+   "ratio": 0.147,
+   "overlap": 0.0,
+   "real_authors": [
+    "Zhijing Jin",
+    "Jiarui Liu",
+    "Zhiheng Lyu",
+    "Spencer Poff",
+    "Mrinmaya Sachan",
+    "Rada Mihalcea",
+    "Mona Diab",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 93,
+   "id": "2306.05836",
+   "claimed": "Corr",
+   "real": "Can Large Language Models Infer Causation from Correlation?",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Zhijing Jin",
+    "Jiarui Liu",
+    "Zhiheng Lyu",
+    "Spencer Poff",
+    "Mrinmaya Sachan",
+    "Rada Mihalcea",
+    "Mona Diab",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 95,
+   "id": "2505.18034",
+   "claimed": "Structured",
+   "real": "Structured Thinking Matters: Improving LLMs Generalization in Causal Inference Tasks",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Wentao Sun",
+    "Jo\u00e3o Paulo Nogueira",
+    "Alonso Silva"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 97,
+   "id": "2404.06349",
+   "claimed": "CausalBN-Bench",
+   "real": "CausalBN-Bench: A Comprehensive Benchmark for Causal Learning Capability of LLMs",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Yu Zhou",
+    "Xingyu Wu",
+    "Jibin Wu",
+    "Liang Feng",
+    "Kay Chen Tan"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 99,
+   "id": "2305.00050",
+   "claimed": "Causal",
+   "real": "Causal Reasoning and Large Language Models: Opening a New Frontier for Causality",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Emre K\u0131c\u0131man",
+    "Robert Ness",
+    "Amit Sharma",
+    "Chenhao Tan"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 128,
+   "id": "2002.06278",
+   "claimed": "Karimi, Scholkopf & Valera, FAccT '21",
+   "real": "Algorithmic Recourse: from Counterfactual Explanations to Interventions",
+   "ratio": 0.314,
+   "overlap": 0.0,
+   "real_authors": [
+    "Amir-Hossein Karimi",
+    "Bernhard Sch\u00f6lkopf",
+    "Isabel Valera"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 131,
+   "id": "2211.11892",
+   "claimed": "Raimondi, Lawrence & Chockler (2022)",
+   "real": "Equality of Effort via Algorithmic Recourse",
+   "ratio": 0.282,
+   "overlap": 0.0,
+   "real_authors": [
+    "Francesca E. D. Raimondi",
+    "Andrew R. Lawrence",
+    "Hana Chockler"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 133,
+   "id": "2309.04211",
+   "claimed": "Small et al.",
+   "real": "Counterfactual Explanations via Locally-guided Sequential Algorithmic Recourse",
+   "ratio": 0.096,
+   "overlap": 0.0,
+   "real_authors": [
+    "Edward A. Small",
+    "Jeffrey N. Clark",
+    "Christopher J. McWilliams",
+    "Kacper Sokol",
+    "Jeffrey Chan",
+    "Flora D. Salim",
+    "Raul Santos-Rodriguez"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 134,
+   "id": "2106.11849",
+   "claimed": "von Kuegelgen et al.",
+   "real": "Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding Counterfactual Effects",
+   "ratio": 0.128,
+   "overlap": 0.0,
+   "real_authors": [
+    "Julius von K\u00fcgelgen",
+    "Nikita Agarwal",
+    "Jakob Zeitler",
+    "Afsaneh Mastouri",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 165,
+   "id": "2306.08946",
+   "claimed": "Bootstrap",
+   "real": "Bootstrap aggregation and confidence measures to improve time series causal discovery",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Kevin Debeire",
+    "Jakob Runge",
+    "Andreas Gerhardus",
+    "Veronika Eyring"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 167,
+   "id": "2605.03045",
+   "claimed": "TCD-Arena",
+   "real": "TCD-Arena: Assessing Robustness of Time Series Causal Discovery Methods Against Assumption Violations",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Gideon Stein",
+    "Niklas Penzel",
+    "Tristan Piater",
+    "Joachim Denzler"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 169,
+   "id": "2511.03168",
+   "claimed": "UnCLe",
+   "real": "UnCLe: Towards Scalable Dynamic Causal Discovery in Non-linear Temporal Systems",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Tingzhu Bi",
+    "Yicheng Pan",
+    "Xinrui Jiang",
+    "Huize Sun",
+    "Meng Ma",
+    "Ping Wang"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 169,
+   "id": "2605.25211",
+   "claimed": "ECR-Net",
+   "real": "Evolving Causal Regulatory Networks (ECR-Net)",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Govind Vallabhasseri Binish",
+    "Abdhul Ahadh",
+    "Rano Roy Kavanal",
+    "Arya Ukunde"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "04-sota-and-differentiation.md",
+   "line": 192,
+   "id": "2606.18074",
+   "claimed": "TSCD",
+   "real": "Tensor-based second-order causal discovery",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Nathan Ouyang",
+    "Kexin Wang",
+    "Anna Seigal"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 211,
+   "id": "2306.08946",
+   "claimed": "Per-edge bootstrap confidence / stability",
+   "real": "Bootstrap aggregation and confidence measures to improve time series causal discovery",
+   "ratio": 0.433,
+   "overlap": 0.5,
+   "real_authors": [
+    "Kevin Debeire",
+    "Jakob Runge",
+    "Andreas Gerhardus",
+    "Veronika Eyring"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 213,
+   "id": "2611.17556",
+   "claimed": "Target-centric scoping (alarm ancestors only)",
+   "real": "A Synthetic Benchmark for Target-Centric Causal Discovery in Industrial Processes",
+   "ratio": 0.47,
+   "overlap": 0.333,
+   "real_authors": [
+    "Angelo Ziletti"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "04-sota-and-differentiation.md",
+   "line": 216,
+   "id": "2610.22846",
+   "claimed": "LLM-generated operator-facing explanation",
+   "real": "Benchmarking and Enhancing Agentic Causal Discovery",
+   "ratio": 0.318,
+   "overlap": 0.0,
+   "real_authors": [
+    "Pingchuan Ma",
+    "Rui Ding",
+    "Shuai Wang"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 263,
+   "id": "2003.03685",
+   "claimed": "PCMCI+ / LPCMCI",
+   "real": "Discovering contemporaneous and lagged causal relations in autocorrelated nonlinear time series datasets",
+   "ratio": 0.11,
+   "overlap": 0.0,
+   "real_authors": [
+    "Jakob Runge"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 266,
+   "id": "2304.03382",
+   "claimed": "DAS (Discovery At Scale)",
+   "real": "Scalable Causal Discovery with Score Matching",
+   "ratio": 0.537,
+   "overlap": 0.5,
+   "real_authors": [
+    "Francesco Montagna",
+    "Nicoletta Noceti",
+    "Lorenzo Rosasco",
+    "Kun Zhang",
+    "Francesco Locatello"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 268,
+   "id": "2006.10833",
+   "claimed": "Amortized CD (AVICI / CSIvA)",
+   "real": "Amortized Causal Discovery: Learning to Infer Causal Graphs from Time-Series Data",
+   "ratio": 0.404,
+   "overlap": 0.333,
+   "real_authors": [
+    "Sindy L\u00f6we",
+    "David Madras",
+    "Richard Zemel",
+    "Max Welling"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 270,
+   "id": "2404.11341",
+   "claimed": "Causal Chambers / CausalRivers (temporal)",
+   "real": "The Causal Chambers: Real Physical Systems as a Testbed for AI Methodology",
+   "ratio": 0.54,
+   "overlap": 0.5,
+   "real_authors": [
+    "Juan L. Gamella",
+    "Jonas Peters",
+    "Peter B\u00fchlmann"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 271,
+   "id": "2306.16902",
+   "claimed": "LLM-assisted CD",
+   "real": "Integrating Large Language Model for Improved Causal Discovery",
+   "ratio": 0.274,
+   "overlap": 0.0,
+   "real_authors": [
+    "Taiyu Ban",
+    "Lyuzhou Chen",
+    "Derui Lyu",
+    "Xiangyu Wang",
+    "Qinrui Zhu",
+    "Qiang Tu",
+    "Huanhuan Chen"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 328,
+   "id": "2406.04598",
+   "claimed": "OCDB",
+   "real": "OCDB: Revisiting Causal Discovery with a Comprehensive Benchmark and Evaluation Framework",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Wei Zhou",
+    "Hong Huang",
+    "Guowen Zhang",
+    "Ruize Shi",
+    "Kehan Yin",
+    "Yuanyuan Lin",
+    "Bang Liu"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 433,
+   "id": "2611.17556",
+   "claimed": "Target-centric",
+   "real": "A Synthetic Benchmark for Target-Centric Causal Discovery in Industrial Processes",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Angelo Ziletti"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 441,
+   "id": "2512.01149",
+   "claimed": "Causal",
+   "real": "A Benchmark of Causal vs. Correlation AI for Predictive Maintenance",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Shaunak Dhande",
+    "Chutian Ma",
+    "Giacinto Paolo Saggese",
+    "Paul Smith",
+    "Krishna Taduri"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 945,
+   "id": "2503.17452",
+   "claimed": "ICLR 2025.",
+   "real": "CausalRivers -- Scaling up benchmarking of causal discovery for real-world time-series",
+   "ratio": 0.094,
+   "overlap": 0.0,
+   "real_authors": [
+    "Gideon Stein",
+    "Maha Shadaydeh",
+    "Jan Blunk",
+    "Niklas Penzel",
+    "Joachim Denzler"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 945,
+   "id": "2503.17452",
+   "claimed": "ICLR",
+   "real": "CausalRivers -- Scaling up benchmarking of causal discovery for real-world time-series",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Gideon Stein",
+    "Maha Shadaydeh",
+    "Jan Blunk",
+    "Niklas Penzel",
+    "Joachim Denzler"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1208,
+   "id": "2306.05836",
+   "claimed": "Corr2Cause",
+   "real": "Can Large Language Models Infer Causation from Correlation?",
+   "ratio": 0.147,
+   "overlap": 0.0,
+   "real_authors": [
+    "Zhijing Jin",
+    "Jiarui Liu",
+    "Zhiheng Lyu",
+    "Spencer Poff",
+    "Mrinmaya Sachan",
+    "Rada Mihalcea",
+    "Mona Diab",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1208,
+   "id": "2306.05836",
+   "claimed": "Corr",
+   "real": "Can Large Language Models Infer Causation from Correlation?",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Zhijing Jin",
+    "Jiarui Liu",
+    "Zhiheng Lyu",
+    "Spencer Poff",
+    "Mrinmaya Sachan",
+    "Rada Mihalcea",
+    "Mona Diab",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1210,
+   "id": "2505.18034",
+   "claimed": "Structured",
+   "real": "Structured Thinking Matters: Improving LLMs Generalization in Causal Inference Tasks",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Wentao Sun",
+    "Jo\u00e3o Paulo Nogueira",
+    "Alonso Silva"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1212,
+   "id": "2404.06349",
+   "claimed": "CausalBN-Bench",
+   "real": "CausalBN-Bench: A Comprehensive Benchmark for Causal Learning Capability of LLMs",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Yu Zhou",
+    "Xingyu Wu",
+    "Jibin Wu",
+    "Liang Feng",
+    "Kay Chen Tan"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1214,
+   "id": "2305.00050",
+   "claimed": "Causal",
+   "real": "Causal Reasoning and Large Language Models: Opening a New Frontier for Causality",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Emre K\u0131c\u0131man",
+    "Robert Ness",
+    "Amit Sharma",
+    "Chenhao Tan"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1243,
+   "id": "2002.06278",
+   "claimed": "Karimi, Scholkopf & Valera, FAccT '21",
+   "real": "Algorithmic Recourse: from Counterfactual Explanations to Interventions",
+   "ratio": 0.314,
+   "overlap": 0.0,
+   "real_authors": [
+    "Amir-Hossein Karimi",
+    "Bernhard Sch\u00f6lkopf",
+    "Isabel Valera"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1246,
+   "id": "2211.11892",
+   "claimed": "Raimondi, Lawrence & Chockler (2022)",
+   "real": "Equality of Effort via Algorithmic Recourse",
+   "ratio": 0.282,
+   "overlap": 0.0,
+   "real_authors": [
+    "Francesca E. D. Raimondi",
+    "Andrew R. Lawrence",
+    "Hana Chockler"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1248,
+   "id": "2309.04211",
+   "claimed": "Small et al.",
+   "real": "Counterfactual Explanations via Locally-guided Sequential Algorithmic Recourse",
+   "ratio": 0.096,
+   "overlap": 0.0,
+   "real_authors": [
+    "Edward A. Small",
+    "Jeffrey N. Clark",
+    "Christopher J. McWilliams",
+    "Kacper Sokol",
+    "Jeffrey Chan",
+    "Flora D. Salim",
+    "Raul Santos-Rodriguez"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1249,
+   "id": "2106.11849",
+   "claimed": "von Kuegelgen et al.",
+   "real": "Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding Counterfactual Effects",
+   "ratio": 0.128,
+   "overlap": 0.0,
+   "real_authors": [
+    "Julius von K\u00fcgelgen",
+    "Nikita Agarwal",
+    "Jakob Zeitler",
+    "Afsaneh Mastouri",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1280,
+   "id": "2306.08946",
+   "claimed": "Bootstrap",
+   "real": "Bootstrap aggregation and confidence measures to improve time series causal discovery",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Kevin Debeire",
+    "Jakob Runge",
+    "Andreas Gerhardus",
+    "Veronika Eyring"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1282,
+   "id": "2605.03045",
+   "claimed": "TCD-Arena",
+   "real": "TCD-Arena: Assessing Robustness of Time Series Causal Discovery Methods Against Assumption Violations",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Gideon Stein",
+    "Niklas Penzel",
+    "Tristan Piater",
+    "Joachim Denzler"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1284,
+   "id": "2511.03168",
+   "claimed": "UnCLe",
+   "real": "UnCLe: Towards Scalable Dynamic Causal Discovery in Non-linear Temporal Systems",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Tingzhu Bi",
+    "Yicheng Pan",
+    "Xinrui Jiang",
+    "Huize Sun",
+    "Meng Ma",
+    "Ping Wang"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1284,
+   "id": "2605.25211",
+   "claimed": "ECR-Net",
+   "real": "Evolving Causal Regulatory Networks (ECR-Net)",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Govind Vallabhasseri Binish",
+    "Abdhul Ahadh",
+    "Rano Roy Kavanal",
+    "Arya Ukunde"
+   ]
+  },
+  {
+   "kind": "author",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1307,
+   "id": "2606.18074",
+   "claimed": "TSCD",
+   "real": "Tensor-based second-order causal discovery",
+   "ratio": null,
+   "overlap": null,
+   "real_authors": [
+    "Nathan Ouyang",
+    "Kexin Wang",
+    "Anna Seigal"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1326,
+   "id": "2306.08946",
+   "claimed": "Per-edge bootstrap confidence / stability",
+   "real": "Bootstrap aggregation and confidence measures to improve time series causal discovery",
+   "ratio": 0.433,
+   "overlap": 0.5,
+   "real_authors": [
+    "Kevin Debeire",
+    "Jakob Runge",
+    "Andreas Gerhardus",
+    "Veronika Eyring"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1328,
+   "id": "2611.17556",
+   "claimed": "Target-centric scoping (alarm ancestors only)",
+   "real": "A Synthetic Benchmark for Target-Centric Causal Discovery in Industrial Processes",
+   "ratio": 0.47,
+   "overlap": 0.333,
+   "real_authors": [
+    "Angelo Ziletti"
+   ]
+  },
+  {
+   "kind": "title",
+   "file": "causaltwin-research-dossier.md",
+   "line": 1331,
+   "id": "2610.22846",
+   "claimed": "LLM-generated operator-facing explanation",
+   "real": "Benchmarking and Enhancing Agentic Causal Discovery",
+   "ratio": 0.318,
+   "overlap": 0.0,
+   "real_authors": [
+    "Pingchuan Ma",
+    "Rui Ding",
+    "Shuai Wang"
+   ]
+  }
+ ],
+ "records": {
+  "2304.03265": {
+   "title": "Causal Discovery with Score Matching on Additive Models with Arbitrary Noise",
+   "authors": [
+    "Francesco Montagna",
+    "Nicoletta Noceti",
+    "Lorenzo Rosasco",
+    "Kun Zhang",
+    "Francesco Locatello"
+   ]
+  },
+  "2206.05421": {
+   "title": "Greedy Relaxations of the Sparsest Permutation Algorithm",
+   "authors": [
+    "Wai-Yin Lam",
+    "Bryan Andrews",
+    "Joseph Ramsey"
+   ]
+  },
+  "2109.04286": {
+   "title": "NTS-NOTEARS: Learning Nonparametric DBNs With Prior Knowledge",
+   "authors": [
+    "Xiangyu Sun",
+    "Oliver Schulte",
+    "Guiliang Liu",
+    "Pascal Poupart"
+   ]
+  },
+  "2002.06278": {
+   "title": "Algorithmic Recourse: from Counterfactual Explanations to Interventions",
+   "authors": [
+    "Amir-Hossein Karimi",
+    "Bernhard Sch\u00f6lkopf",
+    "Isabel Valera"
+   ]
+  },
+  "2106.11849": {
+   "title": "Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding Counterfactual Effects",
+   "authors": [
+    "Julius von K\u00fcgelgen",
+    "Nikita Agarwal",
+    "Jakob Zeitler",
+    "Afsaneh Mastouri",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  "2406.03209": {
+   "title": "Challenges and Considerations in the Evaluation of Bayesian Causal Discovery",
+   "authors": [
+    "Amir Mohammad Karimi Mamaghan",
+    "Panagiotis Tigas",
+    "Karl Henrik Johansson",
+    "Yarin Gal",
+    "Yashas Annadani",
+    "Stefan Bauer"
+   ]
+  },
+  "2402.04952": {
+   "title": "Separation-based distance measures for causal graphs",
+   "authors": [
+    "Jonas Wahl",
+    "Jakob Runge"
+   ]
+  },
+  "2510.12503": {
+   "title": "The Robustness of Differentiable Causal Discovery in Misspecified Scenarios",
+   "authors": [
+    "Huiyang Yi",
+    "Yanyan He",
+    "Duxin Chen",
+    "Mingyu Kang",
+    "He Wang",
+    "Wenwu Yu"
+   ]
+  },
+  "2605.07204": {
+   "title": "Arrow: A Foundation Model for Causal Discovery",
+   "authors": [
+    "Ryan Thompson",
+    "He Zhao",
+    "Daniel M. Steinberg",
+    "Edwin V. Bonilla"
+   ]
+  },
+  "2605.03045": {
+   "title": "TCD-Arena: Assessing Robustness of Time Series Causal Discovery Methods Against Assumption Violations",
+   "authors": [
+    "Gideon Stein",
+    "Niklas Penzel",
+    "Tristan Piater",
+    "Joachim Denzler"
+   ]
+  },
+  "2306.16902": {
+   "title": "Integrating Large Language Model for Improved Causal Discovery",
+   "authors": [
+    "Taiyu Ban",
+    "Lyuzhou Chen",
+    "Derui Lyu",
+    "Xiangyu Wang",
+    "Qinrui Zhu",
+    "Qiang Tu",
+    "Huanhuan Chen"
+   ]
+  },
+  "2104.05441": {
+   "title": "Unsuitability of NOTEARS for Causal Graph Discovery",
+   "authors": [
+    "Marcus Kaiser",
+    "Maksim Sipos"
+   ]
+  },
+  "2006.10833": {
+   "title": "Amortized Causal Discovery: Learning to Infer Causal Graphs from Time-Series Data",
+   "authors": [
+    "Sindy L\u00f6we",
+    "David Madras",
+    "Richard Zemel",
+    "Max Welling"
+   ]
+  },
+  "2309.04211": {
+   "title": "Counterfactual Explanations via Locally-guided Sequential Algorithmic Recourse",
+   "authors": [
+    "Edward A. Small",
+    "Jeffrey N. Clark",
+    "Christopher J. McWilliams",
+    "Kacper Sokol",
+    "Jeffrey Chan",
+    "Flora D. Salim",
+    "Raul Santos-Rodriguez"
+   ]
+  },
+  "2509.23992": {
+   "title": "Guide: Generalized-Prior and Data Encoders for DAG Estimation",
+   "authors": [
+    "Amartya Roy",
+    "Devharish N",
+    "Shreya Ganguly",
+    "Kripabandhu Ghosh"
+   ]
+  },
+  "2602.07915": {
+   "title": "CausalCompass: Evaluating the Robustness of Time-Series Causal Discovery in Misspecified Scenarios",
+   "authors": [
+    "Huiyang Yi",
+    "Xiaojian Shen",
+    "Yonggang Wu",
+    "Duxin Chen",
+    "He Wang",
+    "Wenwu Yu"
+   ]
+  },
+  "2106.02835": {
+   "title": "On the Role of Entropy-based Loss for Learning Causal Structures with Continuous Optimization",
+   "authors": [
+    "Weilin Chen",
+    "Jie Qiao",
+    "Ruichu Cai",
+    "Zhifeng Hao"
+   ]
+  },
+  "1803.01422": {
+   "title": "DAGs with NO TEARS: Continuous Optimization for Structure Learning",
+   "authors": [
+    "Xun Zheng",
+    "Bryon Aragam",
+    "Pradeep Ravikumar",
+    "Eric P. Xing"
+   ]
+  },
+  "2211.11892": {
+   "title": "Equality of Effort via Algorithmic Recourse",
+   "authors": [
+    "Francesca E. D. Raimondi",
+    "Andrew R. Lawrence",
+    "Hana Chockler"
+   ]
+  },
+  "2503.17452": {
+   "title": "CausalRivers -- Scaling up benchmarking of causal discovery for real-world time-series",
+   "authors": [
+    "Gideon Stein",
+    "Maha Shadaydeh",
+    "Jan Blunk",
+    "Niklas Penzel",
+    "Joachim Denzler"
+   ]
+  },
+  "2611.26383": {
+   "title": "Evidence from a Multi-Regime Causal Discovery Benchmark: UCMT Algorithms, Comparative Performance, and Controlled Ablation Studies",
+   "authors": [
+    "Mahyar Eslami"
+   ]
+  },
+  "1904.10098": {
+   "title": "DAG-GNN: DAG Structure Learning with Graph Neural Networks",
+   "authors": [
+    "Yue Yu",
+    "Jie Chen",
+    "Tian Gao",
+    "Mo Yu"
+   ]
+  },
+  "2002.00498": {
+   "title": "DYNOTEARS: Structure Learning from Time-Series Data",
+   "authors": [
+    "Roxana Pamfil",
+    "Nisara Sriwattanaworachai",
+    "Shaan Desai",
+    "Philip Pilgerstorfer",
+    "Paul Beaumont",
+    "Konstantinos Georgatzis",
+    "Bryon Aragam"
+   ]
+  },
+  "2406.04598": {
+   "title": "OCDB: Revisiting Causal Discovery with a Comprehensive Benchmark and Evaluation Framework",
+   "authors": [
+    "Wei Zhou",
+    "Hong Huang",
+    "Guowen Zhang",
+    "Ruize Shi",
+    "Kehan Yin",
+    "Yuanyuan Lin",
+    "Bang Liu"
+   ]
+  },
+  "1608.04698": {
+   "title": "Evaluating Causal Models by Comparing Interventional Distributions",
+   "authors": [
+    "Dan Garant",
+    "David Jensen"
+   ]
+  },
+  "2405.16924": {
+   "title": "Demystifying amortized causal discovery with transformers",
+   "authors": [
+    "Francesco Montagna",
+    "Max Cairney-Leeming",
+    "Dhanya Sridhar",
+    "Francesco Locatello"
+   ]
+  },
+  "2605.05568": {
+   "title": "Relaxed Sparsest-Permutation Formulation for Causal Discovery at Scale",
+   "authors": [
+    "Sunmin Oh",
+    "Sang-Yun Oh",
+    "Gunwoong Park"
+   ]
+  },
+  "2209.03427": {
+   "title": "Causal discovery for time series with latent confounders",
+   "authors": [
+    "Christian Reiser"
+   ]
+  },
+  "2304.03382": {
+   "title": "Scalable Causal Discovery with Score Matching",
+   "authors": [
+    "Francesco Montagna",
+    "Nicoletta Noceti",
+    "Lorenzo Rosasco",
+    "Kun Zhang",
+    "Francesco Locatello"
+   ]
+  },
+  "2307.16405": {
+   "title": "Causal-learn: Causal Discovery in Python",
+   "authors": [
+    "Yujia Zheng",
+    "Biwei Huang",
+    "Wei Chen",
+    "Joseph Ramsey",
+    "Mingming Gong",
+    "Ruichu Cai",
+    "Shohei Shimizu",
+    "Peter Spirtes",
+    "Kun Zhang"
+   ]
+  },
+  "1307.0366": {
+   "title": "Learning directed acyclic graphs based on sparsest permutations",
+   "authors": [
+    "Garvesh Raskutti",
+    "Caroline Uhler"
+   ]
+  },
+  "2512.01149": {
+   "title": "A Benchmark of Causal vs. Correlation AI for Predictive Maintenance",
+   "authors": [
+    "Shaunak Dhande",
+    "Chutian Ma",
+    "Giacinto Paolo Saggese",
+    "Paul Smith",
+    "Krishna Taduri"
+   ]
+  },
+  "1909.13189": {
+   "title": "Learning Sparse Nonparametric DAGs",
+   "authors": [
+    "Xun Zheng",
+    "Chen Dan",
+    "Bryon Aragam",
+    "Pradeep Ravikumar",
+    "Eric P. Xing"
+   ]
+  },
+  "2310.13387": {
+   "title": "Assumption violations in causal discovery and the robustness of score matching",
+   "authors": [
+    "Francesco Montagna",
+    "Atalanti A. Mastakouri",
+    "Elias Eulig",
+    "Nicoletta Noceti",
+    "Lorenzo Rosasco",
+    "Dominik Janzing",
+    "Bryon Aragam",
+    "Francesco Locatello"
+   ]
+  },
+  "2206.07195": {
+   "title": "Tearing Apart NOTEARS: Controlling the Graph Prediction via Variance Manipulation",
+   "authors": [
+    "Jonas Seng",
+    "Matej Ze\u010devi\u0107",
+    "Devendra Singh Dhami",
+    "Kristian Kersting"
+   ]
+  },
+  "2203.04413": {
+   "title": "Score matching enables causal discovery of nonlinear additive noise models",
+   "authors": [
+    "Paul Rolland",
+    "Volkan Cevher",
+    "Matth\u00e4us Kleindessner",
+    "Chris Russel",
+    "Bernhard Sch\u00f6lkopf",
+    "Dominik Janzing",
+    "Francesco Locatello"
+   ]
+  },
+  "2602.08340": {
+   "title": "Effect-Level Validation for Causal Discovery in Interactive Telemetry",
+   "authors": [
+    "Hoang Dang",
+    "Luan Pham",
+    "Minh Nguyen"
+   ]
+  },
+  "2404.11341": {
+   "title": "The Causal Chambers: Real Physical Systems as a Testbed for AI Methodology",
+   "authors": [
+    "Juan L. Gamella",
+    "Jonas Peters",
+    "Peter B\u00fchlmann"
+   ]
+  },
+  "2003.03685": {
+   "title": "Discovering contemporaneous and lagged causal relations in autocorrelated nonlinear time series datasets",
+   "authors": [
+    "Jakob Runge"
+   ]
+  },
+  "2611.17556": {
+   "title": "A Synthetic Benchmark for Target-Centric Causal Discovery in Industrial Processes",
+   "authors": [
+    "Angelo Ziletti"
+   ]
+  },
+  "2106.02135": {
+   "title": "Causal Digital Twin from Multi-channel IoT",
+   "authors": [
+    "PG Madhavan"
+   ]
+  },
+  "2606.18074": {
+   "title": "Tensor-based second-order causal discovery",
+   "authors": [
+    "Nathan Ouyang",
+    "Kexin Wang",
+    "Anna Seigal"
+   ]
+  },
+  "2301.03180": {
+   "title": "Subset verification and search algorithms for causal DAGs",
+   "authors": [
+    "Davin Choo",
+    "Kirankumar Shiragur"
+   ]
+  },
+  "2404.06349": {
+   "title": "CausalBN-Bench: A Comprehensive Benchmark for Causal Learning Capability of LLMs",
+   "authors": [
+    "Yu Zhou",
+    "Xingyu Wu",
+    "Jibin Wu",
+    "Liang Feng",
+    "Kay Chen Tan"
+   ]
+  },
+  "2608.11277": {
+   "title": "Knowledge-Graph-Guided Retrieval-Augmented LLMs for Explainable Root Cause Analysis in Automotive HiL Validation",
+   "authors": [
+    "Hamza Ouarrad",
+    "Mohammad Abboush",
+    "Andreas Rausch"
+   ]
+  },
+  "2505.18034": {
+   "title": "Structured Thinking Matters: Improving LLMs Generalization in Causal Inference Tasks",
+   "authors": [
+    "Wentao Sun",
+    "Jo\u00e3o Paulo Nogueira",
+    "Alonso Silva"
+   ]
+  },
+  "2402.00043": {
+   "title": "Interactive and Intelligent Root Cause Analysis in Manufacturing with Causal Bayesian Networks and Knowledge Graphs",
+   "authors": [
+    "Christoph Wehner",
+    "Maximilian Kertel",
+    "Judith Wewerka"
+   ]
+  },
+  "2407.16388": {
+   "title": "Anwendung von Causal-Discovery-Algorithmen zur Root-Cause-Analyse in der Fahrzeugmontage",
+   "authors": [
+    "Lucas Possner",
+    "Lukas Bahr",
+    "Leonard Roehl",
+    "Christoph Wehner",
+    "Sophie Groeger"
+   ]
+  },
+  "2306.08946": {
+   "title": "Bootstrap aggregation and confidence measures to improve time series causal discovery",
+   "authors": [
+    "Kevin Debeire",
+    "Jakob Runge",
+    "Andreas Gerhardus",
+    "Veronika Eyring"
+   ]
+  },
+  "2510.09616": {
+   "title": "Causal Digital Twins for Cyber-Physical Security: A Framework for Robust Anomaly Detection in Industrial Control Systems",
+   "authors": [
+    "Mohammadhossein Homaei",
+    "Mehran Tarif",
+    "Pablo Garcia Rodriguez",
+    "Andres Caro",
+    "Mar Avila"
+   ]
+  },
+  "2506.08771": {
+   "title": "Paths to Causality: Finding Informative Subgraphs Within Knowledge Graphs for Knowledge-Based Causal Discovery",
+   "authors": [
+    "Yuni Susanti",
+    "Michael F\u00e4rber"
+   ]
+  },
+  "2603.29755": {
+   "title": "CausalPulse: An Industrial-Grade Neurosymbolic Multi-Agent Copilot for Causal Diagnostics in Smart Manufacturing",
+   "authors": [
+    "Chathurangi Shyalika",
+    "Utkarshani Jaimini",
+    "Cory Henson",
+    "Amit Sheth"
+   ]
+  },
+  "2309.12032": {
+   "title": "Expert-Aided Causal Discovery of Ancestral Graphs",
+   "authors": [
+    "Tiago da Silva",
+    "Bruna Bazaluk",
+    "Eliezer de Souza da Silva",
+    "Ant\u00f3nio G\u00f3is",
+    "Salem Lahlou",
+    "Dominik Heider",
+    "Samuel Kaski",
+    "Diego Mesquita",
+    "Ad\u00e8le Helena Ribeiro"
+   ]
+  },
+  "2608.21079": {
+   "title": "Causal Modeling of Adverse Pregnancy Outcomes via Adaptive LLM Proposals",
+   "authors": [
+    "Kavimayil P. Komarasamy",
+    "Saurabh Mathur",
+    "Ameet Soni",
+    "David M. Haas",
+    "Kristian Kersting",
+    "Sriraam Natarajan"
+   ]
+  },
+  "2105.05236": {
+   "title": "Stochastic Formulation of Causal Digital Twin: Kalman Filter Algorithm",
+   "authors": [
+    "PG Madhavan"
+   ]
+  },
+  "2003.12659": {
+   "title": "Semiparametric Inference For Causal Effects In Graphical Models With Hidden Variables",
+   "authors": [
+    "Rohit Bhattacharya",
+    "Razieh Nabi",
+    "Ilya Shpitser"
+   ]
+  },
+  "2209.03013": {
+   "title": "Quantitative probing: Validating causal models using quantitative domain knowledge",
+   "authors": [
+    "Daniel Gr\u00fcnbaum",
+    "Maike L. Stern",
+    "Elmar W. Lang"
+   ]
+  },
+  "2208.01529": {
+   "title": "CIPCaD-Bench: Continuous Industrial Process datasets for benchmarking Causal Discovery methods",
+   "authors": [
+    "Giovanni Menegozzo",
+    "Diego Dall'Alba",
+    "Paolo Fiorini"
+   ]
+  },
+  "2203.04876": {
+   "title": "Structural &amp; Granger CAUSALITY for IoT Digital Twin",
+   "authors": [
+    "PG Madhavan"
+   ]
+  },
+  "2306.10816": {
+   "title": "$\\texttt{causalAssembly}$: Generating Realistic Production Data for Benchmarking Causal Discovery",
+   "authors": [
+    "Konstantin G\u00f6bler",
+    "Tobias Windisch",
+    "Mathias Drton",
+    "Tim Pychynski",
+    "Steffen Sonntag",
+    "Martin Roth"
+   ]
+  },
+  "2306.05836": {
+   "title": "Can Large Language Models Infer Causation from Correlation?",
+   "authors": [
+    "Zhijing Jin",
+    "Jiarui Liu",
+    "Zhiheng Lyu",
+    "Spencer Poff",
+    "Mrinmaya Sachan",
+    "Rada Mihalcea",
+    "Mona Diab",
+    "Bernhard Sch\u00f6lkopf"
+   ]
+  },
+  "2603.20842": {
+   "title": "A Knowledge-Informed Pretrained Model for Causal Discovery",
+   "authors": [
+    "Wenbo Xu",
+    "Yue He",
+    "Yunhai Wang",
+    "Xingxuan Zhang",
+    "Kun Kuang",
+    "Yueguo Chen",
+    "Peng Cui"
+   ]
+  },
+  "2605.31156": {
+   "title": "TabCausal: Pretraining Across Causal Environments for Tabular Causal Discovery",
+   "authors": [
+    "Zi-Rong Li",
+    "Si-Yang Liu",
+    "Tian-Zuo Wang",
+    "Han-Jia Ye"
+   ]
+  },
+  "2610.22846": {
+   "title": "Benchmarking and Enhancing Agentic Causal Discovery",
+   "authors": [
+    "Pingchuan Ma",
+    "Rui Ding",
+    "Shuai Wang"
+   ]
+  },
+  "2305.00050": {
+   "title": "Causal Reasoning and Large Language Models: Opening a New Frontier for Causality",
+   "authors": [
+    "Emre K\u0131c\u0131man",
+    "Robert Ness",
+    "Amit Sharma",
+    "Chenhao Tan"
+   ]
+  },
+  "2511.03168": {
+   "title": "UnCLe: Towards Scalable Dynamic Causal Discovery in Non-linear Temporal Systems",
+   "authors": [
+    "Tingzhu Bi",
+    "Yicheng Pan",
+    "Xinrui Jiang",
+    "Huize Sun",
+    "Meng Ma",
+    "Ping Wang"
+   ]
+  },
+  "2603.21145": {
+   "title": "NeSy-Edge: Neuro-Symbolic Trustworthy Self-Healing in the Computing Continuum",
+   "authors": [
+    "Peihan Ye",
+    "Alfreds Lapkovskis",
+    "Alaa Saleh",
+    "Qiyang Zhang",
+    "Praveen Kumar Donta"
+   ]
+  },
+  "2604.06171": {
+   "title": "LLM-Augmented Knowledge Base Construction For Root Cause Analysis",
+   "authors": [
+    "Nguyen Phuc Tran",
+    "Brigitte Jaumard",
+    "Oscar Delgado",
+    "Tristan Glatard",
+    "Karthikeyan Premkumar",
+    "Kun Ni"
+   ]
+  },
+  "2605.25211": {
+   "title": "Evolving Causal Regulatory Networks (ECR-Net)",
+   "authors": [
+    "Govind Vallabhasseri Binish",
+    "Abdhul Ahadh",
+    "Rano Roy Kavanal",
+    "Arya Ukunde"
+   ]
+  },
+  "2609.11897": {
+   "title": "CausalArena: Benchmarking Causal Discovery in the Foundation Model Era",
+   "authors": [
+    "Zi-Rong Li",
+    "Si-Yang Liu",
+    "Tian-Zuo Wang",
+    "Han-Jia Ye"
+   ]
+  },
+  "2603.22620": {
+   "title": "Causal Discovery in Action: Learning Chain-Reaction Mechanisms from Interventions",
+   "authors": [
+    "Panayiotis Panayiotou",
+    "\u00d6zg\u00fcr \u015eim\u015fek"
+   ]
+  },
+  "2306.11417": {
+   "title": "PyRCA: A Library for Metric-based Root Cause Analysis",
+   "authors": [
+    "Chenghao Liu",
+    "Wenzhuo Yang",
+    "Himanshu Mittal",
+    "Manpreet Singh",
+    "Doyen Sahoo",
+    "Steven C. H. Hoi"
+   ]
+  },
+  "2402.01140": {
+   "title": "Root Cause Analysis In Microservice Using Neural Granger Causal Discovery",
+   "authors": [
+    "Cheng-Ming Lin",
+    "Ching Chang",
+    "Wei-Yao Wang",
+    "Kuang-Da Wang",
+    "Wen-Chih Peng"
+   ]
+  },
+  "2007.00267": {
+   "title": "Reconstructing regime-dependent causal relationships from observational time series",
+   "authors": [
+    "Elena Saggioro",
+    "Jana de Wiljes",
+    "Marlene Kretschmer",
+    "Jakob Runge"
+   ]
+  },
+  "2104.05828": {
+   "title": "Evidence-based Prescriptive Analytics, CAUSAL Digital Twin and a Learning Estimation Algorithm",
+   "authors": [
+    "PG Madhavan"
+   ]
+  },
+  "2510.12033": {
+   "title": "CausalTrace: A Neurosymbolic Causal Analysis Agent for Smart Manufacturing",
+   "authors": [
+    "Chathurangi Shyalika",
+    "Aryaman Sharma",
+    "Fadi El Kalach",
+    "Utkarshani Jaimini",
+    "Cory Henson",
+    "Ramy Harik",
+    "Amit Sheth"
+   ]
+  },
+  "2606.08275": {
+   "title": "Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures",
+   "authors": [
+    "Jaineet Shah"
+   ]
+  },
+  "2412.17015": {
+   "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data",
+   "authors": [
+    "Luan Pham",
+    "Hongyu Zhang",
+    "Huong Ha",
+    "Flora Salim",
+    "Xiuzhen Zhang"
+   ]
+  },
+  "2608.08968": {
+   "title": "GALA: Graph-Augmented LLM Agents for Root Cause Analysis and Incident Response in Microservices",
+   "authors": [
+    "Yifang Tian",
+    "Yaming Liu",
+    "Zichun Chong",
+    "Zihang Huang",
+    "Yiran Li",
+    "Hans-Arno Jacobsen"
+   ]
+  },
+  "2611.09934": {
+   "title": "Causal Discovery Bench: Can LLMs Autonomously Conduct Effective Experiments?",
+   "authors": [
+    "Zhuoyang Liu",
+    "Ning Peng",
+    "Ming Shen",
+    "Zijun Gao"
+   ]
+  },
+  "2005.11736": {
+   "title": "Efficient Intervention Design for Causal Discovery with Latents",
+   "authors": [
+    "Raghavendra Addanki",
+    "Shiva Prasad Kasiviswanathan",
+    "Andrew McGregor",
+    "Cameron Musco"
+   ]
+  },
+  "1707.09704": {
+   "title": "Cost and Actual Causation",
+   "authors": [
+    "Liang Zhou"
+   ]
+  },
+  "2012.13976": {
+   "title": "Intervention Efficient Algorithms for Approximate Learning of Causal Graphs",
+   "authors": [
+    "Raghavendra Addanki",
+    "Andrew McGregor",
+    "Cameron Musco"
+   ]
+  },
+  "2607.11508": {
+   "title": "CDFM: Towards a General-Purpose Causal Discovery Foundation Model",
+   "authors": [
+    "Jie Qiao",
+    "Ruichu Cai",
+    "Zijian Li",
+    "Weilin Chen",
+    "Pengfei Hua",
+    "Boyan Xu",
+    "Zhengming Chen",
+    "Zhifeng Hao",
+    "Peng Cui"
+   ]
+  },
+  "2610.31869": {
+   "title": "Forecasting Associations, Not Interventions: A Preregistered Causal Audit of Covariate-Aware Time Series Foundation Models",
+   "authors": [
+    "Zong-Han Bai"
+   ]
+  },
+  "2604.02250": {
+   "title": "Smoothing the Landscape: Causal Structure Learning via Diffusion Denoising Objectives",
+   "authors": [
+    "Hao Zhu",
+    "Di Zhou",
+    "Donna Slonim"
+   ]
+  },
+  "2610.03258": {
+   "title": "Mapping and Advancing the Scalability-Accuracy Frontier of Nonlinear Causal Discovery",
+   "authors": [
+    "Hendrik Suhr",
+    "Sascha Xu",
+    "Jilles Vreeken"
+   ]
+  }
+ }
+}

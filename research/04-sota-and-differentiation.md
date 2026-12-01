@@ -125,13 +125,13 @@ The problem statement's own example is the test: *"Reducing parameter X by 7% is
 failure probability by Y%, while changing parameter Z produces negligible improvement."*
 
 The literature gives you the correct framing:
-- **Karagiannis et al., FAccT 2020** (arXiv:2002.06278): counterfactual explanations tell a person
+- **Karimi, Scholkopf & Valera, FAccT '21** (arXiv:2002.06278): counterfactual explanations tell a person
   *where* to get to, **not how to get there**; recourse must go through interventions in the causal
   model.
-- **Karagiannis et al.** (arXiv:2211.11892): "equality of effort" via **minimal interventions**, with
+- **Raimondi, Lawrence & Chockler (2022)** (arXiv:2211.11892): "equality of effort" via **minimal interventions**, with
   **relative costs** of interventions and feasibility/plausibility constraints.
-- **Pfohl et al.** (arXiv:2309.04211): sequential, locally-guided recourse.
-- **Balke & Pearl (1994)** and **Cohn et al.** (arXiv:2106.11849): bounds when confounders are hidden.
+- **Small et al.** (arXiv:2309.04211): sequential, locally-guided recourse.
+- **Balke & Pearl (1994)** and **von Kuegelgen et al.** (arXiv:2106.11849): bounds when confounders are hidden.
 
 Your move: **prove the recommendation is minimal** (exhaustive search over a small actionable
 ancestor set) and **prove the effect** (Monte-Carlo simulation through the fitted causal model, not a
@@ -203,7 +203,7 @@ UX 15%, Scalability & Feasibility 10%, Presentation & Demonstration 10%.
 |---|---|---|---|---|
 | 1 | **Verified metrics vs the expert graph** (F1/SHD/PR/orientation, per subsystem) | ★★★★★ | 3–4 | Nobody else can. Owns Technical Implementation + Innovation (45%). Directly beatable published baselines. |
 | 2 | **Alpha sweep + ensemble (PC/FCI/FGES majority vote) beating the published baselines** | ★★★★★ | 3–4 | The paper's own baselines are untuned. A better F1 with a published comparison is unarguable. |
-| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. No competitor will do it. Karagiannis gives the framing. |
+| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. No competitor will do it. Karimi et al. give the framing. |
 | 4 | **Correlation-only baseline vs causal recommendation, side by side** | ★★★★★ | 2–3 | Cheapest possible proof that you did the hard thing. The single best demo slide. |
 | 5 | **Effect-level metric: P(failure \| do(X=x)) with CI, simulated** | ★★★★☆ | 4–5 | Modern evaluation standard; bridges graph → decision; satisfies "confidence/explanation layer". |
 | 6 | **Expert edge comments + node metadata as the explanation layer** | ★★★★☆ | 1–2 | Free (the data ships it). Turns a graph into an operator narrative. Huge UX/presentation return for ~1 hour. |

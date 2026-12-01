@@ -98,9 +98,13 @@ Source: https://pywhy.org/dowhy/main/user_guide/gcm_based_inference/answering_ca
 
 ### 2.2 THE key critique — cite this, it makes you look rigorous
 
-**Karagiannis, Kafle, Kar, Liang, "Algorithmic Recourse: from Counterfactual Explanations to
-Interventions", FAccT 2020, arXiv:2002.06278.**
+**Karimi, Scholkopf & Valera, "Algorithmic Recourse: from Counterfactual Explanations to
+Interventions", FAccT '21, arXiv:2002.06278.**
 https://arxiv.org/abs/2002.06278
+
+The companion survey by Karagiannis, Kafentzis, Kar & Liang is a different paper:
+"Counterfactual Explanations and Algorithmic Recourses for Machine Learning: A Review",
+ACM Computing Surveys, https://arxiv.org/abs/2010.10596
 
 Abstract (verbatim, key part):
 > "counterfactual explanations inform an individual where they need to get to, but **not how to get
@@ -116,18 +120,18 @@ causally valid. Building the recommendation **through the causal model** is the 
 
 Follow-ups worth knowing:
 - **Balke & Pearl (1994)** — original bounds for counterfactual effects under hidden confounding.
-- **Cohn et al., "Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding
+- **von Kuegelgen et al., "Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding
   Counterfactual Effects", arXiv:2106.11849** — bounds when you have latent confounders.
-- **Karagiannis et al., "Equality of Effort via Algorithmic Recourse", arXiv:2211.11892** — the
+- **Raimondi, Lawrence & Chockler, "Equality of Effort via Algorithmic Recourse", arXiv:2211.11892** — the
   "minimal intervention" framing with **relative costs of interventions** and feasibility/plausibility
   constraints. Read this for the cost model.
-- **Pfohl et al., "Counterfactual Explanations via Locally-guided Sequential Algorithmic Recourse",
+- **Small et al., "Counterfactual Explanations via Locally-guided Sequential Algorithmic Recourse",
   arXiv:2309.04211** — sequential/greedy action ordering.
 
 ### 2.3 Do NOT build on DiCE / FACE / Growing Spheres for the recommendation
 
 They are for feature-space recourse on a black-box predictor. They are not causal. Using them and
-calling the output "an intervention" is exactly the mistake Karagiannis criticises. You may still use
+calling the output "an intervention" is exactly the mistake the causal-recourse literature criticises. You may still use
 DiCE as a *contrast* in your README ("here is what a correlation-only system would have told you, and
 here is why it is wrong").
 
@@ -178,7 +182,7 @@ combinatorial problem; solve it by:
 
 1. **Greedy / sequential**: evaluate all single-variable actions, take the best, re-evaluate with it
    fixed, repeat until the constraint is met or no action helps. (Greedy is not guaranteed optimal but
-   is defensible, fast, and explainable — and Karagiannis's own recourse framework is sequential.)
+   is defensible, fast, and explainable — and the locally-guided sequential recourse framework is sequential.)
 2. **Exhaustive for small candidate sets**: with ≤10 actionable ancestors, 2^k is trivial; do exact
    search and prove minimality. *This is a great claim for the writeup: "we prove this is the
    minimum-size intervention, not a heuristic."*
@@ -217,8 +221,8 @@ contemporaneous (PC/NOTEARS-style) structure over lag-based (PCMCI/Granger) stru
 | Identifiability checking (One-Line ID) | **Established** (Shpitser & Pearl) | Ananke |
 | IPW / g-formula / AIPW estimators | **Established** | Ananke, DoWhy |
 | Counterfactual computation via invertible SCM | **Established** | DoWhy gcm |
-| "Counterfactuals are not valid recourse" critique | **Established critique** | Karagiannis et al., FAccT 2020 |
-| Minimum-cost / minimal-intervention recourse | **Established framing** (equality of effort) | Karagiannis et al. 2022 |
+| "Counterfactuals are not valid recourse" critique | **Established critique** | Karimi et al., FAccT '21 |
+| Minimum-cost / minimal-intervention recourse | **Established framing** (equality of effort) | Raimondi et al. 2022 |
 | Learning the graph from industrial data | **Established** (hard, baselines F1 0.29–0.40) | causRCA paper §3 |
 | **Combining a learned graph + minimal-action search + quantitative proof of minimality on a real CNC dataset with expert ground truth** | **YOUR CONTRIBUTION** | — |
 | **Bootstrapped edge-confidence + streaming graph update + intervention recommendation with a cost model and a verified failure-probability delta** | **YOUR CONTRIBUTION** | — |
@@ -257,14 +261,18 @@ contemporaneous (PC/NOTEARS-style) structure over lag-based (PCMCI/Granger) stru
 ## Sources
 
 - Pearl, *Causality: Models, Reasoning, and Inference* (2009)
-- Karagiannis, Kafle, Kar, Liang. *Algorithmic Recourse: from Counterfactual Explanations to
-  Interventions.* FAccT 2020. https://arxiv.org/abs/2002.06278
-- Cohn, HER et al. *Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding
-  Counterfactual Effects.* https://arxiv.org/abs/2106.11849
-- Karagiannis et al. *Equality of Effort via Algorithmic Recourse.*
+- Karimi, Scholkopf, Valera. *Algorithmic Recourse: from Counterfactual Explanations to
+  Interventions.* FAccT '21. https://arxiv.org/abs/2002.06278
+- Karagiannis, Kafentzis, Kar, Liang. *Counterfactual Explanations and Algorithmic Recourses
+  for Machine Learning: A Review.* ACM Computing Surveys. https://arxiv.org/abs/2010.10596
+- von Kuegelgen, Agarwal, Zeitler, Mastouri, Scholkopf. *Algorithmic Recourse in Partially and
+  Fully Confounded Settings Through Bounding Counterfactual Effects.*
+  https://arxiv.org/abs/2106.11849
+- Raimondi, Lawrence, Chockler. *Equality of Effort via Algorithmic Recourse.*
   https://arxiv.org/abs/2211.11892
-- Pfohl, Moryossef, Garg, McAuley, et al. *Counterfactual Explanations via Locally-guided Sequential
-  Algorithmic Recourse.* https://arxiv.org/abs/2309.04211
+- Small, Clark, McWilliams, Ambler, Sokol, Chan, Salim, Santos-Rodriguez. *Counterfactual
+  Explanations via Locally-guided Sequential Algorithmic Recourse.*
+  https://arxiv.org/abs/2309.04211
 - Perković, Peters, Meinshausen, et al. *Complete graphical characterization and construction of
   adjustment sets in Markov equivalence classes of DAGs.* JMLR 2018.
 - Shpitser, Pearl. *Identification of Joint Interventional Distributions in Recursive Semi-Markovian

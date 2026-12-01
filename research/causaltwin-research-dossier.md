@@ -267,7 +267,7 @@ Legend — ✅ realistic in a 6-day solo sprint · ⚠️ possible but risky · 
 | **DAG-GNN** | GNN encoder + learned adjacency, trained with a DAG decoder and acyclicity regulariser. | differentiable, i.i.d. | continuous | needs GPU | arXiv:1904.10098 | ❌ 6 days is not enough |
 | **Amortized CD (AVICI / CSIvA)** | Train one transformer to map a dataset → a graph, amortising per-dataset search. | i.i.d.; transfer depends on the training prior | mixed | training cost | arXiv:2006.10833; CSIvA critique arXiv:2405.16924 | ❌ skip |
 | **Foundation models (Arrow, TabCausal, CDFM)** | Pretrained transformer that factorises a DAG into skeleton + topological order, zero/few-shot on new tabular data. | pretraining distribution overlaps test SCMs | tabular | inference fast | arXiv:2605.07204 (Arrow), 2605.31156 (TabCausal), 2607.11508 (CDFM) | ❌ skip; **but cite** |
-| **Causal Chambers / TSCD (temporal)** | Uses recorded interventions + time-series meta-data to build a ground-truth causal graph for river discharge. | — | time series | — | arXiv:2403.17452 | ❌ dataset only |
+| **Causal Chambers / CausalRivers (temporal)** | Causal Chambers: physical lab systems with recorded interventions, for testing causal methods on real hardware. CausalRivers: 666-node river-discharge ground truth spanning 5 years of high-resolution time series. | — | time series | — | arXiv:2404.11341; arXiv:2503.17452 | ❌ dataset only |
 | **LLM-assisted CD** | LLM proposes a prior adjacency; data verifies it. | — | mixed | — | error-tolerant LLM CD arXiv:2306.16902; GUIDE arXiv:2509.23992 | ❌ for the graph; ✅ for the *explanation layer* |
 
 ---
@@ -605,9 +605,13 @@ Source: https://pywhy.org/dowhy/main/user_guide/gcm_based_inference/answering_ca
 
 ### 2.2 THE key critique — cite this, it makes you look rigorous
 
-**Karagiannis, Kafle, Kar, Liang, "Algorithmic Recourse: from Counterfactual Explanations to
-Interventions", FAccT 2020, arXiv:2002.06278.**
+**Karimi, Scholkopf & Valera, "Algorithmic Recourse: from Counterfactual Explanations to
+Interventions", FAccT '21, arXiv:2002.06278.**
 https://arxiv.org/abs/2002.06278
+
+The companion survey by Karagiannis, Kafentzis, Kar & Liang is a different paper:
+"Counterfactual Explanations and Algorithmic Recourses for Machine Learning: A Review",
+ACM Computing Surveys, https://arxiv.org/abs/2010.10596
 
 Abstract (verbatim, key part):
 > "counterfactual explanations inform an individual where they need to get to, but **not how to get
@@ -623,18 +627,18 @@ causally valid. Building the recommendation **through the causal model** is the 
 
 Follow-ups worth knowing:
 - **Balke & Pearl (1994)** — original bounds for counterfactual effects under hidden confounding.
-- **Cohn et al., "Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding
+- **von Kuegelgen et al., "Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding
   Counterfactual Effects", arXiv:2106.11849** — bounds when you have latent confounders.
-- **Karagiannis et al., "Equality of Effort via Algorithmic Recourse", arXiv:2211.11892** — the
+- **Raimondi, Lawrence & Chockler, "Equality of Effort via Algorithmic Recourse", arXiv:2211.11892** — the
   "minimal intervention" framing with **relative costs of interventions** and feasibility/plausibility
   constraints. Read this for the cost model.
-- **Pfohl et al., "Counterfactual Explanations via Locally-guided Sequential Algorithmic Recourse",
+- **Small et al., "Counterfactual Explanations via Locally-guided Sequential Algorithmic Recourse",
   arXiv:2309.04211** — sequential/greedy action ordering.
 
 ### 2.3 Do NOT build on DiCE / FACE / Growing Spheres for the recommendation
 
 They are for feature-space recourse on a black-box predictor. They are not causal. Using them and
-calling the output "an intervention" is exactly the mistake Karagiannis criticises. You may still use
+calling the output "an intervention" is exactly the mistake the causal-recourse literature criticises. You may still use
 DiCE as a *contrast* in your README ("here is what a correlation-only system would have told you, and
 here is why it is wrong").
 
@@ -685,7 +689,7 @@ combinatorial problem; solve it by:
 
 1. **Greedy / sequential**: evaluate all single-variable actions, take the best, re-evaluate with it
    fixed, repeat until the constraint is met or no action helps. (Greedy is not guaranteed optimal but
-   is defensible, fast, and explainable — and Karagiannis's own recourse framework is sequential.)
+   is defensible, fast, and explainable — and the locally-guided sequential recourse framework is sequential.)
 2. **Exhaustive for small candidate sets**: with ≤10 actionable ancestors, 2^k is trivial; do exact
    search and prove minimality. *This is a great claim for the writeup: "we prove this is the
    minimum-size intervention, not a heuristic."*
@@ -724,8 +728,8 @@ contemporaneous (PC/NOTEARS-style) structure over lag-based (PCMCI/Granger) stru
 | Identifiability checking (One-Line ID) | **Established** (Shpitser & Pearl) | Ananke |
 | IPW / g-formula / AIPW estimators | **Established** | Ananke, DoWhy |
 | Counterfactual computation via invertible SCM | **Established** | DoWhy gcm |
-| "Counterfactuals are not valid recourse" critique | **Established critique** | Karagiannis et al., FAccT 2020 |
-| Minimum-cost / minimal-intervention recourse | **Established framing** (equality of effort) | Karagiannis et al. 2022 |
+| "Counterfactuals are not valid recourse" critique | **Established critique** | Karimi et al., FAccT '21 |
+| Minimum-cost / minimal-intervention recourse | **Established framing** (equality of effort) | Raimondi et al. 2022 |
 | Learning the graph from industrial data | **Established** (hard, baselines F1 0.29–0.40) | causRCA paper §3 |
 | **Combining a learned graph + minimal-action search + quantitative proof of minimality on a real CNC dataset with expert ground truth** | **YOUR CONTRIBUTION** | — |
 | **Bootstrapped edge-confidence + streaming graph update + intervention recommendation with a cost model and a verified failure-probability delta** | **YOUR CONTRIBUTION** | — |
@@ -764,14 +768,18 @@ contemporaneous (PC/NOTEARS-style) structure over lag-based (PCMCI/Granger) stru
 ## Sources
 
 - Pearl, *Causality: Models, Reasoning, and Inference* (2009)
-- Karagiannis, Kafle, Kar, Liang. *Algorithmic Recourse: from Counterfactual Explanations to
-  Interventions.* FAccT 2020. https://arxiv.org/abs/2002.06278
-- Cohn, HER et al. *Algorithmic Recourse in Partially and Fully Confounded Settings Through Bounding
-  Counterfactual Effects.* https://arxiv.org/abs/2106.11849
-- Karagiannis et al. *Equality of Effort via Algorithmic Recourse.*
+- Karimi, Scholkopf, Valera. *Algorithmic Recourse: from Counterfactual Explanations to
+  Interventions.* FAccT '21. https://arxiv.org/abs/2002.06278
+- Karagiannis, Kafentzis, Kar, Liang. *Counterfactual Explanations and Algorithmic Recourses
+  for Machine Learning: A Review.* ACM Computing Surveys. https://arxiv.org/abs/2010.10596
+- von Kuegelgen, Agarwal, Zeitler, Mastouri, Scholkopf. *Algorithmic Recourse in Partially and
+  Fully Confounded Settings Through Bounding Counterfactual Effects.*
+  https://arxiv.org/abs/2106.11849
+- Raimondi, Lawrence, Chockler. *Equality of Effort via Algorithmic Recourse.*
   https://arxiv.org/abs/2211.11892
-- Pfohl, Moryossef, Garg, McAuley, et al. *Counterfactual Explanations via Locally-guided Sequential
-  Algorithmic Recourse.* https://arxiv.org/abs/2309.04211
+- Small, Clark, McWilliams, Ambler, Sokol, Chan, Salim, Santos-Rodriguez. *Counterfactual
+  Explanations via Locally-guided Sequential Algorithmic Recourse.*
+  https://arxiv.org/abs/2309.04211
 - Perković, Peters, Meinshausen, et al. *Complete graphical characterization and construction of
   adjustment sets in Markov equivalence classes of DAGs.* JMLR 2018.
 - Shpitser, Pearl. *Identification of Joint Interventional Distributions in Recursive Semi-Markovian
@@ -1232,13 +1240,13 @@ The problem statement's own example is the test: *"Reducing parameter X by 7% is
 failure probability by Y%, while changing parameter Z produces negligible improvement."*
 
 The literature gives you the correct framing:
-- **Karagiannis et al., FAccT 2020** (arXiv:2002.06278): counterfactual explanations tell a person
+- **Karimi, Scholkopf & Valera, FAccT '21** (arXiv:2002.06278): counterfactual explanations tell a person
   *where* to get to, **not how to get there**; recourse must go through interventions in the causal
   model.
-- **Karagiannis et al.** (arXiv:2211.11892): "equality of effort" via **minimal interventions**, with
+- **Raimondi, Lawrence & Chockler (2022)** (arXiv:2211.11892): "equality of effort" via **minimal interventions**, with
   **relative costs** of interventions and feasibility/plausibility constraints.
-- **Pfohl et al.** (arXiv:2309.04211): sequential, locally-guided recourse.
-- **Balke & Pearl (1994)** and **Cohn et al.** (arXiv:2106.11849): bounds when confounders are hidden.
+- **Small et al.** (arXiv:2309.04211): sequential, locally-guided recourse.
+- **Balke & Pearl (1994)** and **von Kuegelgen et al.** (arXiv:2106.11849): bounds when confounders are hidden.
 
 Your move: **prove the recommendation is minimal** (exhaustive search over a small actionable
 ancestor set) and **prove the effect** (Monte-Carlo simulation through the fitted causal model, not a
@@ -1310,7 +1318,7 @@ UX 15%, Scalability & Feasibility 10%, Presentation & Demonstration 10%.
 |---|---|---|---|---|
 | 1 | **Verified metrics vs the expert graph** (F1/SHD/PR/orientation, per subsystem) | ★★★★★ | 3–4 | Nobody else can. Owns Technical Implementation + Innovation (45%). Directly beatable published baselines. |
 | 2 | **Alpha sweep + ensemble (PC/FCI/FGES majority vote) beating the published baselines** | ★★★★★ | 3–4 | The paper's own baselines are untuned. A better F1 with a published comparison is unarguable. |
-| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. No competitor will do it. Karagiannis gives the framing. |
+| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. No competitor will do it. Karimi et al. give the framing. |
 | 4 | **Correlation-only baseline vs causal recommendation, side by side** | ★★★★★ | 2–3 | Cheapest possible proof that you did the hard thing. The single best demo slide. |
 | 5 | **Effect-level metric: P(failure \| do(X=x)) with CI, simulated** | ★★★★☆ | 4–5 | Modern evaluation standard; bridges graph → decision; satisfies "confidence/explanation layer". |
 | 6 | **Expert edge comments + node metadata as the explanation layer** | ★★★★☆ | 1–2 | Free (the data ships it). Turns a graph into an operator narrative. Huge UX/presentation return for ~1 hour. |
