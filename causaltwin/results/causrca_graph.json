@@ -43,7 +43,7 @@
         "fges_adjacency_f1": 0.27,
         "pcmci_adjacency_f1": 0.16
       },
-      "competitive_with_published_pc": true
+      "competitive_with_published_pc": false
     },
     "coolant": {
       "nodes": 15,
@@ -74,7 +74,7 @@
         "pc_adjacency_f1": 0.29,
         "pc_shd": 14
       },
-      "competitive_with_published_pc": true
+      "competitive_with_published_pc": false
     },
     "probe": {
       "nodes": 11,
@@ -105,7 +105,7 @@
         "pc_adjacency_f1": 0.37,
         "pc_shd": 10
       },
-      "competitive_with_published_pc": true
+      "competitive_with_published_pc": false
     }
   },
   "best_adjacency_f1": 0.6207,

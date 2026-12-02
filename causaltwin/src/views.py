@@ -357,6 +357,43 @@ def load_causrca_regimes() -> dict | None:
     }
 
 
+def load_chamber_graph() -> dict | None:
+    """Causal Chambers graph + robustness read straight from chamber_graph.json.
+
+    Returns headline metrics, rule-ablation table, LOO range and null stats,
+    plus the learned / true edge lists.
+    """
+    payload = _load("chamber_graph.json")
+    if payload is None:
+        return None
+    return {
+        "name": payload.get("dataset", "Causal Chambers - wind tunnel"),
+        "dataset": payload.get("dataset", {}),
+        "method": payload.get("method", {}),
+        "metrics": payload.get("metrics", {}),
+        "ablation_rules": payload.get("ablation_rules", {}),
+        "uncertainty": payload.get("uncertainty", {}),
+        "ground_truth_shape": payload.get("ground_truth_shape", {}),
+        "per_cause": payload.get("per_cause", {}),
+        "n_learned_edges": len(payload.get("learned_edges") or []),
+        "n_true_edges": len(payload.get("true_edges") or []),
+        "source": payload.get("source", {}),
+    }
+
+
+def load_chamber_fix() -> dict | None:
+    """Causal Chambers fix engine read straight from chamber_fix.json.
+
+    Returns the discovered intervention, cost, SEM prediction, both evaluators'
+    predictions on the same proposal, per-lever effect sizes with experimenter
+    arm verification, and baselines (correlation / ml_recourse).
+    """
+    payload = _load("chamber_fix.json")
+    if payload is None:
+        return None
+    return payload
+
+
 def fix_rows(fix: FixView) -> pd.DataFrame:
     """Per-lever effect table as a DataFrame for st.dataframe."""
     if not fix.lever_effect_alone:

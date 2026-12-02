@@ -104,7 +104,7 @@ if _any_mock():
         "stream-b lands. Regenerate with scripts/run_all.sh to replace with real results."
     )
 
-tabs = st.tabs(["1 Graph", "2 What-if", "3 Fix", "4 Scoreboard", "5 Live view"])
+tabs = st.tabs(["1 Graph", "2 What-if", "3 Fix", "4 Scoreboard", "5 Hardware", "6 Live view"])
 
 # ---- Tab 1: Graph
 with tabs[0]:
@@ -219,8 +219,86 @@ with tabs[3]:
     ]:
         st.write(f"- {lim}")
 
-# ---- Tab 5: Live view
+# ---- Tab 5: Hardware - Causal Chambers wind tunnel (real hardware)
 with tabs[4]:
+    st.subheader("Hardware: Causal Chambers wind tunnel (real hardware)")
+    st.caption("Effect detection on real hardware, not synthetic ground truth. "
+               "Read straight from results/chamber_graph.json and chamber_fix.json.")
+
+    cg = views.load_chamber_graph()
+    if cg:
+        m = cg["metrics"]
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Directed F1", m.get("directed_f1", "null"))
+        c2.metric("Precision", m.get("directed_precision", "null"))
+        c3.metric("Recall", m.get("directed_recall", "null"))
+        c4.metric("SHD", m.get("shd", "null"))
+        st.write(f"**{cg['n_learned_edges']} learned edges / {cg['n_true_edges']} true edges**")
+
+        st.write("**Method:**", cg.get("method", {}).get("name", "randomised-intervention effect test"))
+        st.write("**Multiple testing:**", cg.get("method", {}).get("multiple_testing", ""))
+
+        st.write("**Rule ablation (same pipeline, one piece swapped):**")
+        ab = cg.get("ablation_rules", {})
+        rows = []
+        for rule, row in ab.items():
+            if isinstance(row, dict):
+                rows.append({
+                    "rule": rule,
+                    "directed_f1": row.get("directed_f1"),
+                    "shd": row.get("shd"),
+                    "precision": row.get("directed_precision"),
+                    "recall": row.get("directed_recall"),
+                })
+        if rows:
+            import pandas as pd
+            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+
+        u = cg.get("uncertainty", {})
+        st.write("**Robustness:**")
+        loo = u.get("leave_one_experiment_out", {})
+        if loo:
+            st.write(f"- Leave-one-experiment-out F1: {loo.get('directed_f1_range')} "
+                     f"({loo.get('n_fits')} fits)")
+        pn = u.get("permutation_null_30", {})
+        if pn:
+            st.write(f"- Permutation null (30 shuffles): mean {pn.get('mean_directed_f1')}, "
+                     f"max {pn.get('max_directed_f1')}")
+
+        st.caption("Caveat: effect-detection benchmark — all causes are manipulable and all "
+                   "effects are measured by design, so direction is identified by construction. "
+                   "Not compared to causRCA PC F1s.")
+
+    cf = views.load_chamber_fix()
+    if cf:
+        st.divider()
+        st.subheader("Fix engine: minimal intervention on real hardware")
+        ca = cf.get("causal", {})
+        c1, c2, c3 = st.columns(3)
+        c1.metric("P(fail) before", cf.get("reference", {}).get("p_fail_at_reference", "null"))
+        c2.metric("P(fail) after (SEM)", ca.get("p_fail_sem", "null"))
+        c3.metric("Cost", ca.get("cost", "null"))
+        st.write("**Discovered fix:**", ca.get("interventions"))
+        st.write("**Fix lever source:** ancestors of target in the graph we discovered, not ground truth.")
+        st.write("**Failure definition:**", cf.get("failure_definition"))
+
+        st.write("**Judged by both evaluators (SEM + predictive):**")
+        for name in ("causal", "correlation", "ml_recourse"):
+            b = cf.get("baselines", {}).get(name, {}) if name != "causal" else ca
+            if not b: continue
+            st.write(f"- {name}: cost={b.get('cost')} P_fail_sem={b.get('p_fail_sem')} "
+                     f"P_fail_predictive={b.get('p_fail_predictive')} n_levers={b.get('n_levers')}")
+
+        val = cf.get("validation", {})
+        st.write("**Against the experimenters' own arms:**")
+        st.write(f"- Median relative effect error: {val.get('median_relative_effect_error')}")
+        st.write(f"- Checks within 20%: {val.get('n_checks_within_20pct')} / {val.get('n_checks')}")
+
+    if not cg and not cf:
+        st.info("No chamber results found. Run `scripts/run_chamber.py` and `scripts/run_chamber_fix.py`.")
+
+# ---- Tab 6: Live view
+with tabs[5]:
     st.subheader("Live View: Windowed Re-Discovery")
     st.caption("Normal window vs fault window - edge-frequency deltas. "
                "Called 'windowed re-discovery', never 'real-time'.")

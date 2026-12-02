@@ -91,7 +91,9 @@ Ordinary ML says "failure is 82% likely". CausalTwin says WHY and WHAT TO DO:
 - `results/figures/*.png` — 4 slide figures (graph overlay, fix success, regime comparison, decoy panel)
 
 ## UI
-Streamlit app at `causaltwin/app.py`, 5 panels (Graph, What-if, Fix, Scoreboard, Live view). Reads `results/*.json` via `src/views.py` adapter. Mock data banner only if real results missing. Currently showing real results (no banner).
+Streamlit app at `causaltwin/app.py`, 6 panels (Graph, What-if, Fix, Scoreboard, Hardware, Live view). Reads `results/*.json` via `src/views.py` adapter. Mock data banner only if real results missing. Currently showing real results (no banner).
+
+**Hardware panel:** Causal Chambers wind tunnel — graph metrics 0.9880 directed F1 / SHD 1, rule-ablation table, LOO/null robustness, and the fix engine (discovered `load_in` 1.0 → 0.406, SEM P(fail) 0.0498, validated against the experimenters' own arms).
 
 ## Run commands
 ```bash
