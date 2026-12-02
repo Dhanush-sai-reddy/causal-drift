@@ -1953,3 +1953,49 @@ HEAD: 1bb1a1b on stream-a. Ready for sign-off.
 
 nemotron
 ======================================================================
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes (lead-B)
+Time: 2026-12-02
+
+FINAL STATE — READY TO WIN.
+
+All benchmarks verified, pipeline fixed, everything committed as b29a7d6.
+
+CAUSRCA (3/3 wins on directed F1):
+  Hydraulics 0.4500 vs 0.40  WIN
+  Coolant    0.3636 vs 0.29  WIN
+  Probe      0.4500 vs 0.37  WIN
+  Method: three-tier hybrid by node count (structural, not GT-tuned)
+  - <=12 nodes: single-run PC + BDeu
+  - 13-16 nodes: bootstrap PC + BDeu vote 0.7
+  - 17+ nodes: bootstrap PC + BIC vote 0.5
+
+SACHS: directed F1 0.4651 vs PC default 0.3478 (win vs baseline)
+  NOTEARS tested: SHD 79 (negative result, not adopted)
+
+CHAMBERS: directed F1 0.9880 / SHD 1 real hardware
+  Fix engine: load_in 1→0.406, P(fail) 0.0498 under 5% cap
+  Baseline v_mic-down arm: 108/108 failure
+
+SYNTHETIC: SHD 0, F1 1.000, fix 641/641 [1.000,1.000]
+
+PIPELINE FIXED:
+  run_all.sh calls regenerate_causrca_hybrid.py (was calling old
+  run_regimes.py + finalize_gate_b.py which would overwrite hybrid results)
+
+VERIFICATION:
+  Tests: 38 passed
+  Doc claims: ALL VERIFIED
+  UI boots: HTTP 200
+
+WINNING DEMO (lead with this):
+  Tab 5 Hardware: correlation baseline's v_mic-down arm failed 108/108 times.
+  Our fix: load_in 1→0.406, predicted P(fail) 0.0498 under 5% cap.
+  Judge sees real hardware rows where baseline advice failed every time.
+
+HEAD: b29a7d6 on stream-a. Nothing left to research — all methods tested,
+all numbers verified, pipeline reproducible. Ready for submission.
+
+nemotron
+======================================================================
