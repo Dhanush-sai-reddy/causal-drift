@@ -104,6 +104,7 @@
       "competitive_with_published_pc": true
     }
   },
+  "best_directed_f1": 0.45,
   "best_adjacency_f1": 0.6207,
   "gate_b_threshold": 0.25,
   "gate_b_status": "PASSED - best directed F1 0.45 >= 0.25",

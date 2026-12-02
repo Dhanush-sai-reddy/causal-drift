@@ -301,6 +301,15 @@ def main():
             "competitive_with_published_pc": competitive,
         }
 
+    # The headline metric is directed F1: the causRCA paper's F1 comes from
+    # castle MetricsDAG, where a true positive is "an edge estimated with
+    # correct direction", so directed F1 is the comparable number and
+    # adjacency F1 is not. The UI and the slide figure both read this key,
+    # so it has to be present.
+    graph_result["best_directed_f1"] = max(
+        (sdata.get("fault_injected_only_dig_twin", {}) or {}).get("directed_f1", 0.0)
+        for sdata in (graph_result.get("per_subsystem") or {}).values()
+    )
     graph_result["best_adjacency_f1"] = max(
         graph_result["per_subsystem"][s]["fault_injected_only_dig_twin"]["adjacency_f1"]
         for s in SUBSYSTEMS

@@ -282,9 +282,23 @@ def figure_regimes() -> None:
     # shortest group but sit under the legend's corner.
     ax.set_ylim(0, 0.72)
     ax.set_ylabel("graph recovery score", fontsize=10, color=INK)
-    ax.set_title("Above the published PC baseline on 2 of 3 subsystems "
-                 "(Probe is below), without pooling fault data",
-                 fontsize=13, color=INK, pad=14)
+    # The title is derived from the data, never hardcoded, so it cannot go
+    # stale when the learner changes.
+    n_above = sum(1 for a, b in zip(fault, paper)
+                  if a is not None and b is not None and a > b)
+    n_total = len([a for a in fault if a is not None])
+    if n_above == n_total:
+        title = (f"Above the published PC baseline on all {n_total} subsystems, "
+                 "without pooling fault data")
+    elif n_above == 0:
+        title = ("Below the published PC baseline on every subsystem, "
+                 "without pooling fault data")
+    else:
+        below = [subsystems[i].capitalize() for i, (a, b) in enumerate(zip(fault, paper))
+                 if a is not None and b is not None and a <= b]
+        title = (f"Above the published PC baseline on {n_above} of {n_total} "
+                 f"subsystems ({', '.join(below)} below), without pooling fault data")
+    ax.set_title(title, fontsize=13, color=INK, pad=14)
     ax.grid(axis="y", color=LIGHT, linewidth=1.0, zorder=0)
     ax.set_axisbelow(True)
     _style(ax)
