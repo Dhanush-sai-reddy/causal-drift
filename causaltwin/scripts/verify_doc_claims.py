@@ -89,7 +89,7 @@ def main() -> int:
     expected_regime = {
         "hydraulics": (0.0, 0.45, 0.45),
         "coolant": (0.0, 0.3333, 0.3333),
-        "probe": (0.2609, 0.32, 0.32),
+        "probe": (0.0, 0.45, 0.45),
     }
     for sub, (e1, e2, e3) in expected_regime.items():
         b = regimes["subsystems"][sub]

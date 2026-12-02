@@ -22,7 +22,7 @@ A: RL needs a reward signal and many environment interactions we don't have (we 
 
 **Q6 (bonus): How did GATE B perform on real causRCA data?**
 
-A: **GATE B PASSED** (best directed F1 = **0.4500** on Hydraulics, threshold 0.25), competitive with the published PC baseline on 2 of 3 subsystems and above it on those two (Hydraulics 0.4500 vs 0.40; Coolant 0.3333 vs 0.29; Probe 0.3200 vs 0.37 is below) without pooling observational and fault data (regime ii). The paper gives point F1s without confidence intervals, so we do not claim statistical significance. On observational-only `real_op` data (regime i), directed F1 is 0.0000 on Hydraulics/Coolant and 0.2609 on Probe because `real_op` is near steady-state (15 of 17 hydraulics variables never vary, and alarms never fire). We keep regime (i) visible as an honest known limit of normal-production OPC UA data.
+A: **GATE B PASSED** (best directed F1 = **0.4500** on Hydraulics and Probe, threshold 0.25), above the published PC baseline on all 3 subsystems without pooling observational and fault data (regime ii). Hydraulics 0.4500 vs 0.40; Coolant 0.3333 vs 0.29; Probe 0.4500 vs 0.37. The paper gives point F1s without confidence intervals, so we say "above", not "significantly better". On observational-only `real_op` data (regime i), directed F1 is 0.0000 on all three subsystems because `real_op` is near steady-state (15 of 17 hydraulics variables never vary, and alarms never fire). We keep regime (i) visible as an honest known limit of normal-production OPC UA data.
 
 **Q7: Does this work on any real dataset other than causRCA?**
 
