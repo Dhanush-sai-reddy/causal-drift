@@ -174,6 +174,18 @@ PYTHONWARNINGS=ignore .venv/bin/python causaltwin/tests/test_app_e2e.py
 `verify_doc_claims.py` and `verify_chamber_claims.py` exit non-zero if any
 quoted number stops matching the result files.
 
+## Research and disclosure documents
+
+| document | what it is for |
+|---|---|
+| `docs/chamber_analysis.md` | the Causal Chambers writeup: why that testbed, why not PC, the ablation, the robustness checks, the fix engine, the fair comparison, and the limitations |
+| `docs/benchmark_analysis.md` | the observational dead zone in the causRCA benchmark, with the variation audit that supports it |
+| `docs/scalability.md` | measured cost on every dataset, where the limits are, and the extrapolation to a larger machine |
+| `docs/dependencies.md` | disclosure: datasets, licences, checksums, every library, and what we implemented ourselves |
+| `docs/demo_script.md` | the 90-second demo, with a fallback for every beat |
+| `docs/judge_qa.md` | twelve hard questions with honest answers |
+| `docs/limitations.md` | what this cannot do |
+
 ## Conventions (hard rules)
 - Every random process takes a seed (default 0); results reproducible; seed stored in every results file.
 - Math in plain text: `cost = sum over i of c_i * |delta_i| / range_i`. No Unicode math symbols.

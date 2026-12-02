@@ -100,3 +100,32 @@ to this knob, and by how much. It is not comparable to a PC-on-observational-dat
 F1, and we never present it as one. The observational-orientation question is
 answered by the synthetic ground truth (SHD 0, directed F1 1.000) and by Sachs
 2005 (directed F1 0.4651 against PC default 0.3478 on the same data).
+
+
+**Q12: How does this scale to a real plant with hundreds of sensors?**
+
+A: We measured it rather than guessing. The production path is the randomised
+effect test: 308 tests over 23,449 rows in **1.80 seconds** on one core, so
+5.85 ms per test. Learning the graph on the wind tunnel and producing the fix
+and its risk estimate together take under three seconds.
+
+The cost shape is the usual one for pairwise causal discovery: the number of
+candidate pairs grows quadratically in the variables, and each test is a linear
+pass over the rows of one experiment. A machine with 250 manipulated variables
+and 500 measured sensors gives 125,000 pairs, which against 28 experiments is
+3.5 million tests, about 5.7 hours on one core or 21 minutes on 16 cores. We
+also state the version of that number that hurts: the per-test cost is linear
+in the rows per experiment, so 10,000-row experiments instead of 837 make it
+about 12 times slower per test, roughly 68 hours on one core. We do not have a
+fix for that today.
+
+Two properties help. The tests are independent, so they parallelise with no
+shared state. And the method is incremental: a new experiment is scored
+independently and folded into the pair statistics, so a graph can be updated
+by running one more randomised trial rather than recollecting the data.
+
+The fix search is exponential in the number of intervened variables, and we
+cap it at two levers deliberately: in every dataset we tested, one lever
+reached the risk target, and the cost model already prefers the smallest
+change. Full detail, including what we would do next and what we have not
+done, is in `docs/scalability.md`.
