@@ -69,6 +69,22 @@
       "note": "the configuration that shipped before this fix"
     }
   },
+  "uncertainty": {
+    "leave_one_experiment_out": {
+      "unit": "experiment (28 independent randomised experiments)",
+      "n_fits": 28,
+      "directed_f1_range": [
+        0.95,
+        0.988
+      ],
+      "procedure": "drop one experiment at a time, re-run the full detection rule, rescore"
+    },
+    "permutation_null_30": {
+      "procedure": "permute the manipulated-variable column inside every experiment, which breaks its pairing with the sensors, then re-run the rule",
+      "directed_f1_mean": 0.0031,
+      "directed_f1_max": 0.0465
+    }
+  },
   "ground_truth_shape": {
     "n_edges": 42,
     "manipulable_that_is_an_effect": [],

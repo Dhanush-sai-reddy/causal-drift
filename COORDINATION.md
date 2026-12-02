@@ -21,9 +21,11 @@ the CPDAG to a BINARY matrix (undirected edge -> edge in both directions).
 With that fix:
 
   subsystem    real_op   dig_twin   paper PC adjF1
-  hydraulics   0.0000    0.4500     0.40   BEAT
-  coolant      0.0000    0.3333     0.29   BEAT
+  hydraulics   0.0000    0.4500     0.40   above*
+  coolant      0.0000    0.3333     0.29   above*
   probe        0.2609    0.3200     0.37
+  (*point estimates only; the paper gives no CI for F1, so this is
+   "competitive with / above", never a significance claim)
 
 GATE B: PASSED (best directed F1 0.4500 >= 0.25). Headline = dig_twin-only
 regime, which never pools real_op with dig_twin, so it is CONTRACT-compliant.

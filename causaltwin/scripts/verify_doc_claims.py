@@ -133,10 +133,50 @@ def main() -> int:
             check(f"{sub} untuned directed F1", rb["untuned_default"]["directed_f1"], None)
             check(f"{sub} best tuned directed F1", rb["best_directed_f1"]["directed_f1"], exp)
 
+    # ---- section 7b: second and third real datasets
+    print("\nSection 7b - Sachs and Causal Chambers cross-checks")
+    sachs = load("sachs_benchmark.json")
+    prep = load("sachs_prep_sensitivity.json")
+    cham = load("chamber_graph.json")
+    if sachs and prep and cham:
+        sb = sachs["baselines"]
+        check("sachs ours F1", sb["our_pc_stability_bic"]["directed_f1"], 0.4651)
+        check("sachs ours SHD", sb["our_pc_stability_bic"]["shd"], 24)
+        check("sachs pc default F1", sb["pc_default_alpha0.05"]["directed_f1"], 0.3478)
+        check("sachs pc default SHD", sb["pc_default_alpha0.05"]["shd"], 57)
+        check("sachs ges alone F1",
+              sb["ablation_ges_alone_bic"]["directed_f1"], 0.2041)
+        check("sachs ours+ges F1",
+              sb["ablation_our_method_plus_ges"]["directed_f1"], 0.3448)
+        for name, expected in (("raw", 0.4651), ("zscore", 0.4651),
+                               ("log1p_shifted", 0.3500),
+                               ("rank_gaussian", 0.2439)):
+            check(f"sachs prep {name} F1",
+                  prep["variants"][name]["directed_f1"], expected)
+        check("chamber F1", cham["metrics"]["directed_f1"], 0.9880)
+        check("chamber precision", cham["metrics"]["directed_precision"], 1.0000)
+        check("chamber recall", cham["metrics"]["directed_recall"], 0.9762)
+        check("chamber SHD", cham["metrics"]["shd"], 1)
+        for rule, expected in (("legacy_welch_bh_fisher", 0.7500),
+                               ("ks_bh_fdr", 0.9425),
+                               ("welch_bonferroni", 0.8533)):
+            check(f"chamber rule {rule} F1",
+                  cham["ablation_rules"][rule]["directed_f1"], expected)
+        unc = cham["uncertainty"]
+        check("chamber leave-one-out low F1",
+              unc["leave_one_experiment_out"]["directed_f1_range"][0], 0.9500)
+        check("chamber leave-one-out high F1",
+              unc["leave_one_experiment_out"]["directed_f1_range"][1], 0.9880)
+        check("chamber permutation null mean F1",
+              unc["permutation_null_30"]["directed_f1_mean"], 0.0031)
+        check("chamber permutation null max F1",
+              unc["permutation_null_30"]["directed_f1_max"], 0.0465)
+
     # ---- every F1-looking number in the document must appear in a result file
     print("\nDocument scan - quoted numbers")
     quoted = set()
-    for m in re.finditer(r"0\.\d{3,4}", doc):
+    scan = re.sub(r"10\.\d{4,}/\S+", "", doc)  # strip DOIs, not results
+    for m in re.finditer(r"0\.\d{3,4}", scan):
         quoted.add(float(m.group(0)))
     known = set()
     def collect(obj):
@@ -151,7 +191,7 @@ def main() -> int:
             known.add(round(obj, 3))
         elif isinstance(obj, int):
             known.add(float(obj))
-    for blob in (regimes, published, metric, tuning, dead):
+    for blob in (regimes, published, metric, tuning, dead, sachs, prep, cham):
         collect(blob)
     unknown = sorted(q for q in quoted if q not in known)
     if unknown:

@@ -195,6 +195,39 @@ untuned number stays the headline. On Probe we would quote "0.37-0.40", not
 
 ---
 
+## 7b. Cross-checks on two further real datasets
+
+The causRCA audit above is benchmark-specific, so the same learner is also run
+on two independent real datasets with published ground truth.
+
+**Sachs et al. 2005** (11 phosphoproteins, 7,466 single-cell measurements,
+20-edge network). PC-bootstrap stability selection + BIC orientation reaches
+directed F1 **0.4651** (SHD 24); standard PC default on the same data reaches
+**0.3478** (SHD 57). GES is an ablation, not part of the headline: GES alone
+0.2041 (SHD 48), our method unioned with GES 0.3448 (SHD 47). Unsupervised
+preprocessing sensitivity: raw 0.4651, z-score 0.4651, log1p 0.3500,
+rank-Gaussian 0.2439, so the headline stays on raw values.
+Files: `results/sachs_benchmark.json`, `results/sachs_prep_sensitivity.json`.
+
+**Causal Chambers wind tunnel** (28 randomised binary-intervention experiments,
+23,449 rows, 42-edge graph from the authors' package). The effect test with a
+two-sample KS statistic and Bonferroni correction over all 308 tests reaches
+directed F1 **0.9880** (P 1.0000, R 0.9762, SHD 1). The rule ablation holds the
+pipeline fixed and swaps one piece at a time: Welch + BH-FDR 0.7500 (SHD 22),
+KS + BH-FDR 0.9425 (SHD 5), Welch + Bonferroni 0.8533 (SHD 11). The threshold
+is `0.05/308`, so no ground truth enters it. Robustness: leaving one experiment
+out at a time keeps directed F1 in [0.9500, 0.9880] over 28 fits, and permuting
+the manipulated variable inside every experiment gives mean F1 0.0031 (max
+0.0465) over 30 shuffles. Design caveat: the graph is
+source-sink shaped, so this measures effect detection under randomisation, not
+orientation from observational data.
+File: `results/chamber_graph.json`.
+
+Neither dataset is pooled with causRCA, and neither is compared to the paper's
+F1s: different data, different protocols, different metrics.
+
+---
+
 ## 8. Limitations — stated, not hidden
 
 - **We did not measure the fault-injection leakage directly.** We show that

@@ -115,6 +115,48 @@ def main() -> int:
         "shd": int(lm["shd"]), "n_edges": len(legacy),
         "note": "the configuration that shipped before this fix",
     }
+
+    # Robustness: drop one experiment at a time. If a single experiment were
+    # carrying the score, some leave-one-out run would fall sharply.  (A
+    # with-replacement bootstrap over 28 experiments is pessimistic here: the
+    # rule needs each experiment's evidence, so dropping experiments drops
+    # recall, which pushes the interval below the full-sample score.)
+    rng = np.random.default_rng(0)
+    loo_f1: list[float] = []
+    for i in range(len(experiments)):
+        draw = experiments[:i] + experiments[i + 1:]
+        r = learn_graph(draw, alpha=0.05, statistic="ks",
+                        correction="bonferroni")
+        g = nx.DiGraph()
+        g.add_edges_from(tuple(e) for e in r["edges"])
+        loo_f1.append(graph_metrics(truth_graph, g)["directed_f1"])
+    loo = [round(float(min(loo_f1)), 4), round(float(max(loo_f1)), 4)]
+    print(f"\nleave-one-experiment-out ({len(loo_f1)} fits): directed F1 "
+          f"range [{loo[0]:.4f}, {loo[1]:.4f}], "
+          f"worst drop {min(loo_f1) - metrics['directed_f1']:+.4f}")
+
+    # Null: break the pairing between the manipulated variable and the sensors
+    # (permute the target column only), so there is no effect to find.  The
+    # rule should return an (almost) empty graph.
+    from src.chamber import Experiment  # noqa: E402
+    null_f1: list[float] = []
+    for _ in range(30):
+        shuffled = []
+        for exp in experiments:
+            frame = exp.frame.copy()
+            frame[exp.target] = rng.permutation(
+                frame[exp.target].to_numpy(dtype=float))
+            shuffled.append(Experiment(
+                name=exp.name, target=exp.target, x_low=exp.x_low,
+                x_high=exp.x_high, frame=frame,
+                n_low=exp.n_low, n_high=exp.n_high))
+        r = learn_graph(shuffled, alpha=0.05, statistic="ks",
+                        correction="bonferroni")
+        g = nx.DiGraph()
+        g.add_edges_from(tuple(e) for e in r["edges"])
+        null_f1.append(graph_metrics(truth_graph, g)["directed_f1"])
+    print(f"permutation null (30 shuffles): directed F1 "
+          f"mean {np.mean(null_f1):.4f}, max {max(null_f1):.4f}")
     print("\nablation: detection rules at alpha 0.05")
     for label, m in ablation_rules.items():
         print(f"  {label:20s} F1={m['directed_f1']:.4f} "
@@ -161,6 +203,22 @@ def main() -> int:
                                            "the ground-truth graph",
         },
         "ablation_rules": ablation_rules,
+        "uncertainty": {
+            "leave_one_experiment_out": {
+                "unit": "experiment (28 independent randomised experiments)",
+                "n_fits": len(loo_f1),
+                "directed_f1_range": loo,
+                "procedure": "drop one experiment at a time, re-run the full "
+                             "detection rule, rescore",
+            },
+            "permutation_null_30": {
+                "procedure": "permute the manipulated-variable column inside "
+                             "every experiment, which breaks its pairing with "
+                             "the sensors, then re-run the rule",
+                "directed_f1_mean": round(float(np.mean(null_f1)), 4),
+                "directed_f1_max": round(float(max(null_f1)), 4),
+            },
+        },
         "ground_truth_shape": shape,
         "metrics": {
             "directed_f1": round(metrics["directed_f1"], 4),

@@ -42,6 +42,9 @@ Ordinary ML says "failure is 82% likely". CausalTwin says WHY and WHAT TO DO:
   Welch t + BH-FDR rule scores 0.7500 (SHD 22); at the same Bonferroni threshold
   Welch scores 0.8533, so the gain comes from the statistic, not a looser cut.
   The threshold is `0.05/308`, derived from the test count, never from the graph.
+  Robustness: leave-one-experiment-out F1 stays in [0.9500, 0.9880] (28 fits),
+  and permuting the manipulated variable inside every experiment gives mean F1
+  0.0031 (max 0.0465) over 30 shuffles, so the score is not noise-driven.
   The design identifies direction by construction (all causes manipulable, all
   effects measured), so this is an effect-detection benchmark, not a PC comparison.
   See `results/chamber_graph.json`, reproduce with `scripts/run_chamber.py`.

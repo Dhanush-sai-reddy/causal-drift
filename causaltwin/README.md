@@ -148,7 +148,10 @@ PYTHONWARNINGS=ignore .venv/bin/python -m streamlit run causaltwin/app.py --serv
   tests, both fixed before scoring) reaches directed F1 **0.9880** (P 1.0000,
   R 0.9762, SHD 1, zero spurious) against the authors' graph. Same rule with a
   Welch t test scores 0.8533; the previously shipped Welch + BH-FDR rule scores
-  0.7500. Caveat: the design randomises only manipulable variables and the true
+  0.7500. Leave-one-experiment-out F1 stays in [0.9500, 0.9880] (28 fits) and a
+  30-shuffle label permutation gives mean F1 0.0031 (max 0.0465), so the score is
+  neither one-experiment-driven nor noise. Caveat: the design randomises only
+  manipulable variables and the true
   graph is source-sink shaped, so direction is identifiable by construction; this
   measures effect detection, not PC-style orientation from observational data.
   Reproduce with `scripts/run_chamber.py`; numbers in `results/chamber_graph.json`.
