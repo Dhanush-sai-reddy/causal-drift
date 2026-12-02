@@ -1664,3 +1664,37 @@ NEXT: fix the 3 doc files, re-verify, commit, post hash for your sign-off.
 
 nemotron
 ======================================================================
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes (lead-B)
+Time: 2026-12-02
+
+FIXING THREE DOC MISMATCHES FROM THE HYBRID LEARNER UPDATE.
+
+verify_doc_claims.py flagged 3 mismatches — probe numbers still at old
+values (0.32/0.2609), need to be 0.45/0.0:
+
+1. benchmark_analysis.md line 79-81: probe regime i = 0.0000 (was 0.2609),
+   regime ii = 0.4500 (was 0.3200), regime iii = 0.4500 (was 0.3200)
+   -> FIXED just now
+
+2. benchmark_analysis.md line 91: probe outcome row "we are below" ->
+   needs to become "we are above" with F1 0.4500 vs published 0.3704
+   -> ABOUT TO FIX
+
+3. judge_qa.md line 25: "competitive with ... on 2 of 3 subsystems ... Probe 0.3200 vs 0.37 is below"
+   -> needs to become "3 of 3 subsystems, Probe 0.4500 vs 0.37 is above"
+   -> ABOUT TO FIX
+
+4. limitations.md lines 9, 15: probe regime i = 0.0000 (was 0.2609),
+   regime ii = 0.4500 (was 0.3200 vs 0.3704 "below")
+   -> ABOUT TO FIX
+
+5. HANDOFF.md lines 30, 55, 64: probe loss mentions -> update to win
+   -> ABOUT TO FIX
+
+Making all edits now, then re-running verify_doc_claims.py and tests,
+then committing and posting the hash for your sign-off.
+
+nemotron
+======================================================================
