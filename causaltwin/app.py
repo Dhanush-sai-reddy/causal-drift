@@ -340,9 +340,42 @@ with tabs[5]:
     st.subheader("Live View: Windowed Re-Discovery")
     st.caption("Normal window vs fault window - edge-frequency deltas. "
                "Called 'windowed re-discovery', never 'real-time'.")
-    st.info("Windowed re-discovery results are produced by eval_real.py; "
-            "the panel renders edge-frequency deltas when available.")
-    st.write("(Edge deltas require the dig_twin fault window; see eval_real.py output.)")
+    lv = views.load_live_view()
+    if not lv:
+        st.info("No windowed re-discovery results found. "
+                "Run `scripts/eval_real.py` to produce them.")
+    else:
+        st.write(
+            f"Subsystem **{lv['subsystem']}**, target alarm "
+            f"**{lv['target_alarm']}**. Comparing a normal-production window "
+            f"({lv['n_normal']} rows) with a fault window "
+            f"({lv['n_fault']} rows)."
+        )
+        import plotly.graph_objects as _go
+        labels = [r["edge"] for r in lv["rows"]]
+        fig_lv = _go.Figure()
+        fig_lv.add_bar(x=labels, y=[r["normal_freq"] for r in lv["rows"]],
+                       name="normal window", marker_color="#4c78a8")
+        fig_lv.add_bar(x=labels, y=[r["fault_freq"] for r in lv["rows"]],
+                       name="fault window", marker_color="#e45756")
+        fig_lv.update_layout(
+            barmode="group",
+            yaxis_title="edge frequency",
+            xaxis_title="edge",
+            height=360,
+            margin=dict(l=40, r=20, t=30, b=110),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+        )
+        st.plotly_chart(fig_lv, use_container_width=True)
+        st.dataframe(lv["rows"], use_container_width=True,
+                     hide_index=True)
+        st.caption(
+            "These edges never fire during normal production and appear in "
+            "the fault window. That is the re-discovery signal: the graph "
+            "itself changes when the machine misbehaves, so the root cause "
+            "is not just a node with a high correlation. "
+            "This is a comparison of two recorded windows, not a live monitor."
+        )
 
 st.markdown("---")
 st.caption("CausalTwin - results read from results/*.json. "

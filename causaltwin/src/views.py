@@ -381,6 +381,40 @@ def load_chamber_graph() -> dict | None:
     }
 
 
+def load_live_view() -> dict | None:
+    """Windowed re-discovery read from causrca_validation.json.
+
+    Compares the edge frequency observed in a normal-production window with
+    the edge frequency in a fault window, so a judge can see which edges
+    appear only when the machine misbehaves. This is a windowed comparison of
+    two recorded windows, not a live monitor.
+    """
+    payload = _load("causrca_validation.json")
+    if payload is None:
+        return None
+    window = payload.get("windowed_rediscovery") or {}
+    deltas = window.get("edge_deltas") or []
+    if not deltas:
+        return None
+    rows = []
+    for item in deltas:
+        edge = item.get("edge") or []
+        rows.append({
+            "edge": " -> ".join(str(x) for x in edge),
+            "normal_freq": float(item.get("normal_freq", 0.0)),
+            "fault_freq": float(item.get("fault_freq", 0.0)),
+            "delta": float(item.get("delta", 0.0)),
+        })
+    return {
+        "subsystem": payload.get("subsystem"),
+        "target_alarm": payload.get("target_alarm"),
+        "n_normal": window.get("n_normal"),
+        "n_fault": window.get("n_fault"),
+        "note": window.get("note"),
+        "rows": rows,
+    }
+
+
 def load_chamber_fix() -> dict | None:
     """Causal Chambers fix engine read straight from chamber_fix.json.
 

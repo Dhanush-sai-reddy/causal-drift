@@ -89,6 +89,19 @@ def main() -> int:
         print("FAIL the 108-row arm is not named")
         failures.append("108-row arm missing")
 
+    # The live view tab must render the windowed re-discovery, not a stub.
+    lv_text = "\n".join(frame_text)
+    if "Hyd_A_700203" in lv_text and "normal_freq" in lv_text:
+        print("OK   live view renders the windowed re-discovery rows")
+    else:
+        print("FAIL live view did not render the re-discovery rows")
+        failures.append("live view stub")
+    if "not a live monitor" in text:
+        print("OK   live view keeps the 'not a live monitor' caveat")
+    else:
+        print("FAIL live view is missing the 'not a live monitor' caveat")
+        failures.append("live view caveat missing")
+
     if failures:
         print(f"\n{len(failures)} FAILURES: {failures}")
         return 1
