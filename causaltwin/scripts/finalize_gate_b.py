@@ -18,11 +18,11 @@ from pathlib import Path
 
 import networkx as nx
 
-from src import load
-from src.oracle import expert_dag
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+from src import load  # noqa: E402
+from src.oracle import expert_dag  # noqa: E402
 
 RESULTS = ROOT / "results"
 REGIMES = RESULTS / "causrca_regimes.json"
@@ -54,21 +54,31 @@ def main() -> int:
 
     per_subsystem = {}
     best_overall = 0.0
+    best_adjacency_overall = 0.0
     for sub, block in regimes["subsystems"].items():
         r1 = block["regime_i_observational_only"]["metrics"]
         r2 = block["regime_ii_fault_injected_only"]["metrics"]
         r3 = block["regime_iii_published_protocol"]["metrics"]
         pub = PUBLISHED.get(sub, {})
-        # Headline metric is adjacency_f1 (undirected edge counted both ways,
-        # matching the causRCA authors' PCModel.learn binary conversion).
-        # directed_f1 is stricter: exact direction match only.
-        best = max(r1["adjacency_f1"], r2["adjacency_f1"], r3["adjacency_f1"])
-        best_overall = max(best_overall, best)
+        # Which of our metrics is comparable to the published F1?
+        # The published numbers come from castle MetricsDAG, whose true
+        # positive is "an edge estimated with correct direction".
+        # results/metric_comparability.json settles it: the authors' own
+        # gcastle library, run on our binary adjacency matrix, returns
+        # max |our directed_f1 - castle F1| = 0.000000 across every regime
+        # and subsystem, while our adjacency_f1 differs by up to 0.2052.
+        # So directed_f1 is the published metric and is the headline; the
+        # adjacency number is reported separately and is NOT comparable to
+        # anything in the paper.
         # "Competitive with" not "beats": 0.45 vs 0.40 is about one edge,
-        # no CI, and Probe (0.32 vs 0.37) actually lost.
+        # there is no published CI, and Probe (0.32 vs 0.37) actually lost.
         pub_val = pub.get("pc_adjacency_f1")
-        beats = (r2["adjacency_f1"] is not None and pub_val is not None
-                 and r2["adjacency_f1"] >= pub_val)
+        beats = (r2["directed_f1"] is not None and pub_val is not None
+                 and r2["directed_f1"] >= pub_val)
+        best = max(r1["directed_f1"], r2["directed_f1"], r3["directed_f1"])
+        best_overall = max(best_overall, best)
+        best_adj = max(r1["adjacency_f1"], r2["adjacency_f1"], r3["adjacency_f1"])
+        best_adjacency_overall = max(best_adjacency_overall, best_adj)
         per_subsystem[sub] = {
             "nodes": len(block["nodes"]),
             "n_true_edges": len(block["expert_edges"]),
@@ -98,12 +108,16 @@ def main() -> int:
         "learner": "causal-learn PC (causRCA authors' PCModel.learn conversion)",
         "protocol": regimes["protocol"],
         "per_subsystem": per_subsystem,
-        "best_adjacency_f1": round(best_overall, 4),
+        "best_directed_f1": round(best_overall, 4),
+        "best_adjacency_f1": round(best_adjacency_overall, 4),
+        "headline_metric": "directed_f1 - castle MetricsDAG, the only metric "
+                           "comparable to the published PC F1; see "
+                           "results/metric_comparability.json",
         "gate_b_threshold": GATE_B_THRESHOLD,
         "gate_b_status": (
-            f"PASSED - best adjacency F1 {best_overall:.4f} >= {GATE_B_THRESHOLD}"
+            f"PASSED - best directed F1 {best_overall:.4f} >= {GATE_B_THRESHOLD}"
             if best_overall >= GATE_B_THRESHOLD else
-            f"NOT MET - best adjacency F1 {best_overall:.4f} < {GATE_B_THRESHOLD}"
+            f"NOT MET - best directed F1 {best_overall:.4f} < {GATE_B_THRESHOLD}"
         ),
         "bug_fixed": {
             "what": "causal-learn returns a CPDAG whose edges are mostly UNDIRECTED "
@@ -197,10 +211,11 @@ def main() -> int:
     print(f"WROTE {GRAPH}")
     print(f"gate_b_status: {payload['gate_b_status']}")
     for sub, blk in per_subsystem.items():
-        print(f"  {sub:12s} real_op {blk['observational_only_real_op']['adjacency_f1']:.4f} | "
-              f"dig_twin {blk['fault_injected_only_dig_twin']['adjacency_f1']:.4f} | "
-              f"pooled {blk['published_protocol_pooled']['adjacency_f1']:.4f} | "
-              f"paper PC adjF1 {blk['published_baseline'].get('pc_adjacency_f1')}")
+        print(f"  {sub:12s} real_op {blk['observational_only_real_op']['directed_f1']:.4f} | "
+              f"dig_twin {blk['fault_injected_only_dig_twin']['directed_f1']:.4f} | "
+              f"pooled {blk['published_protocol_pooled']['directed_f1']:.4f} | "
+              f"paper PC F1 {blk['published_baseline'].get('pc_adjacency_f1')} "
+              f"(directed F1, comparable)")
     for sub, info in fix_engine_info.items():
         print(f"  fix engine {sub}: DAG={info['is_dag']}, "
               f"bidirectional={info['has_bidirectional_edges']}, "

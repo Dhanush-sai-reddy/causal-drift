@@ -43,7 +43,7 @@
         "fges_adjacency_f1": 0.27,
         "pcmci_adjacency_f1": 0.16
       },
-      "competitive_with_published_pc": false
+      "competitive_with_published_pc": true
     },
     "coolant": {
       "nodes": 15,
@@ -74,7 +74,7 @@
         "pc_adjacency_f1": 0.29,
         "pc_shd": 14
       },
-      "competitive_with_published_pc": false
+      "competitive_with_published_pc": true
     },
     "probe": {
       "nodes": 11,
@@ -108,9 +108,11 @@
       "competitive_with_published_pc": false
     }
   },
+  "best_directed_f1": 0.45,
   "best_adjacency_f1": 0.6207,
+  "headline_metric": "directed_f1 - castle MetricsDAG, the only metric comparable to the published PC F1; see results/metric_comparability.json",
   "gate_b_threshold": 0.25,
-  "gate_b_status": "PASSED - best adjacency F1 0.6207 >= 0.25",
+  "gate_b_status": "PASSED - best directed F1 0.4500 >= 0.25",
   "bug_fixed": {
     "what": "causal-learn returns a CPDAG whose edges are mostly UNDIRECTED (graph[i,j] == graph[j,i] == -1). The original extraction kept only strictly directed edges, so 0 edges were found.",
     "fix": "convert the CPDAG to a BINARY adjacency matrix exactly as causRCA's PCModel.learn does: an undirected edge i --- j becomes an edge in BOTH directions.",

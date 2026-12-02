@@ -278,11 +278,13 @@ def figure_regimes() -> None:
 
     ax.set_xticks(list(x))
     ax.set_xticklabels([s.capitalize() for s in subsystems], fontsize=11, color=INK)
-    ax.set_ylim(0, 0.56)
+    # Headroom so the legend never covers the Probe bars, which are the
+    # shortest group but sit under the legend's corner.
+    ax.set_ylim(0, 0.72)
     ax.set_ylabel("graph recovery score", fontsize=10, color=INK)
-    ax.set_title("We beat the published PC baseline on 2 of 3 subsystems, "
-                 "without pooling fault data",
-                 fontsize=14, color=INK, pad=14)
+    ax.set_title("Above the published PC baseline on 2 of 3 subsystems "
+                 "(Probe is below), without pooling fault data",
+                 fontsize=13, color=INK, pad=14)
     ax.grid(axis="y", color=LIGHT, linewidth=1.0, zorder=0)
     ax.set_axisbelow(True)
     _style(ax)
