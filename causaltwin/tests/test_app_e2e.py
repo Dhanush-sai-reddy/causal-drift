@@ -63,7 +63,7 @@ def main() -> int:
         ("SHD 1 shown", "SHD"),
         ("permutation null shown", "Permutation null"),
         ("fix cost shown", "Cost"),
-        ("both evaluators shown", "P_fail_sem"),
+        ("both evaluators shown", "P(fail) SEM"),
         ("arm verification table", "observed P(fail)"),
         ("the decisive red banner", "failed every single time"),
     ]
@@ -88,6 +88,16 @@ def main() -> int:
     else:
         print("FAIL the 108-row arm is not named")
         failures.append("108-row arm missing")
+
+    # The method table must carry all three methods and both evaluators.
+    all_frames = "\n".join(frame_text)
+    if ("causal" in all_frames and "correlation" in all_frames
+            and "ml_recourse" in all_frames
+            and "P(fail) predictive" in all_frames):
+        print("OK   the method table carries all three methods and both evaluators")
+    else:
+        print("FAIL the method table is missing methods or evaluators")
+        failures.append("method table incomplete")
 
     # The live view tab must render the windowed re-discovery, not a stub.
     lv_text = "\n".join(frame_text)

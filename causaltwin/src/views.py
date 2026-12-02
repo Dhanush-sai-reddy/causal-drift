@@ -377,6 +377,8 @@ def load_chamber_graph() -> dict | None:
         "per_cause": payload.get("per_cause", {}),
         "n_learned_edges": len(payload.get("learned_edges") or []),
         "n_true_edges": len(payload.get("true_edges") or []),
+        "learned_edges": [tuple(e) for e in (payload.get("learned_edges") or [])],
+        "true_edges": [tuple(e) for e in (payload.get("true_edges") or [])],
         "source": payload.get("source", {}),
     }
 
