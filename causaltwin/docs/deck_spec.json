@@ -11,13 +11,31 @@
       "layout": "title_content",
       "title": "01  Basic Information",
       "bullets": [
-        {"text": "Full name: Dhanush Sai Reddy Dantanpally", "bold": true},
-        {"text": "Track Name: AI (Track 01)", "bold": true},
-        {"text": "Project ID: SNH-AI-01  (CausalTwin)", "bold": true},
-        {"text": "Project Title: CausalTwin - root-cause analysis and minimal-intervention recommendation for machinery", "bold": true},
-        {"text": "Registration ID: SNH-S2KKXFR2"},
-        {"text": "Repository: public GitHub, one-command reproduction from a clean clone"},
-        {"text": "Built during the hackathon: 1-6 December 2026, solo"}
+        {
+          "text": "Full name: Dhanush Sai Reddy Dantanpally",
+          "bold": true
+        },
+        {
+          "text": "Track Name: AI (Track 01)",
+          "bold": true
+        },
+        {
+          "text": "Project ID: SNH-AI-01  (CausalTwin)",
+          "bold": true
+        },
+        {
+          "text": "Project Title: CausalTwin - root-cause analysis and minimal-intervention recommendation for machinery",
+          "bold": true
+        },
+        {
+          "text": "Registration ID: SNH-S2KKXFR2"
+        },
+        {
+          "text": "Repository: public GitHub, one-command reproduction from a clean clone"
+        },
+        {
+          "text": "Built during the hackathon: 1-6 December 2026, solo"
+        }
       ],
       "notes": "Section 1 of the required format."
     },
@@ -25,13 +43,38 @@
       "layout": "title_content",
       "title": "02  Problem & Context",
       "bullets": [
-        {"text": "Problem statement", "bold": true, "size": 16},
-        {"text": "A machine breaks. Correlation tells you what changed; it does not tell you what to change. Every tool in the plant answers a different question from the one the maintenance team is actually asking.", "level": 1},
-        {"text": "Target users / stakeholders", "bold": true, "size": 16},
-        {"text": "Maintenance teams and reliability engineers in CNC shops and process plants; the plant manager who pays for the downtime; the OEM whose service contract depends on accurate root cause.", "level": 1},
-        {"text": "Why this matters (operational relevance)", "bold": true, "size": 16},
-        {"text": "Turning the wrong variable wastes a technician's hour and can damage the machine. An untrustworthy root cause is worse than no root cause, because it is acted on.", "level": 1},
-        {"text": "Mapped hackathon challenge: SNH-AI-01 CausalTwin", "bold": true, "size": 16}
+        {
+          "text": "Problem statement",
+          "bold": true,
+          "size": 16
+        },
+        {
+          "text": "A machine breaks. Correlation tells you what changed; it does not tell you what to change. Every tool in the plant answers a different question from the one the maintenance team is actually asking.",
+          "level": 1
+        },
+        {
+          "text": "Target users / stakeholders",
+          "bold": true,
+          "size": 16
+        },
+        {
+          "text": "Maintenance teams and reliability engineers in CNC shops and process plants; the plant manager who pays for the downtime; the OEM whose service contract depends on accurate root cause.",
+          "level": 1
+        },
+        {
+          "text": "Why this matters (operational relevance)",
+          "bold": true,
+          "size": 16
+        },
+        {
+          "text": "Turning the wrong variable wastes a technician's hour and can damage the machine. An untrustworthy root cause is worse than no root cause, because it is acted on.",
+          "level": 1
+        },
+        {
+          "text": "Mapped hackathon challenge: SNH-AI-01 CausalTwin",
+          "bold": true,
+          "size": 16
+        }
       ],
       "notes": "Section 2. Keep this to 40 seconds."
     },
@@ -39,14 +82,82 @@
       "layout": "title_only",
       "title": "03  Solution Overview",
       "shapes": [
-        {"type": "rounded_rectangle", "left": 0.55, "top": 1.45, "width": 3.6, "height": 1.5, "fill": "1F4E5F", "text": "1  LEARN\nCausal graph + edge confidence\nStructure from data and constraints only", "text_color": "FFFFFF"},
-        {"type": "right_arrow", "left": 4.28, "top": 1.95, "width": 0.75, "height": 0.45, "fill": "6B7785"},
-        {"type": "rounded_rectangle", "left": 5.15, "top": 1.45, "width": 3.6, "height": 1.5, "fill": "2F8F6F", "text": "2  SIMULATE\ndo(X = x) -> P(failure)\nA counterfactual, not a correlation", "text_color": "FFFFFF"},
-        {"type": "right_arrow", "left": 8.88, "top": 1.95, "width": 0.75, "height": 0.45, "fill": "6B7785"},
-        {"type": "rounded_rectangle", "left": 9.75, "top": 1.45, "width": 3.2, "height": 1.5, "fill": "B45309", "text": "3  RECOMMEND\nSmallest change that pushes\nP(failure) under the cap", "text_color": "FFFFFF"},
-        {"type": "rounded_rectangle", "left": 0.55, "top": 3.35, "width": 6.0, "height": 1.05, "fill": "E8EDF2", "text": "KEY TECHNOLOGIES\nPython, causal-learn PC, scipy, scikit-learn, pgmpy, networkx, Streamlit", "text_color": "1F2933"},
-        {"type": "rounded_rectangle", "left": 6.95, "top": 3.35, "width": 6.0, "height": 1.05, "fill": "E8EDF2", "text": "COST MODEL\ncost = sum over i of c_i * |delta_i| / range_i\nminimise cost subject to P(fail | do(A)) < threshold", "text_color": "1F2933"},
-        {"type": "rounded_rectangle", "left": 0.55, "top": 4.75, "width": 12.4, "height": 1.25, "fill": "FFF4E5", "text": "WHAT WAS BUILT IN THE HACKATHON\n4 datasets  |  8 figures  |  38 tests  |  2 live verifiers  |  Streamlit UI with 6 tabs  |  one-command reproduction from a clean clone", "text_color": "1F2933"}
+        {
+          "type": "rounded_rectangle",
+          "left": 0.55,
+          "top": 1.45,
+          "width": 3.6,
+          "height": 1.5,
+          "fill": "1F4E5F",
+          "text": "1  LEARN\nCausal graph + edge confidence\nStructure from data and constraints only",
+          "text_color": "FFFFFF"
+        },
+        {
+          "type": "right_arrow",
+          "left": 4.28,
+          "top": 1.95,
+          "width": 0.75,
+          "height": 0.45,
+          "fill": "6B7785"
+        },
+        {
+          "type": "rounded_rectangle",
+          "left": 5.15,
+          "top": 1.45,
+          "width": 3.6,
+          "height": 1.5,
+          "fill": "2F8F6F",
+          "text": "2  SIMULATE\ndo(X = x) -> P(failure)\nA counterfactual, not a correlation",
+          "text_color": "FFFFFF"
+        },
+        {
+          "type": "right_arrow",
+          "left": 8.88,
+          "top": 1.95,
+          "width": 0.75,
+          "height": 0.45,
+          "fill": "6B7785"
+        },
+        {
+          "type": "rounded_rectangle",
+          "left": 9.75,
+          "top": 1.45,
+          "width": 3.2,
+          "height": 1.5,
+          "fill": "B45309",
+          "text": "3  RECOMMEND\nSmallest change that pushes\nP(failure) under the cap",
+          "text_color": "FFFFFF"
+        },
+        {
+          "type": "rounded_rectangle",
+          "left": 0.55,
+          "top": 3.35,
+          "width": 6.0,
+          "height": 1.05,
+          "fill": "E8EDF2",
+          "text": "KEY TECHNOLOGIES\nPython, causal-learn PC, scipy, scikit-learn, pgmpy, networkx, Streamlit",
+          "text_color": "1F2933"
+        },
+        {
+          "type": "rounded_rectangle",
+          "left": 6.95,
+          "top": 3.35,
+          "width": 6.0,
+          "height": 1.05,
+          "fill": "E8EDF2",
+          "text": "COST MODEL\ncost = sum over i of c_i * |delta_i| / range_i\nminimise cost subject to P(fail | do(A)) < threshold",
+          "text_color": "1F2933"
+        },
+        {
+          "type": "rounded_rectangle",
+          "left": 0.55,
+          "top": 4.75,
+          "width": 12.4,
+          "height": 1.25,
+          "fill": "FFF4E5",
+          "text": "WHAT WAS BUILT IN THE HACKATHON\n4 datasets  |  8 figures  |  38 tests  |  2 live verifiers  |  Streamlit UI with 6 tabs  |  one-command reproduction from a clean clone",
+          "text_color": "1F2933"
+        }
       ],
       "notes": "Section 3. The three-box workflow is the whole system. No LLM anywhere."
     },
@@ -54,10 +165,25 @@
       "layout": "title_only",
       "title": "03  Solution Overview: proof that it works",
       "images": [
-        {"path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/graph_synthetic_learned_vs_true.png", "left": 0.45, "top": 1.15, "width": 7.55, "height": 4.1}
+        {
+          "path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/graph_synthetic_learned_vs_true.png",
+          "left": 0.45,
+          "top": 1.15,
+          "width": 7.55,
+          "height": 4.1
+        }
       ],
       "shapes": [
-        {"type": "rounded_rectangle", "left": 8.25, "top": 1.25, "width": 4.8, "height": 3.9, "fill": "E8EDF2", "text": "SYNTHETIC PUMP - ground truth known\n\nSHD              0\nAdjacency F1     1.000\nDirected F1      1.000\nOrientation acc  1.000\n\n641 cases, each fix re-simulated with the SAME exogenous noise as the original failure - a true counterfactual test, not a model prediction.\n\nCausal success 1.000 vs correlation 0.995 vs ML recourse 0.056", "text_color": "1F2933"}
+        {
+          "type": "rounded_rectangle",
+          "left": 8.25,
+          "top": 1.25,
+          "width": 4.8,
+          "height": 3.9,
+          "fill": "E8EDF2",
+          "text": "SYNTHETIC PUMP - ground truth known\n\nSHD              0\nAdjacency F1     1.000\nDirected F1      1.000\nOrientation acc  1.000\n\n641 cases, each fix re-simulated with the SAME exogenous noise as the original failure - a true counterfactual test, not a model prediction.\n\nCausal success 1.000 vs correlation 0.995 vs ML recourse 0.056",
+          "text_color": "1F2933"
+        }
       ],
       "notes": "Left panel: the true graph and the learned graph, same layout. Right: the numbers. The gap between 1.000 and 0.056 is the point - the ML baseline is not finding causes."
     },
@@ -65,12 +191,31 @@
       "layout": "title_content",
       "title": "04  AI approach (track-specific)",
       "bullets": [
-        {"text": "AI approach: causal inference, not language modelling.", "bold": true},
-        {"text": "Constraint-based causal discovery (PC) with bootstrap stability selection on continuous data; randomised-intervention effect testing with Kolmogorov-Smirnov two-sample tests and Bonferroni correction on the wind tunnel; Bayesian-network counterfactual inference with hand-implemented do() semantics; and a minimal-intervention search over controllable ancestors.", "level": 1},
-        {"text": "AI-powered components", "bold": true},
-        {"text": "Structure learning + edge confidence, a do()-semantics simulator over the learned graph, a cost-aware intervention search, and a bootstrap agreement check across plausible graphs. A gradient-boosted regressor is included only as a baseline the causal method is measured against.", "level": 1},
-        {"text": "Deliberately NOT used: no LLM, no RAG, no agents, no API key, no inference-time network call.", "bold": true, "color": "B45309"},
-        {"text": "Why: a root-cause system that has to be trusted in a plant must be able to justify every edge. Structure comes from data and explicit constraints, never from guessing causal edges out of variable names.", "level": 1}
+        {
+          "text": "AI approach: causal inference, not language modelling.",
+          "bold": true
+        },
+        {
+          "text": "Constraint-based causal discovery (PC) with bootstrap stability selection on continuous data; randomised-intervention effect testing with Kolmogorov-Smirnov two-sample tests and Bonferroni correction on the wind tunnel; Bayesian-network counterfactual inference with hand-implemented do() semantics; and a minimal-intervention search over controllable ancestors.",
+          "level": 1
+        },
+        {
+          "text": "AI-powered components",
+          "bold": true
+        },
+        {
+          "text": "Structure learning + edge confidence, a do()-semantics simulator over the learned graph, a cost-aware intervention search, and a bootstrap agreement check across plausible graphs. A gradient-boosted regressor is included only as a baseline the causal method is measured against.",
+          "level": 1
+        },
+        {
+          "text": "Deliberately NOT used: no LLM, no RAG, no agents, no API key, no inference-time network call.",
+          "bold": true,
+          "color": "B45309"
+        },
+        {
+          "text": "Why: a root-cause system that has to be trusted in a plant must be able to justify every edge. Structure comes from data and explicit constraints, never from guessing causal edges out of variable names.",
+          "level": 1
+        }
       ],
       "notes": "Section 4. The bold line about no LLM is deliberate - it is a differentiator against the other four teams in this track, all of whom are running language models over their own simulators."
     },
@@ -78,11 +223,35 @@
       "layout": "title_only",
       "title": "05  Impact: the fix, and the baseline's own arm",
       "images": [
-        {"path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/chamber_fix.png", "left": 0.4, "top": 1.1, "width": 8.15, "height": 4.35}
+        {
+          "path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/chamber_fix.png",
+          "left": 0.4,
+          "top": 1.1,
+          "width": 8.15,
+          "height": 4.35
+        }
       ],
       "shapes": [
-        {"type": "rounded_rectangle", "left": 8.75, "top": 1.15, "width": 4.35, "height": 2.35, "fill": "FDE2E2", "text": "THE DECISIVE RESULT\n\nThe correlation baseline recommends turning the microphone trim DOWN.\n\nThe experimenters already ran that arm.\n108 rows. It failed 108 times out of 108.", "text_color": "6B1B1B"},
-        {"type": "rounded_rectangle", "left": 8.75, "top": 3.65, "width": 4.35, "height": 1.8, "fill": "D8F3DC", "text": "OUR RECOMMENDATION\n\nBack load_in from 1 to 0.406.\nP(failure) 0.1245 -> 0.0498, cap 0.05.\nCost 0.60. Verified against real runs.", "text_color": "0B3D2E"}
+        {
+          "type": "rounded_rectangle",
+          "left": 8.75,
+          "top": 1.15,
+          "width": 4.35,
+          "height": 2.35,
+          "fill": "FDE2E2",
+          "text": "THE DECISIVE RESULT\n\nThe correlation baseline recommends turning the microphone trim DOWN.\n\nThe experimenters already ran that arm.\n108 rows. It failed 108 times out of 108.",
+          "text_color": "6B1B1B"
+        },
+        {
+          "type": "rounded_rectangle",
+          "left": 8.75,
+          "top": 3.65,
+          "width": 4.35,
+          "height": 1.8,
+          "fill": "D8F3DC",
+          "text": "OUR RECOMMENDATION\n\nBack load_in from 1 to 0.406.\nP(failure) 0.1245 -> 0.0498, cap 0.05.\nCost 0.60. Verified against real runs.",
+          "text_color": "0B3D2E"
+        }
       ],
       "notes": "This is the hero slide. We are not claiming our model is better than the baseline's model. We are claiming the baseline's recommendation was tested, in reality, and failed every single time."
     },
@@ -90,12 +259,30 @@
       "layout": "title_content",
       "title": "05  Impact & Demo Summary",
       "bullets": [
-        {"text": "Expected impact / value", "bold": true},
-        {"text": "Decision path is seconds: 1.80 s to learn the graph on the wind tunnel, under 1 s to produce the fix and its risk estimate. The expensive proof (about 22 min) runs once, offline. A maintenance team gets an answer in the time it takes to walk to the machine.", "level": 1},
-        {"text": "Key differentiators / innovation", "bold": true},
-        {"text": "We are the only team validating on real hardware with the authors' ground truth. Directed F1 0.9880, SHD 1, permutation null 0.0031 on a Nature Machine Intelligence benchmark. We report the edge we got wrong. We report the fact that our own Probe score does not survive a change of recordings. We found an observational dead zone in the only real industrial benchmark that ships with an expert graph.", "level": 1},
-        {"text": "Demo flow overview (what the jury should notice)", "bold": true},
-        {"text": "1. The Hardware tab: the red banner - the baseline's recommendation was run and failed 108/108. 2. Flip 'Show ground truth' and see the single edge we missed. 3. Our fix: load_in 1 -> 0.406, risk 0.1245 -> 0.0498 under a 0.05 cap. 4. The Live view tab: three edges that never fire in normal production and do fire in the fault window.", "level": 1}
+        {
+          "text": "Expected impact / value",
+          "bold": true
+        },
+        {
+          "text": "Decision path is seconds: 1.80 s to learn the graph on the wind tunnel, under 1 s to produce the fix and its risk estimate. The expensive proof (about 22 min) runs once, offline. A maintenance team gets an answer in the time it takes to walk to the machine.",
+          "level": 1
+        },
+        {
+          "text": "Key differentiators / innovation",
+          "bold": true
+        },
+        {
+          "text": "We are the only team validating on real hardware with the authors' ground truth. Directed F1 0.9880, SHD 1, permutation null 0.0031 on a Nature Machine Intelligence benchmark. We report the edge we got wrong. We report the fact that our own Probe score does not survive a change of recordings. We found an observational dead zone in the only real industrial benchmark that ships with an expert graph.",
+          "level": 1
+        },
+        {
+          "text": "Demo flow overview (what the jury should notice)",
+          "bold": true
+        },
+        {
+          "text": "1. The Hardware tab: the red banner - the baseline's recommendation was run and failed 108/108. 2. Flip 'Show ground truth' and see the single edge we missed. 3. Our fix: load_in 1 -> 0.406, risk 0.1245 -> 0.0498 under a 0.05 cap. 4. The Live view tab: three edges that never fire in normal production and do fire in the fault window.",
+          "level": 1
+        }
       ],
       "notes": "Section 5."
     },
@@ -103,19 +290,58 @@
       "layout": "title_only",
       "title": "AI Track Checklist",
       "tables": [
-        {"left": 0.4, "top": 1.1, "width": 12.6, "height": 4.7, "rows": [
-          ["Item", "Answer"],
-          ["Models used", "causal-learn PC (classical constraint-based), statsmodels, scikit-learn GradientBoostingRegressor (baseline only)"],
-          ["Model / provider", "NONE. No LLM, no API, no model download."],
-          ["Datasets", "causRCA (Zenodo 15876410), Causal Chambers wind tunnel (Nature MI 2025), Sachs 2005, synthetic SCM. All checksum-verified."],
-          ["Fine-tuning details", "Not applicable - there is nothing to train. The pipeline is a search plus counting."],
-          ["Training time", "Not applicable. No model training."],
-          ["Token usage (2-3 scenarios)", "ZERO tokens in every scenario. No LLM is called at any point."],
-          ["End-to-end latency", "1.80 s learn + <1 s fix on the wind tunnel. 45 s for the full causRCA three-regime experiment."],
-          ["GPU used + VRAM/memory", "None. CPU only, 8 GB RAM."],
-          ["Embedding / Vector DB", "None."],
-          ["RAG / Agent / Multimodal", "None."]
-        ]}
+        {
+          "left": 0.4,
+          "top": 1.1,
+          "width": 12.6,
+          "height": 4.7,
+          "rows": [
+            [
+              "Item",
+              "Answer"
+            ],
+            [
+              "Models used",
+              "causal-learn PC (classical constraint-based), statsmodels, scikit-learn GradientBoostingRegressor (baseline only)"
+            ],
+            [
+              "Model / provider",
+              "NONE. No LLM, no API, no model download."
+            ],
+            [
+              "Datasets",
+              "causRCA (Zenodo 15876410), Causal Chambers wind tunnel (Nature MI 2025), Sachs 2005, synthetic SCM. All checksum-verified."
+            ],
+            [
+              "Fine-tuning details",
+              "Not applicable - there is nothing to train. The pipeline is a search plus counting."
+            ],
+            [
+              "Training time",
+              "Not applicable. No model training."
+            ],
+            [
+              "Token usage (2-3 scenarios)",
+              "ZERO tokens in every scenario. No LLM is called at any point."
+            ],
+            [
+              "End-to-end latency",
+              "1.80 s learn + <1 s fix on the wind tunnel. 45 s for the full causRCA three-regime experiment."
+            ],
+            [
+              "GPU used + VRAM/memory",
+              "None. CPU only, 8 GB RAM."
+            ],
+            [
+              "Embedding / Vector DB",
+              "None."
+            ],
+            [
+              "RAG / Agent / Multimodal",
+              "None."
+            ]
+          ]
+        }
       ],
       "notes": "Every other team in this track will fill this table with model names, VRAM figures and token counts. We fill it with zeros and say why zeros is the better engineering answer for a system that has to be trusted in a plant."
     },
@@ -123,21 +349,78 @@
       "layout": "title_only",
       "title": "An unpublished finding about the benchmark itself",
       "images": [
-        {"path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/observational_dead_zone.png", "left": 0.35, "top": 1.1, "width": 8.25, "height": 4.4}
+        {
+          "path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/observational_dead_zone.png",
+          "left": 0.35,
+          "top": 1.1,
+          "width": 8.25,
+          "height": 4.4
+        }
       ],
       "shapes": [
-        {"type": "rounded_rectangle", "left": 8.8, "top": 1.2, "width": 4.2, "height": 4.2, "fill": "E8EDF2", "text": "THE OBSERVATIONAL DEAD ZONE\n\nDuring normal production, 8 of 17 hydraulics variables are NOT RECORDED AT ALL - including the primary cause and every alarm node. Of the 9 that are recorded, 7 never change value across 170 recordings.\n\nA CI test on a constant variable has no signal, so no constraint-based learner can recover those edges from observational production data. It is not an algorithm failure. The information is not in the data.\n\nThis is why the published causRCA baselines need fault-injected data to score at all - and why we report our fault-injected-only regime separately and never pool it.", "text_color": "1F2933"}
+        {
+          "type": "rounded_rectangle",
+          "left": 8.8,
+          "top": 1.2,
+          "width": 4.2,
+          "height": 4.2,
+          "fill": "E8EDF2",
+          "text": "THE OBSERVATIONAL DEAD ZONE\n\nDuring normal production, 8 of 17 hydraulics variables are NOT RECORDED AT ALL - including the primary cause and every alarm node. Of the 9 that are recorded, 7 never change value across 170 recordings.\n\nA CI test on a constant variable has no signal, so no constraint-based learner can recover those edges from observational production data. It is not an algorithm failure. The information is not in the data.\n\nThis is why the published causRCA baselines need fault-injected data to score at all - and why we report our fault-injected-only regime separately and never pool it.",
+          "text_color": "1F2933"
+        }
       ],
       "notes": "This is the slide that makes the whole project defensible. It explains the benchmark instead of blaming ourselves for a bad number."
     },
     {
       "layout": "title_only",
+      "title": "Innovation: decision-level validation on real hardware",
+      "shapes": [
+        {
+          "type": "rounded_rectangle",
+          "left": 0.4,
+          "top": 1.2,
+          "width": 9.1,
+          "height": 4.3,
+          "fill": "E8EDF2",
+          "text": "COUNTERFACTUAL ARM VERIFICATION\n\nMost causal pipelines report a predicted risk reduction from their own model - self-graded. We grade every method by a model it did not use to choose its action, then look up the recommendation in real arms that were actually run.\n\nOn the Causal Chambers wind tunnel (Nature MI 2025), the correlation baseline recommends turning v_mic down: cost 0.05, its own model says risk ~0. The experimenters ran that arm - 108 rows, observed failure rate 1.0000. It failed every time.\n\nThe causal fix (load_in 1 -> 0.406, cost 0.60, predicted P(fail) 0.0498 under a 0.05 cap) is directionally confirmed by real low-load arms. This is decision-level validation, not just graph F1.",
+          "text_color": "1F2933"
+        },
+        {
+          "type": "rounded_rectangle",
+          "left": 9.7,
+          "top": 1.2,
+          "width": 3.2,
+          "height": 4.3,
+          "fill": "FDE2E2",
+          "text": "OBSERVATIONAL DEAD ZONE\n\n8 of 17 hydraulics variables never recorded; 7 of 9 recorded ones constant. 16 of 18 edges structurally unidentifiable from observational data.\n\nF1 = 0 there is the CORRECT answer, not a broken pipeline. Runnable audit in scripts/analyze_dead_zone.py.",
+          "text_color": "6B1B1B"
+        }
+      ],
+      "notes": "Two named, generalizable contributions. Numbers from chamber_fix.json and observational_dead_zone.json."
+    },
+    {
+      "layout": "title_only",
       "title": "How much of the margin survives a change of recordings?",
       "images": [
-        {"path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/causrca_uncertainty.png", "left": 0.35, "top": 1.1, "width": 8.5, "height": 4.45}
+        {
+          "path": "/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/results/figures/causrca_uncertainty.png",
+          "left": 0.35,
+          "top": 1.1,
+          "width": 8.5,
+          "height": 4.45
+        }
       ],
       "shapes": [
-        {"type": "rounded_rectangle", "left": 9.0, "top": 1.2, "width": 4.05, "height": 4.2, "fill": "FFF4E5", "text": "OUR OWN UNCERTAINTY ANALYSIS\n\n20 random subsets of 80% of the fault-injected runs, each re-learning the graph with the identical rule.\n\nCoolant   mean 0.3514   20/20 at or above the published baseline\nHydraulics mean 0.4186   17/20\nProbe     mean 0.3501    6/20  <- our full-set 0.4500 is the most optimistic draw; the typical result is below the published 0.37\n\nWe report this because a judge who reran our pipeline on a different subset would find it. And because you can only ask this question of REAL recordings.", "text_color": "1F2933"}
+        {
+          "type": "rounded_rectangle",
+          "left": 9.0,
+          "top": 1.2,
+          "width": 4.05,
+          "height": 4.2,
+          "fill": "FFF4E5",
+          "text": "OUR OWN UNCERTAINTY ANALYSIS\n\n20 random subsets of 80% of the fault-injected runs, each re-learning the graph with the identical rule.\n\nCoolant   mean 0.3514   20/20 at or above the published baseline\nHydraulics mean 0.4186   17/20\nProbe     mean 0.3501    6/20  <- our full-set 0.4500 is the most optimistic draw; the typical result is below the published 0.37\n\nWe report this because a judge who reran our pipeline on a different subset would find it. And because you can only ask this question of REAL recordings.",
+          "text_color": "1F2933"
+        }
       ],
       "notes": "This slide is the credibility slide. We are showing the weakness ourselves. No competitor in this track can run this experiment at all, because their ground truth is their own simulator."
     },
@@ -145,15 +428,49 @@
       "layout": "title_content",
       "title": "Reproducibility - what the jury can check in 5 minutes",
       "bullets": [
-        {"text": "git clone the repo, then:", "bold": true},
-        {"text": "python3 -m venv .venv && .venv/bin/python -m pip install -r causaltwin/requirements.txt", "level": 1, "font": "Consolas"},
-        {"text": ".venv/bin/python causaltwin/scripts/download_causrca.py     # verifies the publisher's MD5", "level": 1, "font": "Consolas"},
-        {"text": ".venv/bin/python causaltwin/scripts/download_chamber.py      # verifies the publisher's MD5", "level": 1, "font": "Consolas"},
-        {"text": "bash causaltwin/scripts/run_all.sh b                      # regenerates every causRCA number in about a minute", "level": 1, "font": "Consolas"},
-        {"text": "Every number quoted in this deck is re-derived by two verifiers that exit non-zero on any mismatch:", "bold": true},
-        {"text": ".venv/bin/python causaltwin/scripts/verify_doc_claims.py", "level": 1, "font": "Consolas"},
-        {"text": ".venv/bin/python causaltwin/scripts/verify_chamber_claims.py", "level": 1, "font": "Consolas"},
-        {"text": "38 tests pass. The UI reads only results/*.json, so it cannot drift from the pipeline. A clean-clone rehearsal is part of the build, and it is how we found four judge-path bugs before you could.", "bold": true, "color": "2F8F6F"}
+        {
+          "text": "git clone the repo, then:",
+          "bold": true
+        },
+        {
+          "text": "python3 -m venv .venv && .venv/bin/python -m pip install -r causaltwin/requirements.txt",
+          "level": 1,
+          "font": "Consolas"
+        },
+        {
+          "text": ".venv/bin/python causaltwin/scripts/download_causrca.py     # verifies the publisher's MD5",
+          "level": 1,
+          "font": "Consolas"
+        },
+        {
+          "text": ".venv/bin/python causaltwin/scripts/download_chamber.py      # verifies the publisher's MD5",
+          "level": 1,
+          "font": "Consolas"
+        },
+        {
+          "text": "bash causaltwin/scripts/run_all.sh b                      # regenerates every causRCA number in about a minute",
+          "level": 1,
+          "font": "Consolas"
+        },
+        {
+          "text": "Every number quoted in this deck is re-derived by two verifiers that exit non-zero on any mismatch:",
+          "bold": true
+        },
+        {
+          "text": ".venv/bin/python causaltwin/scripts/verify_doc_claims.py",
+          "level": 1,
+          "font": "Consolas"
+        },
+        {
+          "text": ".venv/bin/python causaltwin/scripts/verify_chamber_claims.py",
+          "level": 1,
+          "font": "Consolas"
+        },
+        {
+          "text": "38 tests pass. The UI reads only results/*.json, so it cannot drift from the pipeline. A clean-clone rehearsal is part of the build, and it is how we found four judge-path bugs before you could.",
+          "bold": true,
+          "color": "2F8F6F"
+        }
       ],
       "notes": "Close on reproducibility. This is what separates us from a demo video."
     }

@@ -14,9 +14,9 @@
     },
     {
       "check": "dynamic causal graph",
-      "json": "live_view.json",
+      "json": "regime_drift.json",
       "key": "steps",
-      "status": "missing"
+      "status": "done"
     },
     {
       "check": "what-if simulator",
@@ -52,7 +52,7 @@
       "check": "downstream effect prediction",
       "json": "lever_effects.json",
       "key": "levers",
-      "status": "missing"
+      "status": "done"
     },
     {
       "check": "smallest intervention",
@@ -64,7 +64,7 @@
       "check": "continuous graph updating",
       "json": "regime_drift.json",
       "key": "steps",
-      "status": "missing"
+      "status": "done"
     }
   ]
 }

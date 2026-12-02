@@ -1,0 +1,36 @@
+{
+  "dataset": "Causal Chambers wt_validate_v1",
+  "prereg": "docs/prereg_decision_vs_graph.md",
+  "r_threshold": 0.1,
+  "ground_truth_n_edges": 42,
+  "correlation_baseline_graph": {
+    "directed_f1": 0.1266,
+    "precision": 0.0697,
+    "recall": 0.6905,
+    "shd": 429,
+    "n_learned": 416
+  },
+  "our_graph": {
+    "directed_f1": 0.988,
+    "shd": 1
+  },
+  "correlation_decision_on_real_arm": {
+    "proposal": {
+      "v_mic": 4.805000001192093
+    },
+    "experiment": "validate_v_mic",
+    "n_rows": 108,
+    "observed_p_fail": 1.0
+  },
+  "our_decision": {
+    "proposal": {
+      "load_in": 0.4059999998658895
+    },
+    "p_fail_sem": 0.0498
+  },
+  "wording": "wrong on both",
+  "notes": [
+    "no ground truth for the baseline's v_mic edge \u2014 arm outcome only",
+    "no post-run threshold change, per prereg"
+  ]
+}

@@ -417,6 +417,18 @@ def load_live_view() -> dict | None:
     }
 
 
+def load_regime_drift() -> dict | None:
+    """Descriptive graph drift over the Chambers archive, from regime_drift.json.
+
+    Returns the per-step edge add/remove/sign-flip events with bootstrap
+    stability. This is a recorded archive replay, NOT real-time learning.
+    """
+    payload = _load("regime_drift.json")
+    if payload is None or not payload.get("steps"):
+        return None
+    return payload
+
+
 def load_chamber_fix() -> dict | None:
     """Causal Chambers fix engine read straight from chamber_fix.json.
 

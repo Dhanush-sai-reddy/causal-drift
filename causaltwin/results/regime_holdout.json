@@ -1,0 +1,620 @@
+{
+  "dataset": "Causal Chambers wt_validate_v1",
+  "prereg": "docs/prereg_regime.md",
+  "protocol": "strict LOEO; KS structure + SEM re-fit inside each fold; isolation asserted",
+  "n_experiments": 28,
+  "n_predictions": 56,
+  "threshold": 596.125,
+  "bandwidth": 1.0,
+  "n_boot": 1000,
+  "metrics": {
+    "static": {
+      "mae": 0.1351,
+      "brier": 0.0316,
+      "spearman": 0.2434
+    },
+    "regime_aware": {
+      "mae": 0.1354,
+      "brier": 0.0316,
+      "spearman": 0.2452
+    }
+  },
+  "paired_mae_static_minus_regime_ci95": [
+    -0.0012,
+    0.0003
+  ],
+  "ship_rule_passed": false,
+  "placement": "limitation",
+  "lever_mae": {
+    "hatch": {
+      "static_mae": 0.093,
+      "regime_mae": 0.0917
+    },
+    "load_in": {
+      "static_mae": 0.1177,
+      "regime_mae": 0.1175
+    },
+    "load_out": {
+      "static_mae": 0.0877,
+      "regime_mae": 0.0907
+    },
+    "osr_1": {
+      "static_mae": 0.1226,
+      "regime_mae": 0.1226
+    },
+    "osr_2": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "osr_ambient": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "osr_downwind": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "osr_in": {
+      "static_mae": 0.0916,
+      "regime_mae": 0.0916
+    },
+    "osr_intake": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "osr_mic": {
+      "static_mae": 0.1525,
+      "regime_mae": 0.1525
+    },
+    "osr_out": {
+      "static_mae": 0.0223,
+      "regime_mae": 0.0223
+    },
+    "osr_upwind": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "pot_1": {
+      "static_mae": 0.2121,
+      "regime_mae": 0.2121
+    },
+    "pot_2": {
+      "static_mae": 0.1145,
+      "regime_mae": 0.1145
+    },
+    "res_in": {
+      "static_mae": 0.2435,
+      "regime_mae": 0.2435
+    },
+    "res_out": {
+      "static_mae": 0.2256,
+      "regime_mae": 0.2256
+    },
+    "v_1": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "v_2": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "v_in": {
+      "static_mae": 0.1245,
+      "regime_mae": 0.1245
+    },
+    "v_mic": {
+      "static_mae": 0.5,
+      "regime_mae": 0.5
+    },
+    "v_out": {
+      "static_mae": 0.119,
+      "regime_mae": 0.119
+    }
+  },
+  "arms": [
+    {
+      "experiment": "validate_hatch_mic",
+      "lever": "hatch",
+      "arm": "low",
+      "observed": 0.09899497487437187,
+      "n": 1990,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_hatch_mic",
+      "lever": "hatch",
+      "arm": "high",
+      "observed": 0.22039800995024875,
+      "n": 2010,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_hatch_pressures",
+      "lever": "hatch",
+      "arm": "low",
+      "observed": 0.23809523809523808,
+      "n": 21,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_hatch_pressures",
+      "lever": "hatch",
+      "arm": "high",
+      "observed": 0.13793103448275862,
+      "n": 29,
+      "static": 0.1944,
+      "regime_aware": 0.1867
+    },
+    {
+      "experiment": "validate_hatch_rpms",
+      "lever": "hatch",
+      "arm": "low",
+      "observed": 0.2564102564102564,
+      "n": 117,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_hatch_rpms",
+      "lever": "hatch",
+      "arm": "high",
+      "observed": 0.060240963855421686,
+      "n": 83,
+      "static": 0.1949,
+      "regime_aware": 0.1947
+    },
+    {
+      "experiment": "validate_load_in",
+      "lever": "load_in",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 25,
+      "static": 0.0235,
+      "regime_aware": 0.0226
+    },
+    {
+      "experiment": "validate_load_in",
+      "lever": "load_in",
+      "arm": "high",
+      "observed": 0.16,
+      "n": 25,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_in_current_out",
+      "lever": "load_in",
+      "arm": "low",
+      "observed": 0.1282051282051282,
+      "n": 39,
+      "static": 0.0233,
+      "regime_aware": 0.0233
+    },
+    {
+      "experiment": "validate_load_in_current_out",
+      "lever": "load_in",
+      "arm": "high",
+      "observed": 0.3770491803278688,
+      "n": 61,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_in_mic",
+      "lever": "load_in",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 93,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_in_mic",
+      "lever": "load_in",
+      "arm": "high",
+      "observed": 0.2897196261682243,
+      "n": 107,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_out",
+      "lever": "load_out",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 23,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_out",
+      "lever": "load_out",
+      "arm": "high",
+      "observed": 0.2692307692307692,
+      "n": 26,
+      "static": 0.2701,
+      "regime_aware": 0.2703
+    },
+    {
+      "experiment": "validate_load_out_current_in",
+      "lever": "load_out",
+      "arm": "low",
+      "observed": 0.2549019607843137,
+      "n": 51,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_out_current_in",
+      "lever": "load_out",
+      "arm": "high",
+      "observed": 0.30612244897959184,
+      "n": 49,
+      "static": 0.2704,
+      "regime_aware": 0.2704
+    },
+    {
+      "experiment": "validate_load_out_mic",
+      "lever": "load_out",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 95,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_out_mic",
+      "lever": "load_out",
+      "arm": "high",
+      "observed": 0.1523809523809524,
+      "n": 105,
+      "static": 0.2702,
+      "regime_aware": 0.2704
+    },
+    {
+      "experiment": "validate_load_out_pressure_intake",
+      "lever": "load_out",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 1490,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_load_out_pressure_intake",
+      "lever": "load_out",
+      "arm": "high",
+      "observed": 0.18344370860927153,
+      "n": 1510,
+      "static": 0.227,
+      "regime_aware": 0.2505
+    },
+    {
+      "experiment": "validate_osr_1",
+      "lever": "osr_1",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 236,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_1",
+      "lever": "osr_1",
+      "arm": "high",
+      "observed": 0.003787878787878788,
+      "n": 264,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_2",
+      "lever": "osr_2",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 258,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_2",
+      "lever": "osr_2",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 242,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_ambient",
+      "lever": "osr_ambient",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 4045,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_ambient",
+      "lever": "osr_ambient",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 3955,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_downwind",
+      "lever": "osr_downwind",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 99,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_downwind",
+      "lever": "osr_downwind",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 101,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_in",
+      "lever": "osr_in",
+      "arm": "low",
+      "observed": 0.2229038854805726,
+      "n": 489,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_in",
+      "lever": "osr_in",
+      "arm": "high",
+      "observed": 0.20939334637964774,
+      "n": 511,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_intake",
+      "lever": "osr_intake",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 108,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_intake",
+      "lever": "osr_intake",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 92,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_mic",
+      "lever": "osr_mic",
+      "arm": "low",
+      "observed": 0.305019305019305,
+      "n": 259,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_mic",
+      "lever": "osr_mic",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 241,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_out",
+      "lever": "osr_out",
+      "arm": "low",
+      "observed": 0.11088295687885011,
+      "n": 487,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_out",
+      "lever": "osr_out",
+      "arm": "high",
+      "observed": 0.0935672514619883,
+      "n": 513,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_upwind",
+      "lever": "osr_upwind",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 100,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_osr_upwind",
+      "lever": "osr_upwind",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 100,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_pot_1",
+      "lever": "pot_1",
+      "arm": "low",
+      "observed": 0.42424242424242425,
+      "n": 99,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_pot_1",
+      "lever": "pot_1",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 101,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_pot_2",
+      "lever": "pot_2",
+      "arm": "low",
+      "observed": 0.01,
+      "n": 100,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_pot_2",
+      "lever": "pot_2",
+      "arm": "high",
+      "observed": 0.01,
+      "n": 100,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_res_in",
+      "lever": "res_in",
+      "arm": "low",
+      "observed": 0.3812375249500998,
+      "n": 501,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_res_in",
+      "lever": "res_in",
+      "arm": "high",
+      "observed": 0.35470941883767537,
+      "n": 499,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_res_out",
+      "lever": "res_out",
+      "arm": "low",
+      "observed": 0.34824902723735407,
+      "n": 514,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_res_out",
+      "lever": "res_out",
+      "arm": "high",
+      "observed": 0.35185185185185186,
+      "n": 486,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_1",
+      "lever": "v_1",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 105,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_1",
+      "lever": "v_1",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 95,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_2",
+      "lever": "v_2",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 110,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_2",
+      "lever": "v_2",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 90,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_in",
+      "lever": "v_in",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 95,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_in",
+      "lever": "v_in",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 105,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_mic",
+      "lever": "v_mic",
+      "arm": "low",
+      "observed": 1.0,
+      "n": 108,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_mic",
+      "lever": "v_mic",
+      "arm": "high",
+      "observed": 0.0,
+      "n": 92,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_out",
+      "lever": "v_out",
+      "arm": "low",
+      "observed": 0.0,
+      "n": 109,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    },
+    {
+      "experiment": "validate_v_out",
+      "lever": "v_out",
+      "arm": "high",
+      "observed": 0.01098901098901099,
+      "n": 91,
+      "static": 0.1245,
+      "regime_aware": 0.1245
+    }
+  ]
+}

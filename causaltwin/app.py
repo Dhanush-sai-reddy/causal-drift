@@ -460,6 +460,39 @@ with tabs[5]:
             "This is a comparison of two recorded windows, not a live monitor."
         )
 
+    # --- Dynamic graph drift over the recorded Chambers archive ---
+    st.divider()
+    st.subheader("Dynamic causal graph - recorded archive replay")
+    drift = views.load_regime_drift()
+    if drift:
+        st.caption("The graph is re-learned after each of the 28 recorded "
+                   "experiments, in timestamp order. This is a replay of a "
+                   "recorded archive, NOT real-time learning.")
+        import pandas as pd
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Steps", drift["n_steps"])
+        c2.metric("Edge adds", sum(len(s["edges_added"]) for s in drift["steps"]))
+        c3.metric("Edge removals", sum(len(s["edges_removed"]) for s in drift["steps"]))
+        rows = []
+        for s in drift["steps"]:
+            if s["edges_added"] or s["edges_removed"] or s["slope_sign_flips"]:
+                rows.append({
+                    "step": s["step"],
+                    "experiment": s["experiment"],
+                    "edges added": len(s["edges_added"]),
+                    "edges removed": len(s["edges_removed"]),
+                    "sign flips": ", ".join(s["slope_sign_flips"]) or "-",
+                })
+        if rows:
+            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        else:
+            st.write("No edge changes across the archive - the learned graph is stable.")
+        st.caption(f"Edge stability is bootstrapped ({drift['n_boot']} resamples per step, "
+                   f"seed {drift['seed']}). Full per-step edge lists and stability "
+                   "values are in results/regime_drift.json.")
+    else:
+        st.info("No drift results found. Run `scripts/regime_drift.py`.")
+
 st.markdown("---")
 st.caption("CausalTwin - results read from results/*.json. "
            "See README.md for setup and docs/demo_script.md for the 90-second demo.")

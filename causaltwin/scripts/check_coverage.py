@@ -36,7 +36,7 @@ def get(obj, path):
 CHECKS = [
     ("working causal engine (synthetic graph)", "synth_graph.json", "learned.edges"),
     ("working causal engine (chamber graph)", "chamber_graph.json", "learned_edges"),
-    ("dynamic causal graph", "live_view.json", "steps"),
+    ("dynamic causal graph", "regime_drift.json", "steps"),
     ("what-if simulator", "synth_demo_case.json", "fix"),
     ("intervention recommendation engine", "chamber_fix.json", "causal"),
     ("confidence / explanation layer", "chamber_graph.json", "confidence"),

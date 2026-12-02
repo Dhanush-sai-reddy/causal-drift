@@ -263,13 +263,43 @@ def main() -> int:
     if cov:
         print("\nCoverage matrix - status from real JSON keys")
         statuses = {r["check"]: r["status"] for r in cov["checks"]}
-        check("coverage: dynamic graph missing", statuses.get("dynamic causal graph"), "missing")
-        check("coverage: continuous updating missing",
-              statuses.get("continuous graph updating"), "missing")
+        check("coverage: dynamic graph done", statuses.get("dynamic causal graph"), "done")
+        check("coverage: continuous updating done",
+              statuses.get("continuous graph updating"), "done")
         check("coverage: causal engine done",
               statuses.get("working causal engine (chamber graph)"), "done")
     else:
         print("  WARN no coverage.json found; skipping those checks")
+
+    # ---- regime-aware twin (prereg: docs/prereg_regime.md)
+    reg = load("regime_holdout.json")
+    if reg:
+        print("\nRegime-aware twin - prereg ship rule")
+        check("regime prereg path", reg["prereg"], "docs/prereg_regime.md")
+        check("regime static MAE", reg["metrics"]["static"]["mae"], 0.1351)
+        check("regime aware MAE", reg["metrics"]["regime_aware"]["mae"], 0.1354)
+        check("regime placement", reg["placement"], "limitation")
+    else:
+        print("  WARN no regime_holdout.json found; skipping those checks")
+
+    # ---- dynamic drift (descriptive, no ship rule)
+    drift = load("regime_drift.json")
+    if drift:
+        print("\nDynamic drift - descriptive")
+        check("drift n steps", drift["n_steps"], 28)
+        check("drift note", drift["note"], "descriptive drift over the archive, NOT real-time learning")
+    else:
+        print("  WARN no regime_drift.json found; skipping those checks")
+
+    # ---- decision vs graph (prereg: docs/prereg_decision_vs_graph.md)
+    dvg = load("decision_vs_graph.json")
+    if dvg:
+        print("\nDecision vs graph - prereg ship rule")
+        check("decision vs graph prereg", dvg["prereg"], "docs/prereg_decision_vs_graph.md")
+        check("decision vs graph r threshold", dvg["r_threshold"], 0.1)
+        check("decision vs graph wording", dvg["wording"], "wrong on both")
+    else:
+        print("  WARN no decision_vs_graph.json found; skipping those checks")
 
     def collect(obj):
         if isinstance(obj, dict):

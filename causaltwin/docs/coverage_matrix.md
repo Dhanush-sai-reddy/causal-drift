@@ -10,7 +10,7 @@ this file is checked by `scripts/verify_doc_claims.py`.
 | Expected output | App tab | JSON key | Status | Honest note |
 |---|---|---|---|---|
 | Working causal engine | Graph, Hardware | `synth_graph.json.learned`, `chamber_graph.json.learned_edges` | done | PC stability + KS effect test; 38+ tests |
-| Dynamic causal graph | Live view | `live_view.json` | partial | loader exists; no writer yet — drift not produced |
+| Dynamic causal graph | Live view | `regime_drift.json` | done | 28-step replay of recorded archive, bootstrapped edge stability; descriptive, not real-time |
 | What-if simulator | What-if | `synth_demo_case.json`, `simulator.py` | done | do() on SCM + BN surgery, slider in UI |
 | Intervention recommendation engine | Fix, Hardware | `synth_fix.json`, `chamber_fix.json.causal` | done | cheapest fix under risk cap, 5 methods with CIs |
 | Confidence / explanation layer | Graph, Scoreboard | `synth_graph.json.edge_confidence`, `chamber_graph.json.confidence` | done | bootstrap frequency; chamber confidence in Tab 1 only |
@@ -26,7 +26,7 @@ this file is checked by `scripts/verify_doc_claims.py`.
 | What-if simulation | What-if | `synth_demo_case.json` | done | do(X=x) propagation |
 | Predict downstream effect | Fix | `chamber_fix.json.effects`, `lever_effects.json` | partial | lever_effects.json being added this phase; chamber confidence not in Hardware tab |
 | Recommend the SMALLEST intervention | Fix, Hardware | `chamber_fix.json.causal.cost`, `synth_fix.json.summary` | done | cost = sum |delta|/range; exhaustive/bounded search |
-| CONTINUOUSLY construct and UPDATE a causal representation | Live view | `regime_drift.json` | missing | to be built Phase 4; static graph today |
+| CONTINUOUSLY construct and UPDATE a causal representation | Live view | `regime_drift.json` | done | re-learns after each recorded experiment; replay, not live monitor |
 
 ## Key gaps admitted
 - **Dynamic / continuously updated graph**: not built yet (Phase 4). The Live view tab is a stub because `live_view.json` is absent.
