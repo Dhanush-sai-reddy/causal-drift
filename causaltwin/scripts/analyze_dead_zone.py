@@ -35,7 +35,6 @@ CANDIDATES = [
     os.environ.get("CAUSRCA_ROOT", ""),
     str(ROOT / "data" / "causrca"),
     str(ROOT / "causaltwin" / "data" / "causrca"),
-    "/home/dhanushsr/.hermes/cache/scratch/causaltwin_data/causrca",
 ]
 
 

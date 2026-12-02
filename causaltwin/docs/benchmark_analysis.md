@@ -253,7 +253,7 @@ F1s: different data, different protocols, different metrics.
 ## 9. How to reproduce all of it
 
 ```bash
-cd /home/dhanushsr/Downloads/hackathons/spectov
+# from the repository root (the directory containing causaltwin/)
 PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/analyze_dead_zone.py
 PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/run_regimes.py
 PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/fetch_published_baselines.py

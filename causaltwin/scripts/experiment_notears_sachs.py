@@ -22,7 +22,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
 
-DATA = Path("/home/dhanushsr/Downloads/hackathons/spectov/causaltwin/data/sachs")
+DATA = Path(__file__).resolve().parents[1] / "data" / "sachs"
 OUT = ROOT / "results" / "sachs_notears.json"
 
 PROTEINS = ["raf", "mek", "plc", "pip2", "pip3", "erk", "akt", "pka", "pkc", "p38", "jnk"]
