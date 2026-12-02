@@ -243,6 +243,34 @@ def main() -> int:
     else:
         print("  WARN no arm_holdout.json found; skipping those checks")
 
+    # ---- lever effects (prereg: docs/prereg_lever_effects.md)
+    lev = load("lever_effects.json")
+    if lev:
+        print("\nLever effects - prereg ship rule")
+        check("lever effects prereg path", lev["prereg"], "docs/prereg_lever_effects.md")
+        check("lever effects epsilon", lev["epsilon"], 0.01)
+        check("lever effects n boot", lev["n_boot"], 200)
+        # These deltas are reported in limitations.md item 15
+        check("load_in -20% delta", lev["levers"]["load_in"]["changes"]["-0.2"]["delta"], -0.0309)
+        check("v_mic -20% delta", lev["levers"]["v_mic"]["changes"]["-0.2"]["delta"], 0.2186)
+        check("hatch -20% delta", lev["levers"]["hatch"]["changes"]["-0.2"]["delta"], 0.0)
+        check("lever effects placement", lev["placement"], "limitation")
+    else:
+        print("  WARN no lever_effects.json found; skipping those checks")
+
+    # ---- coverage matrix status generated from JSON keys
+    cov = load("coverage.json")
+    if cov:
+        print("\nCoverage matrix - status from real JSON keys")
+        statuses = {r["check"]: r["status"] for r in cov["checks"]}
+        check("coverage: dynamic graph missing", statuses.get("dynamic causal graph"), "missing")
+        check("coverage: continuous updating missing",
+              statuses.get("continuous graph updating"), "missing")
+        check("coverage: causal engine done",
+              statuses.get("working causal engine (chamber graph)"), "done")
+    else:
+        print("  WARN no coverage.json found; skipping those checks")
+
     def collect(obj):
         if isinstance(obj, dict):
             for v in obj.values():

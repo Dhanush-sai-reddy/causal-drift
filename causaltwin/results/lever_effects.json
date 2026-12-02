@@ -1,0 +1,169 @@
+{
+  "dataset": "Causal Chambers wt_validate_v1",
+  "prereg": "docs/prereg_lever_effects.md",
+  "failure_threshold": 596.125,
+  "changes": [
+    -0.1,
+    -0.2
+  ],
+  "epsilon": 0.01,
+  "n_boot": 200,
+  "seed": 0,
+  "levers": {
+    "hatch": {
+      "in_discovered_graph": true,
+      "reference_value": 0.0,
+      "changes": {
+        "-0.1": {
+          "value": 0.0,
+          "p0": 0.1245,
+          "p1": 0.1245,
+          "delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "negligible": true
+        },
+        "-0.2": {
+          "value": 0.0,
+          "p0": 0.1245,
+          "p1": 0.1245,
+          "delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "negligible": true
+        }
+      }
+    },
+    "load_in": {
+      "in_discovered_graph": true,
+      "reference_value": 1.0,
+      "changes": {
+        "-0.1": {
+          "value": 0.9,
+          "p0": 0.1245,
+          "p1": 0.1082,
+          "delta": -0.0163,
+          "ci_low": -0.0168,
+          "ci_high": -0.0159,
+          "negligible": false
+        },
+        "-0.2": {
+          "value": 0.8,
+          "p0": 0.1245,
+          "p1": 0.0936,
+          "delta": -0.0309,
+          "ci_low": -0.0319,
+          "ci_high": -0.0302,
+          "negligible": false
+        }
+      }
+    },
+    "load_out": {
+      "in_discovered_graph": true,
+      "reference_value": 0.01,
+      "changes": {
+        "-0.1": {
+          "value": 0.009,
+          "p0": 0.1245,
+          "p1": 0.1244,
+          "delta": -0.0001,
+          "ci_low": -0.0001,
+          "ci_high": -0.0001,
+          "negligible": true
+        },
+        "-0.2": {
+          "value": 0.008,
+          "p0": 0.1245,
+          "p1": 0.1243,
+          "delta": -0.0002,
+          "ci_low": -0.0002,
+          "ci_high": -0.0001,
+          "negligible": true
+        }
+      }
+    },
+    "osr_mic": {
+      "in_discovered_graph": true,
+      "reference_value": 8.0,
+      "changes": {
+        "-0.1": {
+          "value": 7.2,
+          "p0": 0.1245,
+          "p1": 0.1251,
+          "delta": 0.0006,
+          "ci_low": 0.0006,
+          "ci_high": 0.0006,
+          "negligible": true
+        },
+        "-0.2": {
+          "value": 6.4,
+          "p0": 0.1245,
+          "p1": 0.1258,
+          "delta": 0.0013,
+          "ci_low": 0.0013,
+          "ci_high": 0.0013,
+          "negligible": true
+        }
+      }
+    },
+    "pot_1": {
+      "in_discovered_graph": true,
+      "reference_value": 0.0,
+      "changes": {
+        "-0.1": {
+          "value": 0.0,
+          "p0": 0.1245,
+          "p1": 0.1245,
+          "delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "negligible": true
+        },
+        "-0.2": {
+          "value": 0.0,
+          "p0": 0.1245,
+          "p1": 0.1245,
+          "delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "negligible": true
+        }
+      }
+    },
+    "v_mic": {
+      "in_discovered_graph": true,
+      "reference_value": 5.0,
+      "changes": {
+        "-0.1": {
+          "value": 4.5,
+          "p0": 0.1245,
+          "p1": 0.2182,
+          "delta": 0.0937,
+          "ci_low": 0.0937,
+          "ci_high": 0.0937,
+          "negligible": false
+        },
+        "-0.2": {
+          "value": 4.0,
+          "p0": 0.1245,
+          "p1": 0.3431,
+          "delta": 0.2186,
+          "ci_low": 0.2186,
+          "ci_high": 0.2186,
+          "negligible": false
+        }
+      }
+    }
+  },
+  "ship_rule_checks": {
+    "load_in_nontrivial": true,
+    "load_out_nontrivial": false,
+    "v_mic_nontrivial": true,
+    "hatch_visible": false
+  },
+  "placement": "limitation",
+  "notes": [
+    "Statements generated from this JSON only",
+    "bootstrap re-fits structure and SEM inside each resample"
+  ]
+}

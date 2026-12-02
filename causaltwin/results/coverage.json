@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "check": "working causal engine (synthetic graph)",
+      "json": "synth_graph.json",
+      "key": "learned.edges",
+      "status": "done"
+    },
+    {
+      "check": "working causal engine (chamber graph)",
+      "json": "chamber_graph.json",
+      "key": "learned_edges",
+      "status": "done"
+    },
+    {
+      "check": "dynamic causal graph",
+      "json": "live_view.json",
+      "key": "steps",
+      "status": "missing"
+    },
+    {
+      "check": "what-if simulator",
+      "json": "synth_demo_case.json",
+      "key": "fix",
+      "status": "done"
+    },
+    {
+      "check": "intervention recommendation engine",
+      "json": "chamber_fix.json",
+      "key": "causal",
+      "status": "done"
+    },
+    {
+      "check": "confidence / explanation layer",
+      "json": "chamber_graph.json",
+      "key": "confidence",
+      "status": "done"
+    },
+    {
+      "check": "demo on real data",
+      "json": "chamber_graph.json",
+      "key": "metrics",
+      "status": "done"
+    },
+    {
+      "check": "correlation vs intervention",
+      "json": "synth_fix.json",
+      "key": "summary",
+      "status": "done"
+    },
+    {
+      "check": "downstream effect prediction",
+      "json": "lever_effects.json",
+      "key": "levers",
+      "status": "missing"
+    },
+    {
+      "check": "smallest intervention",
+      "json": "chamber_fix.json",
+      "key": "causal.cost",
+      "status": "done"
+    },
+    {
+      "check": "continuous graph updating",
+      "json": "regime_drift.json",
+      "key": "steps",
+      "status": "missing"
+    }
+  ]
+}
