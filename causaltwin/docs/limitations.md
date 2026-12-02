@@ -6,12 +6,12 @@ Honest limitations of the approach (read aloud to judges; do not overclaim).
 
 2. **No hidden confounders in the synthetic machine.** The fix engine's identifiability badge uses the backdoor criterion on the *learned* graph. If an unmeasured confounder affects both a lever and failure, the estimated effect is biased. We state this wherever the badge is shown.
 
-3. **Observational production data alone is insufficient (regime i), while fault-injected data recovers the graph (regime ii).** Across all 170 `real_op` recordings, only 2 of 17 hydraulics variables ever vary (`Hyd_IsEnabled`, `Hyd_Valve_P_Up`); `Hyd_Pressure` and all alarm nodes are constant, so CI tests on `real_op` alone have no signal (directed F1 = 0.0000 on Hydraulics/Coolant/Probe). On `dig_twin` fault-injected data (regime ii, our headline, without pooling `real_op` + `dig_twin`), directed F1 reaches **0.4500** on Hydraulics, **0.3333** on Coolant, and **0.4500** on Probe — above the published PC baselines (0.40, 0.29, 0.37) on all three subsystems:
+3. **Observational production data alone is insufficient (regime i), while fault-injected data recovers the graph (regime ii).** Across all 170 `real_op` recordings, only 2 of 17 hydraulics variables ever vary (`Hyd_IsEnabled`, `Hyd_Valve_P_Up`); `Hyd_Pressure` and all alarm nodes are constant, so CI tests on `real_op` alone have no signal (directed F1 = 0.0000 on Hydraulics/Coolant/Probe). On `dig_twin` fault-injected data (regime ii, our headline, without pooling `real_op` + `dig_twin`), directed F1 reaches **0.4500** on Hydraulics, **0.3636** on Coolant, and **0.4500** on Probe — above the published PC baselines (0.40, 0.29, 0.37) on all three subsystems:
 
    | Subsystem | (i) `real_op` only | (ii) `dig_twin` only (headline) | (iii) pooled (paper protocol) | Published PC (from paper) |
    |---|---|---|---|---|
    | hydraulics | 0.0000 | **0.4500** | 0.4500 | 0.40 |
-   | coolant | 0.0000 | **0.3333** | 0.3333 | 0.29 |
+   | coolant | 0.0000 | **0.3636** | 0.3636 | 0.29 |
    | probe | 0.0000 | **0.4500** | 0.4500 | 0.37 |
 
 4. **500 ms grid + OPC UA timestamp skew.** real_op timestamps reflect the *published* time of value change, not the exact change time, so chronological order across variables is not strictly guaranteed. This may affect time-sensitive analyses.

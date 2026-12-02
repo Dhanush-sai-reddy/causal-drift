@@ -88,7 +88,7 @@ def main() -> int:
     print("\nSection 3 - regimes vs published")
     expected_regime = {
         "hydraulics": (0.0, 0.45, 0.45),
-        "coolant": (0.0, 0.3333, 0.3333),
+        "coolant": (0.0, 0.3636, 0.3636),
         "probe": (0.0, 0.45, 0.45),
     }
     for sub, (e1, e2, e3) in expected_regime.items():

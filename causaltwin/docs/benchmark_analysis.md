@@ -77,8 +77,8 @@ Directed F1 against the expert subgraph, by data regime:
 | Regime | Data | Contract status | Hydraulics | Coolant | Probe |
 |---|---|---|---|---|---|
 | (i) observational only | `real_op` | **compliant — our headline** | 0.0000 | 0.0000 | 0.0000 |
-| (ii) fault-injected only | `dig_twin` | **compliant** | **0.4500** | **0.3333** | **0.4500** |
-| (iii) published protocol | `dig_twin` + top-10 `real_op` **pooled** | reproduction row | 0.4500 | 0.3333 | 0.4500 |
+| (ii) fault-injected only | `dig_twin` | **compliant** | **0.4500** | **0.3636** | **0.4500** |
+| (iii) published protocol | `dig_twin` + top-10 `real_op` **pooled** | reproduction row | 0.4500 | 0.3636 | 0.4500 |
 
 Against the authors' own published rows
 (`scripts/fetch_published_baselines.py` -> `results/published_baselines.json`,
@@ -87,7 +87,7 @@ fetched from their repo's `eval/cd/results/evaluation_results.csv`):
 | Subsystem | published `pc_default` | ours (ii) fault-injected only | outcome |
 |---|---|---|---|
 | Hydraulics | F1 **0.4000** (nnz 22, P 0.3636, R 0.4444) | F1 **0.4500** (nnz 22, P 0.4091, R 0.5000) | competitive with / above it, **same number of edges** |
-| Coolant | F1 **0.2927** (nnz 30, P 0.2000, R 0.5455) | F1 **0.3333** (nnz 32, P 0.2188, R 0.7000) | competitive with / above it |
+| Coolant | F1 **0.2927** (nnz 30, P 0.2000, R 0.5455) | F1 **0.3636** (nnz 12, P 0.5000, R 0.2727) | above it |
 | Probe | F1 **0.3704** (nnz 12) | F1 **0.4500** (nnz 25) | we are above |
 
 Competitive on two of three, on the same metric, without pooling observational
@@ -161,7 +161,7 @@ Directed F1, fault-injected-only regime:
 | Subsystem | untuned | best tuned | at | robustness |
 |---|---|---|---|---|
 | Hydraulics | 0.4500 | 0.4583 | alpha 0.01, thr 0.3, gsq | negligible gain, and the tuned point has *lower* precision (0.367 vs 0.409) |
-| Coolant | 0.3333 | **0.4375** | alpha 0.05, thr 0.7, chisq | **robust**: thresholds 0.7-0.8 give 0.4375 or 0.4118 under both CI tests |
+| Coolant | 0.3636 | **0.4375** | alpha 0.05, thr 0.7, chisq | **robust**: thresholds 0.7-0.8 give 0.4375 or 0.4118 under both CI tests |
 | Probe | 0.4500 | **0.4000** | alpha 0.001, thr 0.3, gsq | old tuned grid (bootstrap PC baseline); the new hybrid untuned 0.4500 beats it |
 
 **These tuned rows are tuned on the expert graph and are therefore

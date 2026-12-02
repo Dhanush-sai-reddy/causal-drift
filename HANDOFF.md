@@ -26,7 +26,7 @@ Ordinary ML says "failure is 82% likely". CausalTwin says WHY and WHAT TO DO:
 - **Gate A: PASSED.** Graph SHD=0, directed F1=1.0. Causal fix success 1.000 [1.000, 1.000] vs correlation 0.995 / ml_recourse 0.056 / random_lever 0.167 / do_nothing 0.000 (641 cases each, true SCM). Success-vs-budget curve on 150 cases: 0.120 at ±3%, 0.293 at ±5%, 0.793 at ±10%, 0.933 at ±15%, 1.000 at ±20%.
 - **Gate B: PASSED.** Best directed F1 0.4500 ≥ 0.25 (dig_twin-only, rule-compliant, hybrid learner).
   - Hydraulics: real_op=0.0 dig_twin=0.4500 pooled=0.4500 published=0.40 (**above**)
-  - Coolant: real_op=0.0 dig_twin=0.3333 pooled=0.3333 published=0.29 (**above**)
+  - Coolant: real_op=0.0 dig_twin=0.3636 pooled=0.3636 published=0.29 (**above**)
   - Probe: real_op=0.0 dig_twin=0.4500 pooled=0.4500 published=0.37 (**above**, was 0.3200 before hybrid learner)
 - **Hybrid learner (size-based, adopted as headline):** subsystems with ≤12 nodes use
   single-run PC + BDeu; larger subsystems use bootstrap PC stability + BIC. No
