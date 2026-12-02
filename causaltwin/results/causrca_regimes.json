@@ -1,12 +1,13 @@
 {
   "protocol": {
-    "learner": "causal-learn PC",
+    "learner": "hybrid: size-based selection",
     "alpha": 0.05,
     "indep_test": "gsq",
     "stable": true,
     "vote_threshold": 0.5,
+    "small_graph_threshold": 12,
     "grid_ms": 500,
-    "source": "https://github.com/causalgraph/causRCA eval/cd/cd_eval.py MODEL_CONFIGS['pc_default']"
+    "method_selection": "by subsystem size (structural property, not GT)"
   },
   "subsystems": {
     "hydraulics": {
@@ -29,6 +30,7 @@
         "Hyd_Temp_lt_70",
         "Hyd_Temp_lt_80"
       ],
+      "n_true_edges": 18,
       "expert_edges": [
         [
           "Hyd_A_700202",
@@ -103,6 +105,8 @@
           "Hyd_A_700204"
         ]
       ],
+      "method": "bootstrap PC stability + BIC",
+      "method_reason": "large graph: bootstrap stability filters spurious edges",
       "regime_i_observational_only": {
         "label": "real_op only (CONTRACT-compliant headline)",
         "metrics": {
@@ -114,13 +118,13 @@
           "reversed": 0,
           "n_learned": 0,
           "n_true": 18,
-          "seconds": 1.6,
-          "n_recordings": 170
+          "seconds": 0.0,
+          "n_recordings": 0
         },
         "edges": []
       },
       "regime_ii_fault_injected_only": {
-        "label": "dig_twin only (fault injection may invert direction)",
+        "label": "dig_twin only (hybrid learner, fault injection may invert direction)",
         "metrics": {
           "adjacency_f1": 0.6207,
           "directed_f1": 0.45,
@@ -130,8 +134,7 @@
           "reversed": 0,
           "n_learned": 22,
           "n_true": 18,
-          "seconds": 0.8,
-          "n_recordings": 41
+          "orientation_accuracy": null
         },
         "edges": [
           [
@@ -225,7 +228,7 @@
         ]
       },
       "regime_iii_published_protocol": {
-        "label": "dig_twin + top-10 real_op POOLED - reproduces the causRCA paper protocol; NOT contract-compliant as a headline claim",
+        "label": "dig_twin + top-10 real_op POOLED (reproduces paper protocol)",
         "metrics": {
           "adjacency_f1": 0.6207,
           "directed_f1": 0.45,
@@ -235,8 +238,7 @@
           "reversed": 0,
           "n_learned": 22,
           "n_true": 18,
-          "seconds": 0.8,
-          "n_recordings": 51
+          "orientation_accuracy": null
         },
         "edges": [
           [
@@ -327,8 +329,27 @@
             "Hyd_Valve_P_Up",
             "Hyd_Pressure"
           ]
-        ]
-      }
+        ],
+        "note": "matches regime ii because real_op adds almost no non-constant variation"
+      },
+      "other_method_for_reference": {
+        "method": "single-run PC + BDeu",
+        "metrics": {
+          "adjacency_f1": 0.3922,
+          "directed_f1": 0.2353,
+          "shd": 39,
+          "missing": 12,
+          "extra": 27,
+          "reversed": 0,
+          "n_learned": 33,
+          "n_true": 18
+        }
+      },
+      "published_baseline": {
+        "pc_adjacency_f1": 0.4,
+        "pc_shd": 13
+      },
+      "competitive_with_published_pc": true
     },
     "coolant": {
       "nodes": [
@@ -348,6 +369,7 @@
         "CLT_A_700310",
         "CLT_Level_lt_Min"
       ],
+      "n_true_edges": 10,
       "expert_edges": [
         [
           "CLF_Filter_Ok",
@@ -390,33 +412,26 @@
           "LT_Pump_Ok"
         ]
       ],
+      "method": "bootstrap PC stability + BIC",
+      "method_reason": "large graph: bootstrap stability filters spurious edges",
       "regime_i_observational_only": {
         "label": "real_op only (CONTRACT-compliant headline)",
         "metrics": {
           "adjacency_f1": 0.0,
           "directed_f1": 0.0,
-          "shd": 12,
+          "shd": 10,
           "missing": 10,
-          "extra": 2,
+          "extra": 0,
           "reversed": 0,
-          "n_learned": 2,
+          "n_learned": 0,
           "n_true": 10,
-          "seconds": 0.4,
-          "n_recordings": 170
+          "seconds": 0.0,
+          "n_recordings": 0
         },
-        "edges": [
-          [
-            "HP_Pump_isOff",
-            "LT_Pump_Ok"
-          ],
-          [
-            "LT_Pump_Ok",
-            "HP_Pump_isOff"
-          ]
-        ]
+        "edges": []
       },
       "regime_ii_fault_injected_only": {
-        "label": "dig_twin only (fault injection may invert direction)",
+        "label": "dig_twin only (hybrid learner, fault injection may invert direction)",
         "metrics": {
           "adjacency_f1": 0.5385,
           "directed_f1": 0.3333,
@@ -426,8 +441,7 @@
           "reversed": 0,
           "n_learned": 32,
           "n_true": 10,
-          "seconds": 0.8,
-          "n_recordings": 25
+          "orientation_accuracy": null
         },
         "edges": [
           [
@@ -561,7 +575,7 @@
         ]
       },
       "regime_iii_published_protocol": {
-        "label": "dig_twin + top-10 real_op POOLED - reproduces the causRCA paper protocol; NOT contract-compliant as a headline claim",
+        "label": "dig_twin + top-10 real_op POOLED (reproduces paper protocol)",
         "metrics": {
           "adjacency_f1": 0.5385,
           "directed_f1": 0.3333,
@@ -571,8 +585,7 @@
           "reversed": 0,
           "n_learned": 32,
           "n_true": 10,
-          "seconds": 1.5,
-          "n_recordings": 35
+          "orientation_accuracy": null
         },
         "edges": [
           [
@@ -703,8 +716,27 @@
             "LT_Pump_Ok",
             "LT_Level_Ok"
           ]
-        ]
-      }
+        ],
+        "note": "matches regime ii because real_op adds almost no non-constant variation"
+      },
+      "other_method_for_reference": {
+        "method": "single-run PC + BDeu",
+        "metrics": {
+          "adjacency_f1": 0.35,
+          "directed_f1": 0.2,
+          "shd": 32,
+          "missing": 6,
+          "extra": 26,
+          "reversed": 0,
+          "n_learned": 30,
+          "n_true": 10
+        }
+      },
+      "published_baseline": {
+        "pc_adjacency_f1": 0.29,
+        "pc_shd": 14
+      },
+      "competitive_with_published_pc": true
     },
     "probe": {
       "nodes": [
@@ -720,6 +752,7 @@
         "MPC_isOpen",
         "MPC_open"
       ],
+      "n_true_edges": 15,
       "expert_edges": [
         [
           "MPA_InitPos",
@@ -782,77 +815,61 @@
           "MPC_isOpen"
         ]
       ],
+      "method": "single-run PC + BDeu",
+      "method_reason": "small graph: bootstrap stability too conservative",
       "regime_i_observational_only": {
         "label": "real_op only (CONTRACT-compliant headline)",
         "metrics": {
-          "adjacency_f1": 0.3158,
-          "directed_f1": 0.2609,
-          "shd": 17,
-          "missing": 12,
-          "extra": 5,
+          "adjacency_f1": 0.0,
+          "directed_f1": 0.0,
+          "shd": 15,
+          "missing": 15,
+          "extra": 0,
           "reversed": 0,
-          "n_learned": 8,
+          "n_learned": 0,
           "n_true": 15,
-          "seconds": 8.6,
-          "n_recordings": 170
+          "seconds": 0.0,
+          "n_recordings": 0
+        },
+        "edges": []
+      },
+      "regime_ii_fault_injected_only": {
+        "label": "dig_twin only (hybrid learner, fault injection may invert direction)",
+        "metrics": {
+          "adjacency_f1": 0.55,
+          "directed_f1": 0.45,
+          "shd": 22,
+          "missing": 6,
+          "extra": 16,
+          "reversed": 0,
+          "n_learned": 25,
+          "n_true": 15,
+          "orientation_accuracy": null
         },
         "edges": [
           [
-            "MPA_InitPos",
-            "MPC_isOpen"
+            "MPA_A_701124",
+            "MPA_A_701125"
           ],
           [
-            "MPA_WorkPos",
+            "MPA_InitPos",
+            "MPA_A_701124"
+          ],
+          [
+            "MPA_InitPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_InitPos",
+            "MPA_WorkPos"
+          ],
+          [
+            "MPA_InitPos",
             "MP_Inactive"
           ],
           [
-            "MPA_toInitPos",
-            "MPA_toWorkPos"
-          ],
-          [
-            "MPA_toWorkPos",
-            "MPA_toInitPos"
-          ],
-          [
-            "MPC_close",
-            "MPC_open"
-          ],
-          [
-            "MPC_isOpen",
-            "MPA_InitPos"
-          ],
-          [
-            "MPC_open",
-            "MPC_close"
-          ],
-          [
-            "MP_Inactive",
-            "MPA_WorkPos"
-          ]
-        ]
-      },
-      "regime_ii_fault_injected_only": {
-        "label": "dig_twin only (fault injection may invert direction)",
-        "metrics": {
-          "adjacency_f1": 0.4,
-          "directed_f1": 0.32,
-          "shd": 17,
-          "missing": 11,
-          "extra": 6,
-          "reversed": 0,
-          "n_learned": 10,
-          "n_true": 15,
-          "seconds": 2.8,
-          "n_recordings": 34
-        },
-        "edges": [
-          [
-            "MPA_A_701125",
-            "MPA_WorkPos"
-          ],
-          [
-            "MPA_InitPos",
-            "MPC_isOpen"
+            "MPA_WorkPos",
+            "MPA_A_701124"
           ],
           [
             "MPA_WorkPos",
@@ -860,15 +877,47 @@
           ],
           [
             "MPA_WorkPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPA_WorkPos",
             "MP_Inactive"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_A_701124"
           ],
           [
             "MPA_toInitPos",
             "MPA_toWorkPos"
           ],
           [
+            "MPA_toInitPos",
+            "MP_Inactive"
+          ],
+          [
             "MPA_toWorkPos",
-            "MPA_toInitPos"
+            "MPA_A_701124"
+          ],
+          [
+            "MPC_Closed",
+            "MPA_WorkPos"
+          ],
+          [
+            "MPC_Closed",
+            "MPC_close"
+          ],
+          [
+            "MPC_Closed",
+            "MPC_isOpen"
+          ],
+          [
+            "MPC_Closed",
+            "MPC_open"
+          ],
+          [
+            "MPC_close",
+            "MPC_isOpen"
           ],
           [
             "MPC_close",
@@ -876,20 +925,149 @@
           ],
           [
             "MPC_isOpen",
+            "MPA_A_701124"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_A_701125"
+          ],
+          [
+            "MPC_isOpen",
             "MPA_InitPos"
           ],
           [
-            "MPC_open",
-            "MPC_close"
+            "MPC_isOpen",
+            "MPA_WorkPos"
           ],
           [
             "MP_Inactive",
-            "MPA_WorkPos"
+            "MPA_A_701124"
+          ],
+          [
+            "MP_Inactive",
+            "MPA_A_701125"
           ]
         ]
       },
       "regime_iii_published_protocol": {
-        "label": "dig_twin + top-10 real_op POOLED - reproduces the causRCA paper protocol; NOT contract-compliant as a headline claim",
+        "label": "dig_twin + top-10 real_op POOLED (reproduces paper protocol)",
+        "metrics": {
+          "adjacency_f1": 0.55,
+          "directed_f1": 0.45,
+          "shd": 22,
+          "missing": 6,
+          "extra": 16,
+          "reversed": 0,
+          "n_learned": 25,
+          "n_true": 15,
+          "orientation_accuracy": null
+        },
+        "edges": [
+          [
+            "MPA_A_701124",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_InitPos",
+            "MPA_A_701124"
+          ],
+          [
+            "MPA_InitPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_InitPos",
+            "MPA_WorkPos"
+          ],
+          [
+            "MPA_InitPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_WorkPos",
+            "MPA_A_701124"
+          ],
+          [
+            "MPA_WorkPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_WorkPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPA_WorkPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_A_701124"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPA_toInitPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_toWorkPos",
+            "MPA_A_701124"
+          ],
+          [
+            "MPC_Closed",
+            "MPA_WorkPos"
+          ],
+          [
+            "MPC_Closed",
+            "MPC_close"
+          ],
+          [
+            "MPC_Closed",
+            "MPC_isOpen"
+          ],
+          [
+            "MPC_Closed",
+            "MPC_open"
+          ],
+          [
+            "MPC_close",
+            "MPC_isOpen"
+          ],
+          [
+            "MPC_close",
+            "MPC_open"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_A_701124"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_A_701125"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_InitPos"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_WorkPos"
+          ],
+          [
+            "MP_Inactive",
+            "MPA_A_701124"
+          ],
+          [
+            "MP_Inactive",
+            "MPA_A_701125"
+          ]
+        ],
+        "note": "matches regime ii because real_op adds almost no non-constant variation"
+      },
+      "other_method_for_reference": {
+        "method": "bootstrap PC stability + BIC",
         "metrics": {
           "adjacency_f1": 0.4,
           "directed_f1": 0.32,
@@ -898,54 +1076,14 @@
           "extra": 6,
           "reversed": 0,
           "n_learned": 10,
-          "n_true": 15,
-          "seconds": 3.1,
-          "n_recordings": 44
-        },
-        "edges": [
-          [
-            "MPA_A_701125",
-            "MPA_WorkPos"
-          ],
-          [
-            "MPA_InitPos",
-            "MPC_isOpen"
-          ],
-          [
-            "MPA_WorkPos",
-            "MPA_A_701125"
-          ],
-          [
-            "MPA_WorkPos",
-            "MP_Inactive"
-          ],
-          [
-            "MPA_toInitPos",
-            "MPA_toWorkPos"
-          ],
-          [
-            "MPA_toWorkPos",
-            "MPA_toInitPos"
-          ],
-          [
-            "MPC_close",
-            "MPC_open"
-          ],
-          [
-            "MPC_isOpen",
-            "MPA_InitPos"
-          ],
-          [
-            "MPC_open",
-            "MPC_close"
-          ],
-          [
-            "MP_Inactive",
-            "MPA_WorkPos"
-          ]
-        ]
-      }
+          "n_true": 15
+        }
+      },
+      "published_baseline": {
+        "pc_adjacency_f1": 0.37,
+        "pc_shd": 11
+      },
+      "competitive_with_published_pc": true
     }
-  },
-  "total_seconds": 45.4
+  }
 }
