@@ -137,3 +137,74 @@ beats a prettier synthetic dashboard.
 - Add a one-line "show ground truth" toggle to our Streamlit Hardware tab (like rudrapatel's)
 - Add a static image or animated GIF of the wind tunnel to the Hardware tab
 - Make the 3-row method table color-coded (green causal row, red baseline rows)
+
+---
+
+## Re-scan (Dec 2 evening) — updates and 7 new repos
+
+**Updates to originals, pushed after first recon:**
+- `shreesanth-78` (18:51 IST): Phase 6 streaming API + live dashboard — step-wise
+  simulator, regime shifts, drift scan, re-learn, SSE, React dynamic graph.
+- `nayanjain24` (22:20 IST): tier-constrained discovery + Next.js site + Studio.
+- `dptel22` (11:41 IST): serve frontend SPA from FastAPI. Polish.
+- `rudrapatel0661` (12:56 IST): "final colourful design". Polish.
+
+**7 new repos found:** `neevmodh/causaltwin-hvac` (BOPTEST HVAC emulator, predeclared
+transfer rule, honest "simulator not real building"), `vedantdubey2407/causaltwin`
+(PCMCI+ NASA C-MAPSS real data but explicitly "no known causal graph, checks
+stability not correctness"), `DeepMehta06/CausalTwin` (F1 0.965/SHD 3 on hidden
+synthetic truth), `VJenish/CausalTwin` (~22k lines), `manishChav`, `mohitgarg0605`,
+`Anurag0018`.
+
+**Net:** vedantdubey is the only other team with real data, and they admit no ground
+truth. We remain the only team whose claims can be checked against external truth.
+Competitors are converging on our feature set (dynamic graphs, intervention
+validation, honest limitations) but none has real GT.
+
+---
+
+## What we learned from reading their code ( techniques worth noting )
+
+These are *their* good ideas. We did NOT copy them into our headline, because each
+is tuned to their own simulator — we tested the transferable ones and they failed
+on our real data (`spearman_ablation.json`, `lingam_combo_ablation.json`,
+`cross_benchmark_nayanjain.json`).
+
+1. **nayanjain24 — explicit edge status categories.** Their `CausalDiscoveryResult`
+   separates `directed_edges`, `undirected_edges`, `uncertain_edges`, and
+   `conflicted_edges`, with `provenance="estimated"` on all results and a
+   `DiscoveryMetadata` record of assumptions. Our `GraphView` exposes only
+   directed edges + confidence; we silently convert CPDAG undirected edges to
+   both directions (necessary for metric comparability with the authors). Their
+   framing is more honest about what the data can identify. We cannot retro-fit
+   this into stored JSON without re-deriving the CPDAG (which risks the headline
+   near freeze), but it is the single best methodological idea in their repo.
+
+2. **shreesanth-78 — decision-time isolation in the Intervention Court.** Their
+   recommenders receive only pre-decision telemetry (`optimizer.known_at`); the
+   ground-truth simulator is consulted only in `court.judge`, after every
+   recommendation is fixed. We already do the equivalent — same exogenous noise
+   applied to the true SCM for every method (`scripts/run_synth.py` lines 87-88) —
+   but their explicit protocol framing plus "no_incident" exclusion (incidents
+   with no risk to prevent are reported separately) is a sharper way to present it.
+
+3. **shreesanth-78 — seeded forks for ground truth.** Their simulator can fork a
+   run with the same seed to reveal counterfactual outcomes. This is the same
+   principle as our common-random-numbers evaluation, but their "fork" framing
+   makes it legible to a judge in one sentence.
+
+4. **shreesanth-78 — event windows with magnitude and jittered incidents.**
+   `Event(kind, start, end, magnitude)` plus `make_incident` jitters magnitudes by
+   U(0.8,1.0) and shifts windows by up to 60 minutes. Our Chambers data has no
+   event columns, so this does not transfer; but for any future event-log dataset
+   this is a clean design.
+
+5. **nayanjain24 — metadata as a first-class output.** Every discovery result
+   carries algorithm, alpha, sample size, assumptions, limitations. Our
+   result JSONs carry protocol blocks but not a per-result assumptions list.
+   Cheap to add in future, not adopted now (freeze).
+
+**Conclusion from reading:** their stronger demos come from *presentation of
+protocol* (explicit edge status, decision-time isolation, seeded forks), not from
+better learners. We already do the substance of 2 and 3; 1 and 5 are honest
+improvements we would adopt with more time. Nothing here beats real ground truth.
