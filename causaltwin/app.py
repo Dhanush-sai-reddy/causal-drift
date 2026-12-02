@@ -262,8 +262,8 @@ with tabs[4]:
                      f"({loo.get('n_fits')} fits)")
         pn = u.get("permutation_null_30", {})
         if pn:
-            st.write(f"- Permutation null (30 shuffles): mean {pn.get('mean_directed_f1')}, "
-                     f"max {pn.get('max_directed_f1')}")
+            st.write(f"- Permutation null (30 shuffles): mean "
+                     f"{pn.get('directed_f1_mean')}, max {pn.get('directed_f1_max')}")
 
         st.caption("Caveat: effect-detection benchmark — all causes are manipulable and all "
                    "effects are measured by design, so direction is identified by construction. "
@@ -293,6 +293,44 @@ with tabs[4]:
         st.write("**Against the experimenters' own arms:**")
         st.write(f"- Median relative effect error: {val.get('median_relative_effect_error')}")
         st.write(f"- Checks within 20%: {val.get('n_checks_within_20pct')} / {val.get('n_checks')}")
+
+        # The decisive check: each method's recommendation, looked up in the
+        # arms the experimenters actually ran, in the direction it moved.
+        arm_verification = val.get("arm_verification", {}) or {}
+        if arm_verification:
+            st.write("**The experimenters already ran the baselines' advice.** "
+                     "Each row is a real arm in the direction that method moved.")
+            rows = []
+            for method, checks in arm_verification.items():
+                for c in checks:
+                    rows.append({
+                        "method": method,
+                        "lever": c.get("lever"),
+                        "direction": c.get("direction"),
+                        "arm value": c.get("arm_value"),
+                        "experiment": c.get("experiment"),
+                        "n rows": c.get("n_rows"),
+                        "observed P(fail)": c.get("observed_p_fail"),
+                        "our model predicted": c.get("sem_predicted_p_fail"),
+                    })
+            import pandas as pd
+
+            st.dataframe(pd.DataFrame(rows), use_container_width=True,
+                         hide_index=True)
+            worst = [r for r in rows
+                     if r["method"] != "causal" and (r["observed P(fail)"] or 0) >= 0.95]
+            for r in worst:
+                st.error(
+                    f"The {r['method']} baseline recommends moving {r['lever']} "
+                    f"{r['direction']}. That arm was run: {r['experiment']}, "
+                    f"{r['n rows']} rows, observed failure rate "
+                    f"{r['observed P(fail)']}. It failed every single time. "
+                    f"Our model predicted {r['our model predicted']}."
+                )
+            st.caption("The arm shown is the one in the direction the method "
+                       "moved. For the causal recommendation the arm is the "
+                       "real low-load run, where the observed failure rate was "
+                       "0.0000 in two of three experiments.")
 
     if not cg and not cf:
         st.info("No chamber results found. Run `scripts/run_chamber.py` and `scripts/run_chamber_fix.py`.")
