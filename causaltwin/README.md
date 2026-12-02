@@ -93,13 +93,36 @@ causaltwin/
 ```
 
 ## Setup
+
+From the repository root (the directory containing `causaltwin/`):
+
 ```bash
-cd /home/dhanushsr/Downloads/hackathons/spectov
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python \
-  numpy pandas scipy scikit-learn networkx statsmodels matplotlib plotly \
-  causal-learn dowhy streamlit pgmpy pytest pyarrow tqdm
+python3 -m venv .venv
+.venv/bin/python -m pip install -r causaltwin/requirements.txt
 ```
+
+Or with `uv`:
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r causaltwin/requirements.txt
+```
+
+`run_all.sh` finds the interpreter itself: it uses `$PYTHON` if you set it,
+otherwise `.venv/bin/python`, otherwise whatever `python3` is on your PATH.
+So an activated conda or uv environment works without changing anything.
+
+Then fetch the two datasets and regenerate every result:
+
+```bash
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/download_causrca.py
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/download_chamber.py
+PYTHONWARNINGS=ignore bash causaltwin/scripts/run_all.sh
+```
+
+The full run takes about 25 minutes, most of it the synthetic proof suite.
+`bash causaltwin/scripts/run_all.sh b` reproduces just the causRCA results in
+about a minute.
 
 ## Data
 

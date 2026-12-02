@@ -14,6 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 DOC = ROOT / "docs" / "chamber_analysis.md"
+# Every document that quotes chamber numbers is checked, not just the
+# analysis. A slide deck with a stale number in it is worse than no deck.
+DOCS = [DOC, ROOT / "docs" / "slides.md"]
 
 FAILURES: list[str] = []
 CHECKED = 0
@@ -190,17 +193,25 @@ def main() -> int:
     check("hatch rpms observed delta",
           effects[("hatch", "validate_hatch_rpms")]["observed_delta"], -92.48, 0.01)
 
-    # ---------------- the doc exists and mentions the key claims
-    if DOC.exists():
-        text = DOC.read_text()
-        for needle in ("0.9880", "596.12", "0.0498", "108", "1.0000",
-                       "0.0844", "bde214eb50abc801307bf7d4aadcafc9"):
+    # ---------------- the docs exist and mention the key claims
+    for doc in DOCS:
+        if not doc.exists():
+            FAILURES.append(f"missing doc: {doc}")
+            continue
+        text = doc.read_text()
+        # Shared: every document that presents the chamber result must carry
+        # the headline numbers.
+        needles = ["0.9880", "0.0498", "108", "1.0000"]
+        if doc == DOC:
+            # Chamber-analysis-only: the threshold, the effect-error median
+            # and the dataset checksum. A slide deck does not need a
+            # checksum, but the analysis does.
+            needles += ["596.12", "0.0844", "bde214eb50abc801307bf7d4aadcafc9"]
+        for needle in needles:
             global CHECKED
             CHECKED += 1
             if needle not in text:
-                FAILURES.append(f"doc is missing the string {needle!r}")
-    else:
-        FAILURES.append(f"missing doc: {DOC}")
+                FAILURES.append(f"{doc.name} is missing the string {needle!r}")
 
     print(f"checked {CHECKED} claims")
     if FAILURES:

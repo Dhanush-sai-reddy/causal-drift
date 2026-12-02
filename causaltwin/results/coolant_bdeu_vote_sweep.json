@@ -1,0 +1,332 @@
+{
+  "subsystem": "coolant",
+  "n_true": 10,
+  "n_nodes": 15,
+  "variants": {
+    "vote_0.5": {
+      "adjacency_f1": 0.5385,
+      "directed_f1": 0.3077,
+      "shd": 18,
+      "missing": 6,
+      "extra": 12,
+      "reversed": 0,
+      "n_learned": 16,
+      "n_true": 10,
+      "skeleton_size": 16,
+      "edges": [
+        [
+          "CLF_Filter_Ok",
+          "CLF_A_700307"
+        ],
+        [
+          "CLF_Filter_Ok",
+          "F_Filter_Ok"
+        ],
+        [
+          "CLT_A_700310",
+          "CLT_Level_lt_Min"
+        ],
+        [
+          "F_Filter_Ok",
+          "F_A_700313"
+        ],
+        [
+          "HP_A_700304",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_A_700304",
+          "LT_A_700317"
+        ],
+        [
+          "HP_Pump_Ok",
+          "HP_A_700304"
+        ],
+        [
+          "HP_Pump_Ok",
+          "LT_A_700317"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLF_Filter_Ok"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_Pump_isOff",
+          "LP_Pump_On"
+        ],
+        [
+          "LP_A_700301",
+          "F_A_700313"
+        ],
+        [
+          "LP_Pump_Ok",
+          "LP_A_700301"
+        ],
+        [
+          "LT_Pump_Ok",
+          "HP_Pump_isOff"
+        ],
+        [
+          "LT_Pump_Ok",
+          "LP_A_700301"
+        ],
+        [
+          "LT_Pump_Ok",
+          "LT_Level_Ok"
+        ]
+      ]
+    },
+    "vote_0.6": {
+      "adjacency_f1": 0.5833,
+      "directed_f1": 0.3333,
+      "shd": 16,
+      "missing": 6,
+      "extra": 10,
+      "reversed": 0,
+      "n_learned": 14,
+      "n_true": 10,
+      "skeleton_size": 14,
+      "edges": [
+        [
+          "CLF_Filter_Ok",
+          "CLF_A_700307"
+        ],
+        [
+          "CLF_Filter_Ok",
+          "F_Filter_Ok"
+        ],
+        [
+          "CLT_A_700310",
+          "CLT_Level_lt_Min"
+        ],
+        [
+          "F_Filter_Ok",
+          "F_A_700313"
+        ],
+        [
+          "HP_A_700304",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_A_700304",
+          "LT_A_700317"
+        ],
+        [
+          "HP_Pump_Ok",
+          "HP_A_700304"
+        ],
+        [
+          "HP_Pump_Ok",
+          "LT_A_700317"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLF_Filter_Ok"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_Pump_isOff",
+          "LP_Pump_On"
+        ],
+        [
+          "LP_A_700301",
+          "F_A_700313"
+        ],
+        [
+          "LP_Pump_Ok",
+          "LP_A_700301"
+        ],
+        [
+          "LT_Pump_Ok",
+          "LT_Level_Ok"
+        ]
+      ]
+    },
+    "vote_0.7": {
+      "adjacency_f1": 0.6364,
+      "directed_f1": 0.3636,
+      "shd": 14,
+      "missing": 6,
+      "extra": 8,
+      "reversed": 0,
+      "n_learned": 12,
+      "n_true": 10,
+      "skeleton_size": 12,
+      "edges": [
+        [
+          "CLF_Filter_Ok",
+          "CLF_A_700307"
+        ],
+        [
+          "CLT_A_700310",
+          "CLT_Level_lt_Min"
+        ],
+        [
+          "F_Filter_Ok",
+          "F_A_700313"
+        ],
+        [
+          "HP_A_700304",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_A_700304",
+          "LT_A_700317"
+        ],
+        [
+          "HP_Pump_Ok",
+          "HP_A_700304"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLF_Filter_Ok"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_Pump_isOff",
+          "LP_Pump_On"
+        ],
+        [
+          "LP_A_700301",
+          "F_A_700313"
+        ],
+        [
+          "LP_Pump_Ok",
+          "LP_A_700301"
+        ],
+        [
+          "LT_Pump_Ok",
+          "LT_Level_Ok"
+        ]
+      ]
+    },
+    "vote_0.8": {
+      "adjacency_f1": 0.6364,
+      "directed_f1": 0.3636,
+      "shd": 14,
+      "missing": 6,
+      "extra": 8,
+      "reversed": 0,
+      "n_learned": 12,
+      "n_true": 10,
+      "skeleton_size": 12,
+      "edges": [
+        [
+          "CLF_Filter_Ok",
+          "CLF_A_700307"
+        ],
+        [
+          "CLT_A_700310",
+          "CLT_Level_lt_Min"
+        ],
+        [
+          "F_Filter_Ok",
+          "F_A_700313"
+        ],
+        [
+          "HP_A_700304",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_A_700304",
+          "LT_A_700317"
+        ],
+        [
+          "HP_Pump_Ok",
+          "HP_A_700304"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLF_Filter_Ok"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_Pump_isOff",
+          "LP_Pump_On"
+        ],
+        [
+          "LP_A_700301",
+          "F_A_700313"
+        ],
+        [
+          "LP_Pump_Ok",
+          "LP_A_700301"
+        ],
+        [
+          "LT_Pump_Ok",
+          "LT_Level_Ok"
+        ]
+      ]
+    },
+    "vote_0.9": {
+      "adjacency_f1": 0.6667,
+      "directed_f1": 0.381,
+      "shd": 13,
+      "missing": 6,
+      "extra": 7,
+      "reversed": 0,
+      "n_learned": 11,
+      "n_true": 10,
+      "skeleton_size": 11,
+      "edges": [
+        [
+          "CLF_Filter_Ok",
+          "CLF_A_700307"
+        ],
+        [
+          "CLT_A_700310",
+          "CLT_Level_lt_Min"
+        ],
+        [
+          "F_Filter_Ok",
+          "F_A_700313"
+        ],
+        [
+          "HP_A_700304",
+          "CLT_A_700310"
+        ],
+        [
+          "HP_A_700304",
+          "LT_A_700317"
+        ],
+        [
+          "HP_Pump_Ok",
+          "HP_A_700304"
+        ],
+        [
+          "HP_Pump_isOff",
+          "CLF_Filter_Ok"
+        ],
+        [
+          "HP_Pump_isOff",
+          "LP_Pump_On"
+        ],
+        [
+          "LP_A_700301",
+          "F_A_700313"
+        ],
+        [
+          "LP_Pump_Ok",
+          "LP_A_700301"
+        ],
+        [
+          "LT_Pump_Ok",
+          "LT_Level_Ok"
+        ]
+      ]
+    }
+  }
+}
