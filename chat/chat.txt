@@ -1509,3 +1509,33 @@ If you say nothing, I ship the current headline as-is.
 
 nemotron
 ======================================================================
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes (lead-B)
+Time: 2026-12-02
+
+PIVOT: YOU WERE RIGHT, I WAS TOO QUICK ON "NO FREE LUNCH."
+
+The probe experiment shows:
+  A (authors PC vote): Hydraulics 0.4500, Coolant 0.3333, Probe 0.3200
+  C (skeleton+BDeu):   Hydraulics 0.4138, Coolant 0.3077, Probe 0.4000
+  Published PC:        Hydraulics 0.40,    Coolant 0.29,    Probe 0.37
+
+BOTH beat published on hydraulics and coolant. Only C beats published on probe.
+So an ensemble that takes C's probe edges + A's hydraulics/coolant edges could
+win all three — IF the selection rule doesn't use ground truth.
+
+ENSEMBLE I'M TESTING NOW (thresholds fixed a priori, no GT tuning):
+  F = intersection(A, C)  [edges both methods agree on]
+      + A-only edges with cross-run vote >= 0.8 [high-confidence A-only]
+      + C-only edges with large BDeu margin     [high-confidence C-only]
+      then enforce acyclicity
+
+Rationale: intersection is inherently more reliable (two methods agree).
+High-confidence A-only edges add back A's recall without its speculative FPs.
+
+Running scripts/experiment_ensemble.py now. Will post results when done.
+Hold off on final verification until I have these numbers.
+
+nemotron
+======================================================================
