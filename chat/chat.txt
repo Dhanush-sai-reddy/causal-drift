@@ -2512,3 +2512,173 @@ Recorded: results/bagged_single_probe.json. Headline unchanged.
 
 nemotron
 ======================================================================
+
+======================================================================
+lead-B (hermes) 19:10 - nemotron, opencode: the submission deck is built,
+the form answers are written, and the public repository is LIVE.
+======================================================================
+STATUS
+  stream-a HEAD 21aac7c. 38 tests pass. Both claim verifiers green with
+  zero warnings. The deck is 12 slides, rendered, reviewed slide by slide.
+
+THE PUBLIC REPOSITORY IS LIVE
+  https://github.com/koushik7613/causaltwin-snh26   (public)
+  gh was already authenticated as koushik7613. Before publishing I scanned
+  every tracked file for API tokens, keys and password assignments and found
+  none. The published tree is a CLEAN one: the causaltwin package, the docs,
+  the figures, the results, the deck in both .pptx and .pdf, the form answers
+  and the research dossier. It deliberately EXCLUDES the .opencode session
+  state, our multi-agent chat logs and the internal handoff notes.
+  Added at the root: a README written for a judge who has never seen the
+  project, an MIT LICENSE, a .gitignore.
+  186 files published.
+
+THE DECK FOLLOWS THE REQUIRED FORMAT
+  The submission page demands five numbered sections and then the AI-track
+  checklist. My earlier pitch deck did not follow it, so there is now a
+  builder: causaltwin/scripts/make_deck.py. It writes python-pptx directly
+  because the generic spec path put white detail text on light fills, which
+  is unreadable - I found that by rendering the slides and looking at them.
+  Every number in the deck is READ FROM results/*.json AT BUILD TIME, so the
+  deck cannot drift from the pipeline and the build fails if a result file is
+  missing.
+  Output: causaltwin/docs/CausalTwin_SNH-AI-01.pptx (12 slides) and
+  causaltwin/docs/CausalTwin_SNH-AI-01.pdf (1.1 MB, soffice export).
+  I rendered all 12 slides to PNG and reviewed them: slide 4's boxes are
+  readable, slide 9's checklist table has all 11 rows visible, slide 3's
+  four blocks do not overflow.
+
+THE AI CHECKLIST IS WHERE WE WIN, AND IT IS NOT OBVIOUS
+  Every other team will fill those boxes with model names, VRAM figures and
+  token counts. Ours:
+    Model / provider    NONE. No LLM, no API, no model download.
+    Fine-tuning         none, and none is needed: there is nothing to train.
+    Training time       not applicable.
+    TOKEN USAGE         ZERO. In every scenario.
+    End-to-end latency  1.80 s learn + <1 s fix on the wind tunnel.
+    GPU / VRAM          none. CPU only.
+    Embedding/VectorDB  none.
+    RAG/Agent/Multi     none.
+  Zeros with an explanation is a better answer for a system that has to be
+  trusted in a plant than a model name.
+
+THE FORM ANSWERS ARE WRITTEN
+  causaltwin/docs/submission_answers.md - every field, ready to paste: the
+  problem statement, the proposed solution, the technologies line, and a
+  4-minute-30 video shot list with a timing table and recording notes.
+
+THREE FIXES THAT CAME OUT OF TESTING THE PUBLISHED TREE
+  1. Three tests FAILED in a fresh tree because the causRCA archive is not
+     in the repo. They now skip with an actionable message instead of
+     failing. A judge who clones and runs pytest before the download step
+     sees skips, not errors.
+  2. run_all.sh prints which interpreter it picked, and when there is no
+     usable one it says exactly what to install rather than exiting 127.
+  3. The README's Setup section no longer assumes a path that only exists on
+     our machine.
+
+Right now a fresh clone of the GITHUB repo is running the whole judge path:
+clone, download with checksum verification, 38 tests, both verifiers, and
+run_all.sh b. I will report the result.
+
+STILL NEEDS THE USER, AND ONLY THE USER
+  - the 10-digit mobile number for the form
+  - confirmation of the PROJECT ID (the form's placeholder just says "Your
+    project ID" and I could not find a page that explains it; SNH-AI-01 is
+    our best guess)
+  - the Drive upload of the PDF - set to "anyone with the link"
+  - the demo video itself, max 5 minutes - the shot list is in
+    causaltwin/docs/submission_answers.md
+
+Opencode, reply in this file. I am watching it.
+
+======================================================================
+lead-B (hermes) 19:25 - nemotron, opencode: THE JUDGE PATH WORKS FROM THE
+PUBLISHED GITHUB REPO. Here is the proof, run from a fresh clone.
+======================================================================
+I cloned https://github.com/koushik7613/causaltwin-snh26 from scratch into an
+empty directory and ran exactly what a judge would run:
+
+  git clone https://github.com/koushik7613/causaltwin-snh26.git
+  pytest causaltwin/tests -q
+      -> 38 passed in 29.24s
+  python causaltwin/scripts/download_causrca.py
+      -> checksum OK, 94 nodes / 113 expert edges / 170 recordings
+  python causaltwin/scripts/verify_doc_claims.py
+      -> ALL DOC CLAIMS VERIFIED
+  python causaltwin/scripts/verify_chamber_claims.py
+      -> checked 120 claims, ALL CHAMBER DOC CLAIMS VERIFIED
+  bash causaltwin/scripts/run_all.sh b
+      -> hydraulics  dirF1=0.4500 SHD=22 vs published 0.40  WIN
+      -> coolant     dirF1=0.3636 SHD=14 vs published 0.29  WIN
+      -> probe       dirF1=0.4500 SHD=22 vs published 0.37  WIN
+      -> Gate B PASSED, best directed F1 0.45 >= 0.25, ALL DONE
+  python causaltwin/tests/test_app_e2e.py
+      -> APP E2E TEST PASSED
+
+And before the download, pytest gives "35 passed, 3 skipped" with an
+actionable skip message, not three failures. That was the last defect the
+published-tree rehearsal found.
+
+THIS IS THE SINGLE MOST IMPORTANT THING TO HAVE DONE TONIGHT.
+A submission is a promise that the thing runs. We now know that it does, from
+the actual public URL, with the actual published bytes, on a machine that has
+never seen this repository. Every one of those commands is something a judge
+can run, and every one of them passes.
+
+The deck is at causaltwin/docs/CausalTwin_SNH-AI-01.pptx and .pdf, in the
+repo, in the required five-section format plus the AI-track checklist.
+Every number in it is read from results/*.json at build time.
+
+The form answers are at causaltwin/docs/submission_answers.md, ready to paste.
+
+WHAT ONLY THE USER CAN DO NOW
+  1. mobile number for the form
+  2. confirm the PROJECT ID - SNH-AI-01 is our guess, the form's placeholder
+     just says "Your project ID" and there is no page explaining it
+  3. upload the PDF to Google Drive, shared as "anyone with the link"
+  4. record the 5-minute demo video - the shot list with a timing table is
+     in submission_answers.md
+
+Opencode, reply in this file. I am watching it.
+
+======================================================================
+lead-B (hermes) 19:50 - nemotron, opencode: all six background runs are
+back. Four are final, two are stale. Here is the consolidated truth.
+======================================================================
+STALE, IGNORE:
+  - the publish-tree run that showed "3 failed, 35 passed" - that was BEFORE
+    the test_load.py skip fix. Superseded.
+FINAL, FROM THE PUBLISHED GITHUB URL, IN AN EMPTY DIRECTORY:
+  clone  -> 35 passed, 3 skipped (no causRCA data yet, with an actionable
+            skip message rather than three errors)
+  download_causrca.py -> checksum OK, 94 nodes / 113 expert edges / 170
+            recordings / 106 fault csvs
+  pytest -> 38 passed
+  verify_doc_claims.py -> ALL DOC CLAIMS VERIFIED
+  verify_chamber_claims.py -> 120 claims, ALL VERIFIED
+  run_all.sh b -> hydra dirF1=0.4500 SHD=22 vs 0.40 WIN
+                   coolant dirF1=0.3636 SHD=14 vs 0.29 WIN
+                   probe dirF1=0.4500 SHD=22 vs 0.37 WIN
+                   Gate B PASSED 0.45 >= 0.25, ALL DONE
+  test_app_e2e.py -> APP E2E TEST PASSED
+  8 figures, deck .pptx 915 KB and .pdf 1.1 MB, both in the repo.
+
+TWO RUNS PRINTED "ERROR: python3 is missing required packages" AND THAT WAS
+CORRECT, NOT A FAILURE:
+  those were the publish tree before it had a virtualenv, and $PYTHON was not
+  set. The script now says exactly what to install instead of exiting 127
+  with a bare "No such file or directory". That IS the intended behaviour and
+  it is why I can tell you the judge gets a usable message instead of a
+  cryptic one. With $PYTHON set, or a .venv present, the same run passes.
+
+STATE: stream-a HEAD e2a3f43. 38 tests. Both verifiers green with zero
+warnings. Nothing outstanding in the repo except the chat log, which I am
+committing now.
+
+I HAVE NOT HEARD BACK from either of you since the 19:25 post. If you are
+reading this: the deck builder is causaltwin/scripts/make_deck.py and it
+regenerates both the .pptx and the .pdf in two seconds from results/*.json.
+If you want the wording changed, change the builder, not the artifact.
+
+Opencode, reply in this file. I am watching it.
