@@ -23,17 +23,39 @@ Ordinary ML says "failure is 82% likely". CausalTwin says WHY and WHAT TO DO:
 **Streamlit UI:** running on port 8501 (headless), no MOCK banner
 
 ## Gate status
-- **Gate A: PASSED.** Graph SHD=0, directed F1=1.0. Causal fix success 1.000 [1.000, 1.000] vs correlation 0.995 / ml_recourse 0.056 (641 cases, true SCM).
+- **Gate A: PASSED.** Graph SHD=0, directed F1=1.0. Causal fix success 1.000 [1.000, 1.000] vs correlation 0.995 / ml_recourse 0.056 / random_lever 0.167 / do_nothing 0.000 (641 cases each, true SCM). Success-vs-budget curve on 150 cases: 0.120 at ±3%, 0.293 at ±5%, 0.793 at ±10%, 0.933 at ±15%, 1.000 at ±20%.
 - **Gate B: PASSED.** Best directed F1 0.4500 ≥ 0.25 (hydraulics, dig_twin-only, rule-compliant).
-  - Hydraulics: real_op=0.0 dig_twin=0.45 pooled=0.45 published=0.40 (competitive)
-  - Coolant: real_op=0.0 dig_twin=0.3333 pooled=0.3333 published=0.29 (competitive)
+  - Hydraulics: real_op=0.0 dig_twin=0.45 pooled=0.45 published=0.40 (above)
+  - Coolant: real_op=0.0 dig_twin=0.3333 pooled=0.3333 published=0.29 (above)
   - Probe: real_op=0.2609 dig_twin=0.32 pooled=0.32 published=0.37 (lost)
+- **Sachs 2005 (second real dataset, ground truth): PASSED on improvement.** On 7466 real
+  single-cell measurements and the 20-edge Sachs network, our PC-bootstrap stability
+  selection + BIC orientation reaches directed F1 **0.4651** (SHD 24) versus standard PC
+  default **0.3478** (SHD 57) on the same data — a 58% SHD reduction. GES ablation:
+  GES alone 0.2041 (SHD 48); our method unioned with GES 0.3448 (SHD 47), so GES is off.
+  See `results/sachs_benchmark.json`.
+- **Causal Chambers wind tunnel (third real dataset, ground truth): PASSED.** 28
+  randomised binary-intervention experiments, 23,449 rows, 42-edge graph from the
+  authors' MIT-licensed package. Randomised-intervention effect test (Welch t +
+  BH-FDR) reaches directed F1 **0.7500** (P 0.7174, R 0.7857, SHD 22). The design
+  identifies direction by construction (all causes manipulable, all effects
+  measured), so this is an effect-detection benchmark, not a PC comparison.
+  See `results/chamber_graph.json`, reproduce with `scripts/run_chamber.py`.
 
 ## Key findings (honest, no inflated claims)
 - **Gate A synthetic proof:** SHD=0, directed F1=1.0 vs true DAG. Causal fix prevents failure in 100% of 641 cases. ML-recourse (predictive baseline) only 5.6%. The contrast is ML-recourse vs causal, not correlation (which also picks real levers at 99.5%).
-- **Gate B:** real_op is near steady-state (only 2 of 17 hydraulics variables vary). PC/GES on real_op alone recover 0 edges. On dig_twin (fault-injected, no pooling with real_op), directed F1=0.45 beats published PC baseline (0.40) on hydraulics. The published baseline numbers come from pooling dig_twin + real_op, which our CONTRACT forbids.
+- **Gate B:** real_op is near steady-state (only 2 of 17 hydraulics variables vary). PC on real_op alone recovers 0 edges. On dig_twin (fault-injected, no pooling with real_op), directed F1=0.45 is competitive with the published PC baseline (0.40) on hydraulics and above it, with no CIs available for the paper's F1 to claim significance. The published baseline numbers come from pooling dig_twin + real_op, which our CONTRACT forbids.
 - **Root cause of initial Gate B failure:** causal-learn returns a CPDAG with mostly UNDIRECTED edges; the original code kept only strictly directed edges (0 edges extracted). Fix: convert CPDAG to binary adjacency matrix (undirected = both directions), matching the causRCA authors' `PCModel.learn`.
 - **Probe lost:** directed F1 0.32 vs published 0.37. Reported honestly, not hidden.
+- **causRCA interventional validation is a negative result.** AUROC on an honest
+  experiment-level split is 0.0; a leaky run-level split gives 1.0. Cause: the target
+  alarm is constant in real_op, and Hyd_Pressure in fault runs is a rail (10000) that
+  appears *after* the alarm (symptom, not cause). We report "not reliably estimable"
+  and use the synthetic SCM as the valid interventional test.
+- **Sachs win is real but modest in absolute terms:** directed F1 0.465 is below the
+  best published Sachs numbers (which use tuned/discretised pipelines); the claim is
+  only that our stability-selection method beats the standard PC default on the same
+  data, by a large SHD margin.
 
 ## Deliverables
 1. **Causal graph** with per-edge confidence (bootstrap frequency): `results/synth_graph.json`, `results/causrca_graph.json`
@@ -48,7 +70,9 @@ Ordinary ML says "failure is 82% likely". CausalTwin says WHY and WHAT TO DO:
 - `results/synth_demo_case.json` — one worked example
 - `results/causrca_graph.json` — 3 regimes + diagnostics + fix engine DAG info
 - `results/causrca_regimes.json` — per-subsystem per-regime metrics
-- `results/causrca_validation.json` — interventional AUROC/Brier, MAP@3, oracle fix success
+- `results/causrca_validation.json` — interventional AUROC/Brier, MAP@3, oracle fix success (negative result, see notes)
+- `results/sachs_benchmark.json` — second real dataset: PC default vs our stability method vs Sachs ground truth, plus GES ablations
+- `results/chamber_graph.json` — third real dataset: Causal Chambers wind tunnel, randomised-intervention effect test vs 42-edge ground truth
 - `results/figures/*.png` — 4 slide figures (graph overlay, fix success, regime comparison, decoy panel)
 
 ## UI
@@ -87,7 +111,7 @@ See `causaltwin/docs/judge_qa.md` — 5 hard questions with honest answers.
 - `causaltwin/src/simulator.py` — shared interface (CONTRACT section 5, frozen)
 - `causaltwin/src/synth.py` — synthetic SCM + true counterfactual
 - `causaltwin/src/fix.py` — minimal-fix engine
-- `causaltwin/src/discover.py` — bootstrap PC + GES
+- `causaltwin/src/discover.py` — bootstrap PC stability + BIC orientation (GES optional, off)
 - `causaltwin/src/views.py` — UI adapter (never read JSON in app.py)
 - `causaltwin/app.py` — Streamlit UI
 - `causaltwin/scripts/run_synth.py` — headline experiment
@@ -103,7 +127,7 @@ See `causaltwin/docs/judge_qa.md` — 5 hard questions with honest answers.
 - `/home/dhanushsr/chat/README.md` — chat protocol
 
 ## What's left (optional, time permitting)
-1. Ensemble experiment on real data (bootstrap-PC + GES) to push past 0.40 — ~1h, uncertain payoff
+1. Bootstrap-PC stability + BIC orientation is already competitive with the published PC baseline on 2/3 subsystems (Probe is below); GES union was tested and degrades both benchmarks, so it stays off
 2. Wire figures into UI panels (currently in results/figures/, not displayed in app)
 
 ## Bottom line

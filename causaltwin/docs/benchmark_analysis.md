@@ -86,12 +86,13 @@ fetched from their repo's `eval/cd/results/evaluation_results.csv`):
 
 | Subsystem | published `pc_default` | ours (ii) fault-injected only | outcome |
 |---|---|---|---|
-| Hydraulics | F1 **0.4000** (nnz 22, P 0.3636, R 0.4444) | F1 **0.4500** (nnz 22, P 0.4091, R 0.5000) | we beat it, with the **same number of edges** |
-| Coolant | F1 **0.2927** (nnz 30, P 0.2000, R 0.5455) | F1 **0.3333** (nnz 32, P 0.2188, R 0.7000) | we beat it |
+| Hydraulics | F1 **0.4000** (nnz 22, P 0.3636, R 0.4444) | F1 **0.4500** (nnz 22, P 0.4091, R 0.5000) | competitive with / above it, **same number of edges** |
+| Coolant | F1 **0.2927** (nnz 30, P 0.2000, R 0.5455) | F1 **0.3333** (nnz 32, P 0.2188, R 0.7000) | competitive with / above it |
 | Probe | F1 **0.3704** (nnz 12, P 0.4167, R 0.3333) | F1 **0.3200** (nnz 10, P 0.4000, R 0.2667) | we are below |
 
-Two of three, on the same metric, without pooling observational and
-fault-injected data.
+Competitive on two of three, on the same metric, without pooling observational
+and fault-injected data. The paper reports point F1s without confidence
+intervals, so we say "competitive with / above", not "significantly better".
 
 ---
 

@@ -1,0 +1,467 @@
+{
+  "subsystem": "hydraulics",
+  "seed": 0,
+  "validation_status": "not_reliably_estimable",
+  "interventional_auroc": 0.0,
+  "auroc_ci": [
+    0.0,
+    0.0
+  ],
+  "brier": 0.5049421581845818,
+  "n_fault_runs": 18,
+  "n_train_runs": 23,
+  "n_test_runs": 18,
+  "map_at_3": 1.0,
+  "target_alarm": "Hyd_A_700202",
+  "mapping": [
+    {
+      "run": "faultDataset_hydraulics_exp9_run_1.csv",
+      "manipulated": [
+        "Hyd_Pressure"
+      ],
+      "interventions": {
+        "Hyd_Pressure": 10000.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.05142491779320424
+    },
+    {
+      "run": "faultDataset_hydraulics_exp9_run_2.csv",
+      "manipulated": [
+        "Hyd_Pressure"
+      ],
+      "interventions": {
+        "Hyd_Pressure": 10000.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.05142491779320424
+    },
+    {
+      "run": "faultDataset_hydraulics_exp9_run_3.csv",
+      "manipulated": [
+        "Hyd_Pressure"
+      ],
+      "interventions": {
+        "Hyd_Pressure": 10000.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.05142491779320424
+    },
+    {
+      "run": "faultDataset_hydraulics_exp9_run_4.csv",
+      "manipulated": [
+        "Hyd_Pressure"
+      ],
+      "interventions": {
+        "Hyd_Pressure": 10000.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.05142491779320424
+    },
+    {
+      "run": "faultDataset_hydraulics_exp9_run_5.csv",
+      "manipulated": [
+        "Hyd_Pressure"
+      ],
+      "interventions": {
+        "Hyd_Pressure": 10000.0
+      },
+      "alarm_fired": 1,
+      "p_pred": 0.05142491779320424
+    },
+    {
+      "run": "faultDataset_hydraulics_exp10_run_1.csv",
+      "manipulated": [
+        "Hyd_Temp_lt_70",
+        "Hyd_Temp_lt_80"
+      ],
+      "interventions": {
+        "Hyd_Temp_lt_70": 1.0,
+        "Hyd_Temp_lt_80": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.10666066606660668
+    },
+    {
+      "run": "faultDataset_hydraulics_exp10_run_2.csv",
+      "manipulated": [
+        "Hyd_Temp_lt_70",
+        "Hyd_Temp_lt_80"
+      ],
+      "interventions": {
+        "Hyd_Temp_lt_70": 1.0,
+        "Hyd_Temp_lt_80": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.10666066606660668
+    },
+    {
+      "run": "faultDataset_hydraulics_exp10_run_3.csv",
+      "manipulated": [
+        "Hyd_Temp_lt_70",
+        "Hyd_Temp_lt_80"
+      ],
+      "interventions": {
+        "Hyd_Temp_lt_70": 1.0,
+        "Hyd_Temp_lt_80": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.10666066606660668
+    },
+    {
+      "run": "faultDataset_hydraulics_exp10_run_4.csv",
+      "manipulated": [
+        "Hyd_Temp_lt_70",
+        "Hyd_Temp_lt_80"
+      ],
+      "interventions": {
+        "Hyd_Temp_lt_70": 1.0,
+        "Hyd_Temp_lt_80": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.10666066606660668
+    },
+    {
+      "run": "faultDataset_hydraulics_exp10_run_5.csv",
+      "manipulated": [
+        "Hyd_Temp_lt_70",
+        "Hyd_Temp_lt_80"
+      ],
+      "interventions": {
+        "Hyd_Temp_lt_70": 1.0,
+        "Hyd_Temp_lt_80": 1.0
+      },
+      "alarm_fired": 0,
+      "p_pred": 0.10666066606660668
+    }
+  ],
+  "splits": {
+    "experiment_split": {
+      "interventional_auroc": 0.0,
+      "auroc_ci": [
+        0.0,
+        0.0
+      ],
+      "brier": 0.5049421581845818,
+      "n_test_runs": 18,
+      "n_test_fired": 10,
+      "mapping": [
+        {
+          "run": "faultDataset_hydraulics_exp9_run_1.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.05142491779320424
+        },
+        {
+          "run": "faultDataset_hydraulics_exp9_run_2.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.05142491779320424
+        },
+        {
+          "run": "faultDataset_hydraulics_exp9_run_3.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.05142491779320424
+        },
+        {
+          "run": "faultDataset_hydraulics_exp9_run_4.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.05142491779320424
+        },
+        {
+          "run": "faultDataset_hydraulics_exp9_run_5.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.05142491779320424
+        },
+        {
+          "run": "faultDataset_hydraulics_exp10_run_1.csv",
+          "manipulated": [
+            "Hyd_Temp_lt_70",
+            "Hyd_Temp_lt_80"
+          ],
+          "interventions": {
+            "Hyd_Temp_lt_70": 1.0,
+            "Hyd_Temp_lt_80": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10666066606660668
+        },
+        {
+          "run": "faultDataset_hydraulics_exp10_run_2.csv",
+          "manipulated": [
+            "Hyd_Temp_lt_70",
+            "Hyd_Temp_lt_80"
+          ],
+          "interventions": {
+            "Hyd_Temp_lt_70": 1.0,
+            "Hyd_Temp_lt_80": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10666066606660668
+        },
+        {
+          "run": "faultDataset_hydraulics_exp10_run_3.csv",
+          "manipulated": [
+            "Hyd_Temp_lt_70",
+            "Hyd_Temp_lt_80"
+          ],
+          "interventions": {
+            "Hyd_Temp_lt_70": 1.0,
+            "Hyd_Temp_lt_80": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10666066606660668
+        },
+        {
+          "run": "faultDataset_hydraulics_exp10_run_4.csv",
+          "manipulated": [
+            "Hyd_Temp_lt_70",
+            "Hyd_Temp_lt_80"
+          ],
+          "interventions": {
+            "Hyd_Temp_lt_70": 1.0,
+            "Hyd_Temp_lt_80": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10666066606660668
+        },
+        {
+          "run": "faultDataset_hydraulics_exp10_run_5.csv",
+          "manipulated": [
+            "Hyd_Temp_lt_70",
+            "Hyd_Temp_lt_80"
+          ],
+          "interventions": {
+            "Hyd_Temp_lt_70": 1.0,
+            "Hyd_Temp_lt_80": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10666066606660668
+        }
+      ],
+      "n_train_runs": 23,
+      "train_experiments": [
+        "exp_12",
+        "exp_13",
+        "exp_14",
+        "exp_15",
+        "exp_18"
+      ],
+      "test_experiments": [
+        "exp_10",
+        "exp_20",
+        "exp_8",
+        "exp_9"
+      ]
+    },
+    "run_split": {
+      "interventional_auroc": 1.0,
+      "auroc_ci": [
+        1.0,
+        1.0
+      ],
+      "brier": 0.27106888906063625,
+      "n_test_runs": 13,
+      "n_test_fired": 6,
+      "mapping": [
+        {
+          "run": "faultDataset_hydraulics_exp8_run_3.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.24176646706586824
+        },
+        {
+          "run": "faultDataset_hydraulics_exp15_run_3.csv",
+          "manipulated": [
+            "Hyd_Temp_lt_70",
+            "Hyd_Temp_lt_80",
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Temp_lt_70": 1.0,
+            "Hyd_Temp_lt_80": 1.0,
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.24176646706586824
+        },
+        {
+          "run": "faultDataset_hydraulics_exp8_run_5.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.24176646706586824
+        },
+        {
+          "run": "faultDataset_hydraulics_exp8_run_1.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.24176646706586824
+        },
+        {
+          "run": "faultDataset_hydraulics_exp14_run_2.csv",
+          "manipulated": [
+            "Hyd_Level_Ok",
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Level_Ok": 1.0,
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.24176646706586824
+        },
+        {
+          "run": "faultDataset_hydraulics_exp9_run_2.csv",
+          "manipulated": [
+            "Hyd_Pressure"
+          ],
+          "interventions": {
+            "Hyd_Pressure": 10000.0
+          },
+          "alarm_fired": 1,
+          "p_pred": 0.24176646706586824
+        },
+        {
+          "run": "faultDataset_hydraulics_exp18_run_5.csv",
+          "manipulated": [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          "interventions": {
+            "Hyd_Level_Ok": 1.0,
+            "Hyd_Pump_Ok": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10308596620132254
+        },
+        {
+          "run": "faultDataset_hydraulics_exp18_run_4.csv",
+          "manipulated": [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          "interventions": {
+            "Hyd_Level_Ok": 1.0,
+            "Hyd_Pump_Ok": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10308596620132254
+        },
+        {
+          "run": "faultDataset_hydraulics_exp18_run_1.csv",
+          "manipulated": [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          "interventions": {
+            "Hyd_Level_Ok": 1.0,
+            "Hyd_Pump_Ok": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10308596620132254
+        },
+        {
+          "run": "faultDataset_hydraulics_exp12_run_5.csv",
+          "manipulated": [
+            "Hyd_Level_Ok"
+          ],
+          "interventions": {
+            "Hyd_Level_Ok": 1.0
+          },
+          "alarm_fired": 0,
+          "p_pred": 0.10308596620132254
+        }
+      ],
+      "n_train_runs": 28
+    }
+  },
+  "fix_agreement": NaN,
+  "min_agreement": 0.8,
+  "best_fix": null,
+  "p_before": NaN,
+  "threshold": 0.05,
+  "windowed_rediscovery": {
+    "note": "windowed re-discovery: normal real_op window vs dig_twin fault window, edge-frequency deltas",
+    "n_normal": 25622,
+    "n_fault": 255,
+    "edge_deltas": [
+      {
+        "edge": [
+          "Hyd_A_700203",
+          "Hyd_Temp_lt_70"
+        ],
+        "delta": 1.0,
+        "normal_freq": 0.0,
+        "fault_freq": 1.0
+      },
+      {
+        "edge": [
+          "Hyd_A_700204",
+          "Hyd_IsEnabled"
+        ],
+        "delta": 0.8,
+        "normal_freq": 0.0,
+        "fault_freq": 0.8
+      },
+      {
+        "edge": [
+          "Hyd_A_700203",
+          "Hyd_A_700204"
+        ],
+        "delta": 0.4,
+        "normal_freq": 0.0,
+        "fault_freq": 0.4
+      }
+    ]
+  },
+  "notes": [
+    "headline split = unseen experiments; run_split is leaky (same experiment in train and test)",
+    "SYNTHETIC SCM is the valid interventional test (ground-truth counterfactuals); causRCA fault data is confounded",
+    "real_op is near steady-state: Hyd_Pressure and the target alarm are constant, so P(alarm) is not estimable there",
+    "dig_twin fault injection sets Hyd_Pressure to a rail (10000) only AFTER/around the alarm, so pressure is a symptom, not a manipulable cause",
+    "therefore interventional AUROC on causRCA is reported as a negative/diagnostic result, not a win"
+  ]
+}

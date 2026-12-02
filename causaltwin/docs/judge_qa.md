@@ -2,7 +2,7 @@
 
 **Q1: How do you know CausalTwin isn't just fitting correlations?**
 
-A: Structure comes from data + explicit constraints (PC/GES with tier/background knowledge), never from variable names or an LLM. The proof is the synthetic experiment: we apply each recommended fix to the **true pump SCM with the same exogenous noise** as the original failure. Causal fix prevents failure in 100% of cases; a pure ML-recourse model (which sees all variables and picks the best *predictive* lever) prevents it in only 5.6%. If it were just correlation, the ML-recourse model would do at least as well.
+A: Structure comes from data + explicit constraints (PC with bootstrap stability, BIC orientation and tier/background knowledge), never from variable names or an LLM. The proof is the synthetic experiment: we apply each recommended fix to the **true pump SCM with the same exogenous noise** as the original failure. Causal fix prevents failure in 100% of cases; a pure ML-recourse model (which sees all variables and picks the best *predictive* lever) prevents it in only 5.6%. If it were just correlation, the ML-recourse model would do at least as well.
 
 **Q2: What if PC gets an edge wrong?**
 
@@ -22,4 +22,14 @@ A: RL needs a reward signal and many environment interactions we don't have (we 
 
 **Q6 (bonus): How did GATE B perform on real causRCA data?**
 
-A: **GATE B PASSED** (best directed F1 = **0.4500** on Hydraulics, threshold 0.25), beating the published PC baseline on 2 of 3 subsystems (Hydraulics 0.4500 vs 0.40; Coolant 0.3333 vs 0.29; Probe 0.3200 vs 0.37) without pooling observational and fault data (regime ii). On observational-only `real_op` data (regime i), directed F1 is 0.0000 on Hydraulics/Coolant and 0.2609 on Probe because `real_op` is near steady-state (15 of 17 hydraulics variables never vary, and alarms never fire). We keep regime (i) visible as an honest known limit of normal-production OPC UA data.
+A: **GATE B PASSED** (best directed F1 = **0.4500** on Hydraulics, threshold 0.25), competitive with the published PC baseline on 2 of 3 subsystems and above it on those two (Hydraulics 0.4500 vs 0.40; Coolant 0.3333 vs 0.29; Probe 0.3200 vs 0.37 is below) without pooling observational and fault data (regime ii). The paper gives point F1s without confidence intervals, so we do not claim statistical significance. On observational-only `real_op` data (regime i), directed F1 is 0.0000 on Hydraulics/Coolant and 0.2609 on Probe because `real_op` is near steady-state (15 of 17 hydraulics variables never vary, and alarms never fire). We keep regime (i) visible as an honest known limit of normal-production OPC UA data.
+
+**Q7: Does this work on any real dataset other than causRCA?**
+
+A: Yes — Sachs et al. 2005 (11 phosphoproteins, 7466 real single-cell measurements, 20-edge ground-truth signalling network). On the same data our PC-bootstrap stability selection + BIC orientation reaches directed F1 **0.4651** (SHD 24) versus standard PC default **0.3478** (SHD 57): a 58% SHD reduction. GES is not part of the headline method; with a working GES it added spurious edges (GES alone 0.2041/SHD 48, our method + GES 0.3448/SHD 47), so it is off and reported as an ablation. This is a real improvement over the standard baseline, not a world record — published tuned Sachs pipelines do better in absolute terms. See `results/sachs_benchmark.json`, reproducible with `scripts/run_sachs.py`.
+
+We also test on the Causal Chambers wind tunnel (Gamella et al., Nature Machine Intelligence 2025): 28 randomised binary-intervention experiments, 23,449 rows, and a 42-edge ground-truth graph taken from the authors' MIT-licensed package. Our randomised-intervention effect test (Welch t with BH-FDR) recovers directed F1 **0.7500** (P 0.7174, R 0.7857, SHD 22). Caveat: the dataset's design randomises only manipulable variables and the true graph is source-sink shaped, so direction is identifiable by construction; this measures effect detection on real interventional data, not PC-style orientation from observational data. Reproduce with `scripts/run_chamber.py`; numbers in `results/chamber_graph.json`.
+
+**Q8: What is your interventional AUROC on causRCA?**
+
+A: **Not reliably estimable — we report it as a negative result.** The target alarm is constant in `real_op`, and in fault runs `Hyd_Pressure` is a rail (10000) that appears *after* the alarm, so pressure is a symptom, not a manipulable cause. An honest experiment-level split gives AUROC 0.0; a leaky run-level split gives 1.0 because the same experiment appears in train and test. We show both, label the run-level number as leaky, and treat the synthetic SCM (ground-truth counterfactuals) as the valid interventional test.

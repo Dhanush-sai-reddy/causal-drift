@@ -1,0 +1,3 @@
+Expert Knowledge:
+Required Edges: {('pkc', 'mek'), ('pka', 'mek'), ('pkc', 'jnk'), ('plc', 'pkc'), ('pka', 'jnk'), ('pip2', 'pkc'), ('erk', 'akt'), ('plc', 'pip2'), ('pkc', 'p38'), ('pkc', 'raf'), ('pka', 'p38'), ('pip3', 'pip2'), ('pka', 'raf'), ('raf', 'mek'), ('pkc', 'pka'), ('mek', 'erk'), ('pip3', 'plc'), ('pip3', 'akt'), ('pka', 'akt'), ('pka', 'erk')}
+Temporal Order: [[], [], []]

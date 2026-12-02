@@ -6,7 +6,7 @@ Honest limitations of the approach (read aloud to judges; do not overclaim).
 
 2. **No hidden confounders in the synthetic machine.** The fix engine's identifiability badge uses the backdoor criterion on the *learned* graph. If an unmeasured confounder affects both a lever and failure, the estimated effect is biased. We state this wherever the badge is shown.
 
-3. **Observational production data alone is insufficient (regime i), while fault-injected data recovers the graph (regime ii).** Across all 170 `real_op` recordings, only 2 of 17 hydraulics variables ever vary (`Hyd_IsEnabled`, `Hyd_Valve_P_Up`); `Hyd_Pressure` and all alarm nodes are constant, so CI tests on `real_op` alone have no signal (directed F1 = 0.0000 on Hydraulics/Coolant, 0.2609 on Probe). On `dig_twin` fault-injected data (regime ii, our headline, without pooling `real_op` + `dig_twin`), directed F1 reaches **0.4500** on Hydraulics and **0.3333** on Coolant, beating the published PC baselines (0.40 and 0.29):
+3. **Observational production data alone is insufficient (regime i), while fault-injected data recovers the graph (regime ii).** Across all 170 `real_op` recordings, only 2 of 17 hydraulics variables ever vary (`Hyd_IsEnabled`, `Hyd_Valve_P_Up`); `Hyd_Pressure` and all alarm nodes are constant, so CI tests on `real_op` alone have no signal (directed F1 = 0.0000 on Hydraulics/Coolant, 0.2609 on Probe). On `dig_twin` fault-injected data (regime ii, our headline, without pooling `real_op` + `dig_twin`), directed F1 reaches **0.4500** on Hydraulics and **0.3333** on Coolant, competitive with the published PC baselines (0.40 and 0.29) and above them on these two subsystems (Probe is below at 0.3200 vs 0.3704):
 
    | Subsystem | (i) `real_op` only | (ii) `dig_twin` only (headline) | (iii) pooled (paper protocol) | Published PC (from paper) |
    |---|---|---|---|---|
@@ -20,6 +20,16 @@ Honest limitations of the approach (read aloud to judges; do not overclaim).
 
 6. **Cost model is an operator-defined assumption.** `cost = c_i * |delta_i| / range_i` with `c_i = 1` by default. This is labelled as an assumption wherever shown.
 
-7. **Published baselines unverified.** The causRCA paper's PC baselines (Coolant F1 0.29 / SHD 14, etc.) are labelled "from the paper, not verified by us" until someone checks the PDF.
+7. **Published baselines are the authors' own CSV, not a PDF transcription.** `results/published_baselines.json` is pulled from the causRCA repo's `eval/cd/results/evaluation_results.csv` (Coolant PC F1 0.2927 / SHD 14, Hydraulics 0.40, Probe 0.3704, all untuned defaults). We re-implemented their metric with the authors' `castle` library and confirmed our `directed_f1` matches it to the last decimal (max abs diff 0.0000); our `adjacency_f1` does NOT (max abs diff 0.2052), so adjacency is never used as the headline.
 
-8. **Mock data in UI.** If results/*.json is missing, the app falls back to results/mock/*.json with a visible MOCK DATA banner. Regenerate with scripts/run_all.sh.
+8. **Interventional validation on causRCA is a negative result.** P(alarm | do(cause)) is not reliably estimable on this dataset: the target alarm is constant in `real_op`, and in `dig_twin` fault runs `Hyd_Pressure` sits at a rail (10000) that appears *after* the alarm fires, so pressure is a symptom, not a manipulable cause. Under an honest experiment-level split the AUROC is 0.0; a run-level split gives 1.0 only because the same experiment leaks into train and test. We report both and treat the synthetic SCM (ground-truth counterfactuals) as the valid interventional test.
+
+9. **Mock data in UI.** If results/*.json is missing, the app falls back to results/mock/*.json with a visible MOCK DATA banner. Regenerate with scripts/run_all.sh.
+
+10. **GES is off, and that is a measured choice.** causal-learn's GES returns a CPDAG and, once wired correctly, added spurious edges on both benchmarks: synthetic SHD went 0 -> 4, Sachs directed F1 0.4651 -> 0.3448 (SHD 24 -> 47). GES-only scored 0.2041 on Sachs. It remains available as `use_ges=True` and is reported as an ablation, not part of the headline method.
+
+11. **Sachs 2005 pools all 7466 rows including intervention conditions.** This is the standard benchmark protocol, but it means the learned graph is not purely observational. It is stated in `results/sachs_benchmark.json`; the claim is only that our method beats the standard PC default on the same data, not that it beats tuned published Sachs pipelines (which do better in absolute terms).
+
+12. **Tübingen cause-effect pairs were downloaded but are not used.** With only two variables, PC has no v-structure to orient, so the pair dataset cannot test our structure learner. Kept out of the results rather than reported as a meaningless number.
+
+13. **Causal Chambers F1 0.7500 is an effect-detection number, not an orientation benchmark.** The wind-tunnel design randomises only manipulable variables and its ground-truth graph is source-sink shaped (every cause is manipulable, every effect is measured), so the randomised contrast identifies direct edges by construction and orientation accuracy is trivially 1.0. It is the right test for our effect engine on real interventional data, but it is not comparable to PC-on-observational-data F1s and is never presented as one.

@@ -29,7 +29,7 @@ from . import model as model_mod
 from .oracle import expert_dag
 from .simulator import CausalSimulator
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]  # causaltwin/ (results live here)
 DATA = load.data_dir()
 RESULTS = ROOT / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
@@ -78,72 +78,41 @@ def _train_sim(subsystem: str, seed: int):
 
 
 # ---------------------------------------------------------------- B6(a)
-def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> dict:
-    """Interventional validation on dig_twin fault runs.
+def _fit_and_eval(
+    *,
+    train_runs,
+    test_runs,
+    fallback_frame,
+    labels,
+    target,
+    alarm_nodes,
+    subsystem,
+    run_to_manip,
+    seed,
+):
+    """Fit a BN on train dig_twin runs, evaluate P(target) on test runs.
 
-    Split fault runs 70/30 by run id (seed 0): train the BN on train runs,
-    evaluate AUROC/Brier on held-out test runs only. This avoids circular
-    evaluation where the same fault runs are used for both learning and
-    testing.
-
-    NOTE: The BN structure comes from the expert DAG (ground truth), not
-    from learning. CPTs are fit from real_op data. Training on dig_twin
-    runs means fitting CPTs on fault-injected data, which reflects how
-    often faults were injected, not machine reliability. Results are
-    indicative, not proof.
+    Interventions = the experimenter's manipulated variables only. The alarm /
+    effect node is never intervened on (doing so would predict the target from
+    itself, which is what produced the earlier p=0.0 for every fired run).
     """
-    labels = load.subsystem_nodes(subsystem)
-    real_dfs = load.load_subsystem_real_op(subsystem, thin=4)
-    aligned = [d.reindex(columns=labels).fillna(0.0) for d in real_dfs.values()]
-    train = pd.concat(aligned, ignore_index=True)
-
-    alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
-    target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
-
-    all_runs = sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv"))
-    fired_runs = []
-    nonfired_runs = []
-    for run_csv in all_runs:
-        run_df = pd.read_csv(run_csv)
-        sub = run_df[run_df["node"] == target]
-        fired = (
-            not sub.empty
-            and (sub["value"].astype(str).str.lower() == "true").any()
-        )
-        if fired:
-            fired_runs.append(run_csv)
-        else:
-            nonfired_runs.append(run_csv)
-
-    rng = np.random.default_rng(seed)
-    perm_fired = rng.permutation(len(fired_runs))
-    perm_nonfired = rng.permutation(len(nonfired_runs))
-    n_train_fired = max(1, int(0.7 * len(fired_runs)))
-    n_train_nonfired = max(1, int(0.7 * len(nonfired_runs)))
-    train_runs = [
-        fired_runs[i] for i in perm_fired[:n_train_fired]
-    ] + [
-        nonfired_runs[i] for i in perm_nonfired[:n_train_nonfired]
-    ]
-    test_runs = [fired_runs[i] for i in perm_fired[n_train_fired:]] + [
-        nonfired_runs[i] for i in perm_nonfired[n_train_nonfired:]
-    ]
-
     train_frames = []
     for run_csv in train_runs:
         df = load.load_recording(run_csv, subsystem_nodes=labels)
-        if df.empty:
-            continue
-        train_frames.append(df)
-    train_dig = pd.concat(train_frames, ignore_index=True) if train_frames else pd.DataFrame(columns=labels)
+        if not df.empty:
+            train_frames.append(df.reindex(columns=labels).fillna(0.0))
+    train_dig = (
+        pd.concat(train_frames, ignore_index=True)
+        if train_frames
+        else pd.DataFrame(columns=labels)
+    )
 
     sim = model_mod.DiscreteBNSimulator(target=target, seed=seed)
     sim.controllable = set(labels)
-    if not train_dig.empty:
-        sim.fit(train_dig, expert_dag(subsystem))
-    else:
-        sim.fit(train, expert_dag(subsystem))
+    sim.fit(train_dig if not train_dig.empty else fallback_frame,
+            expert_dag(subsystem))
 
+    alarm_set = set(alarm_nodes)
     predicted: list[float] = []
     actual: list[int] = []
     mapping: list[dict] = []
@@ -156,72 +125,199 @@ def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> d
         for mv in labels:
             if mv in run_df.columns:
                 vals = run_df[mv].dropna()
-                if vals.empty:
-                    continue
-                run_vals[mv] = float(vals.iloc[-1])
+                if not vals.empty:
+                    run_vals[mv] = float(vals.iloc[-1])
         if not run_vals:
             continue
+
         run_df_raw = pd.read_csv(run_csv)
         fired_sub = run_df_raw[run_df_raw["node"] == target]
         fired = int(
             not fired_sub.empty
             and (fired_sub["value"].astype(str).str.lower() == "true").any()
         )
+
+        manip = run_to_manip.get(run_csv.resolve(), [])
+        interventions = {
+            mv: run_vals[mv]
+            for mv in manip
+            if mv in run_vals and mv not in alarm_set and mv != target
+        }
+        if not interventions:
+            interventions = {
+                k: v for k, v in run_vals.items()
+                if k not in alarm_set and k != target
+            }
         try:
-            p = sim.p_fail(interventions=run_vals, evidence=None)
+            p = sim.p_fail(interventions=interventions, evidence=None)
         except Exception:
             p = float("nan")
+
         predicted.append(p)
         actual.append(fired)
         mapping.append(
-            {"run": run_csv.name, "interventions": run_vals,
-             "alarm_fired": fired, "p_pred": p}
+            {
+                "run": run_csv.name,
+                "manipulated": manip,
+                "interventions": interventions,
+                "alarm_fired": fired,
+                "p_pred": p,
+            }
         )
 
-    predicted = np.asarray(predicted, dtype=float)
-    actual = np.asarray(actual, dtype=int)
+    pred = np.asarray(predicted, dtype=float)
+    act = np.asarray(actual, dtype=int)
     auroc = float("nan")
-    if len(actual) > 0 and len(set(actual.tolist())) > 1:
+    if len(act) > 0 and len(set(act.tolist())) > 1:
         try:
-            auroc = float(roc_auc_score(actual, predicted))
+            auroc = float(roc_auc_score(act, pred))
         except Exception:
             auroc = float("nan")
     brier = float("nan")
-    if len(actual) > 0:
+    if len(act) > 0:
         try:
-            brier = float(brier_score_loss(actual, np.nan_to_num(predicted, nan=0.5)))
+            brier = float(brier_score_loss(act, np.nan_to_num(pred, nan=0.5)))
         except Exception:
             brier = float("nan")
 
-    auroc_ci = (float("nan"), float("nan"))
-    if len(actual) > 0 and len(set(actual.tolist())) > 1:
+    auroc_ci = [float("nan"), float("nan")]
+    if len(act) > 0 and len(set(act.tolist())) > 1:
         rng = np.random.default_rng(seed)
-        boot_aurocs = []
+        boot = []
         for _ in range(2000):
-            idx = rng.integers(0, len(actual), len(actual))
-            if len(set(actual[idx].tolist())) > 1:
+            idx = rng.integers(0, len(act), len(act))
+            if len(set(act[idx].tolist())) > 1:
                 try:
-                    boot_aurocs.append(float(roc_auc_score(actual[idx], predicted[idx])))
+                    boot.append(float(roc_auc_score(act[idx], pred[idx])))
                 except Exception:
                     pass
-        if boot_aurocs:
-            auroc_ci = (float(np.quantile(boot_aurocs, 0.025)),
-                        float(np.quantile(boot_aurocs, 0.975)))
+        if boot:
+            auroc_ci = [float(np.quantile(boot, 0.025)),
+                        float(np.quantile(boot, 0.975))]
 
     return {
         "interventional_auroc": auroc,
-        "auroc_ci": list(auroc_ci),
+        "auroc_ci": auroc_ci,
         "brier": brier,
-        "n_fault_runs": int(len(actual)),
-        "n_train_runs": int(len(train_runs)),
-        "n_test_runs": int(len(test_runs)),
-        "target_alarm": target,
+        "n_test_runs": int(len(act)),
+        "n_test_fired": int(act.sum()) if len(act) else 0,
         "mapping": mapping[:10],
+    }
+
+
+def interventional_validation(subsystem: str = "hydraulics", seed: int = 0) -> dict:
+    """Interventional validation on dig_twin fault runs.
+
+    Two held-out splits, both reported:
+
+    * run_split       - 70/30 by run id, stratified on whether the target alarm
+                        fires. Optimistic: the same experiment can appear in both
+                        halves, so the model may have seen that experiment's CPTs.
+    * experiment_split- 70/30 by experiment id, stratified the same way. Test
+                        experiments are entirely unseen. This is the honest
+                        headline number.
+
+    Structure = expert DAG (ground truth). CPTs fit on train dig_twin runs.
+    Interventions are the experimenter's manipulated variables, never the alarm.
+    """
+    labels = load.subsystem_nodes(subsystem)
+    real_dfs = load.load_subsystem_real_op(subsystem, thin=4)
+    aligned = [d.reindex(columns=labels).fillna(0.0) for d in real_dfs.values()]
+    fallback = pd.concat(aligned, ignore_index=True)
+
+    alarm_nodes = [l for l in labels if l.startswith("Hyd_A_") or l.startswith("CLF_")]
+    target = alarm_nodes[0] if alarm_nodes else list(labels)[-1]
+
+    all_runs = sorted((DATA / "dig_twin" / f"exp_{subsystem}").rglob("faultDataset_*.csv"))
+
+    # Which variables the experimenter injected, and which experiment each run
+    # belongs to. Alarm/effect nodes are never used as interventions.
+    run_to_manip: dict[Path, list[str]] = {}
+    run_to_exp: dict[Path, str] = {}
+    for meta in fault_metadata(subsystem):
+        for run_path in meta["runs"]:
+            rp = Path(run_path).resolve()
+            run_to_manip[rp] = list(meta.get("manipulatedVars") or [])
+            run_to_exp[rp] = str(meta.get("exp_id"))
+
+    fired_by_run: dict[Path, bool] = {}
+    for run_csv in all_runs:
+        raw = pd.read_csv(run_csv)
+        sub = raw[raw["node"] == target]
+        fired_by_run[run_csv.resolve()] = bool(
+            not sub.empty
+            and (sub["value"].astype(str).str.lower() == "true").any()
+        )
+
+    rng = np.random.default_rng(seed)
+
+    # ---- split 1: by run, stratified on fired ----
+    fired_runs = [r for r in all_runs if fired_by_run[r.resolve()]]
+    nonfired_runs = [r for r in all_runs if not fired_by_run[r.resolve()]]
+    pf = rng.permutation(len(fired_runs))
+    pn = rng.permutation(len(nonfired_runs))
+    ntf = max(1, int(0.7 * len(fired_runs)))
+    ntn = max(1, int(0.7 * len(nonfired_runs)))
+    run_train = [fired_runs[i] for i in pf[:ntf]] + [
+        nonfired_runs[i] for i in pn[:ntn]
+    ]
+    run_test = [fired_runs[i] for i in pf[ntf:]] + [
+        nonfired_runs[i] for i in pn[ntn:]
+    ]
+
+    # ---- split 2: by experiment, stratified on whether the experiment fires ----
+    exp_runs: dict[str, list] = {}
+    exp_fires: dict[str, bool] = {}
+    for r in all_runs:
+        e = run_to_exp.get(r.resolve(), r.parent.name)
+        exp_runs.setdefault(e, []).append(r)
+        exp_fires[e] = exp_fires.get(e, False) or fired_by_run[r.resolve()]
+    fire_exps = sorted(e for e in exp_runs if exp_fires[e])
+    nofire_exps = sorted(e for e in exp_runs if not exp_fires[e])
+    pe = rng.permutation(len(fire_exps))
+    pne = rng.permutation(len(nofire_exps))
+    nfe = max(1, int(0.7 * len(fire_exps)))
+    nne = max(1, int(0.7 * len(nofire_exps)))
+    train_exps = {fire_exps[i] for i in pe[:nfe]} | {
+        nofire_exps[i] for i in pne[:nne]
+    }
+    test_exps = set(exp_runs) - train_exps
+    exp_train = [r for e in train_exps for r in exp_runs[e]]
+    exp_test = [r for e in test_exps for r in exp_runs[e]]
+
+    common = dict(
+        fallback_frame=fallback,
+        labels=labels,
+        target=target,
+        alarm_nodes=alarm_nodes,
+        subsystem=subsystem,
+        run_to_manip=run_to_manip,
+        seed=seed,
+    )
+    run_split = _fit_and_eval(train_runs=run_train, test_runs=run_test, **common)
+    run_split["n_train_runs"] = len(run_train)
+    exp_split = _fit_and_eval(train_runs=exp_train, test_runs=exp_test, **common)
+    exp_split["n_train_runs"] = len(exp_train)
+    exp_split["train_experiments"] = sorted(train_exps)
+    exp_split["test_experiments"] = sorted(test_exps)
+
+    return {
+        # headline = unseen experiments
+        "interventional_auroc": exp_split["interventional_auroc"],
+        "auroc_ci": exp_split["auroc_ci"],
+        "brier": exp_split["brier"],
+        "n_fault_runs": exp_split["n_test_runs"],
+        "n_train_runs": exp_split["n_train_runs"],
+        "n_test_runs": exp_split["n_test_runs"],
+        "target_alarm": target,
+        "mapping": exp_split["mapping"],
+        "splits": {"experiment_split": exp_split, "run_split": run_split},
         "note": (
-            "trained on dig_twin train runs (70%), evaluated on held-out test "
-            "runs (30%). Structure = expert DAG (ground truth); CPTs fit from "
-            "train dig_twin runs. Circularity avoided: no run is used for both "
-            "training and testing."
+            "headline = experiment-level 70/30 split (unseen experiments). "
+            "run_split is also reported but is optimistic because the same "
+            "experiment can appear in train and test. Structure = expert DAG; "
+            "CPTs fit on train dig_twin runs; interventions = manipulated vars, "
+            "never the alarm."
         ),
     }
 
@@ -383,9 +479,18 @@ def run_all(subsystem: str = "hydraulics", seed: int = 0) -> dict:
     map3 = map_at_3(subsystem, seed=seed)
     window = windowed_rediscovery(subsystem, seed=seed)
 
+    splits = inter.get("splits", {})
+    exp_auroc = splits.get("experiment_split", {}).get("interventional_auroc")
+
     payload = {
         "subsystem": subsystem,
         "seed": seed,
+        "validation_status": (
+            "not_reliably_estimable"
+            if exp_auroc is not None and not (exp_auroc == exp_auroc)  # NaN
+            or exp_auroc in (0.0, 0.5, 1.0)
+            else "estimable"
+        ),
         "interventional_auroc": inter["interventional_auroc"],
         "auroc_ci": inter["auroc_ci"],
         "brier": inter["brier"],
@@ -395,6 +500,7 @@ def run_all(subsystem: str = "hydraulics", seed: int = 0) -> dict:
         "map_at_3": map3,
         "target_alarm": inter["target_alarm"],
         "mapping": inter["mapping"][:10],
+        "splits": splits,
         "fix_agreement": fix_ag["agreement"],
         "min_agreement": fix_ag["min_agreement"],
         "best_fix": fix_ag["best_fix"],
@@ -402,8 +508,11 @@ def run_all(subsystem: str = "hydraulics", seed: int = 0) -> dict:
         "threshold": fix_ag["threshold"],
         "windowed_rediscovery": window,
         "notes": [
-            "semi-synthetic: expert graph as ground truth; parents outside subsystem are hidden confounders",
-            "real_op is near steady-state, so learned-graph F1 is limited (see causrca_graph.json)",
+            "headline split = unseen experiments; run_split is leaky (same experiment in train and test)",
+            "SYNTHETIC SCM is the valid interventional test (ground-truth counterfactuals); causRCA fault data is confounded",
+            "real_op is near steady-state: Hyd_Pressure and the target alarm are constant, so P(alarm) is not estimable there",
+            "dig_twin fault injection sets Hyd_Pressure to a rail (10000) only AFTER/around the alarm, so pressure is a symptom, not a manipulable cause",
+            "therefore interventional AUROC on causRCA is reported as a negative/diagnostic result, not a win",
         ],
     }
     out_path = RESULTS / f"causrca_validation.json"

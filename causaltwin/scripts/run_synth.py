@@ -31,6 +31,7 @@ from src import discover, eval as ev, fix as fixmod, simulator, synth  # noqa: E
 SEED = 0
 N_SAMPLES = 10_000
 N_CASES = 1000
+BUDGET_CASES = 150  # budget sweep is the expensive part; subsample and record n_cases
 ALPHA = 0.1
 STABILITY = 0.4
 FAIL_THRESHOLD = 0.05
@@ -270,11 +271,14 @@ def run_headline(
         if (case_id + 1) % 100 == 0:
             print(f"  ... {case_id + 1}/{len(fail_idx)} cases", flush=True)
 
-    summary = {m: ev.success_summary(o, seed=SEED) for m, o in outcomes.items()}
+    summary = {
+        m: {"n_cases": len(o), **ev.success_summary(o, seed=SEED)}
+        for m, o in outcomes.items()
+    }
 
     # --- success vs budget curve for the causal engine
     budget_curve = ev.success_vs_budget(
-        case_list, sim, synth_mod=synth, max_levers=2,
+        case_list[:BUDGET_CASES], sim, synth_mod=synth, max_levers=2,
         budgets=(3, 5, 10, 15, 20, 30), seed=SEED,
     )
 
@@ -359,7 +363,7 @@ def main() -> int:
     )
     print(f"  wrote data/synth.parquet {frame.shape}, failure rate {frame['failure'].mean():.4f}")
 
-    print("  learning structure (PC ensemble + GES)...")
+    print("  learning structure (PC bootstrap stability + BIC orientation)...")
     graph_payload, result, frame = run_graph()
     m = graph_payload["metrics"]
     print(

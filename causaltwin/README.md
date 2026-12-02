@@ -25,7 +25,7 @@ causaltwin/
   src/
     simulator.py          CausalSimulator interface (CONTRACT section 5)
     synth.py              synthetic SCM + true counterfactual
-    discover.py           bootstrap PC + GES, stability selection
+    discover.py           bootstrap PC stability + BIC orientation (GES optional)
     fix.py                minimal-fix engine
     baseline.py           correlation + ML-recourse baselines
     eval.py               graph + fix metrics
@@ -33,19 +33,22 @@ causaltwin/
     model.py              DiscreteBNSimulator + manual do()
     load.py               causRCA loader (long->wide 500ms grid)
     oracle.py             expert-graph simulator (semi-synthetic)
-    discover_real.py      PC/GES for real_op data
+    discover_real.py      PC for real_op data (GES optional)
+    chamber.py            Causal Chambers wind-tunnel loader + effect-test learner
   scripts/
     run_synth.py          Phase 1: synthetic pump headline experiment
     run_regimes.py        Stream B: 3-regime causRCA graph experiment
     finalize_gate_b.py    writes results/causrca_graph.json
+    run_sachs.py          second real dataset (Sachs 2005) benchmark
+    run_chamber.py        third real dataset (Causal Chambers wind tunnel)
     make_figures.py       slide figures
     run_all.sh            regenerate every results JSON
   results/
     synth_graph.json      graph metrics (SHD=0, directed F1=1.0)
-    synth_fix.json        3-method fix comparison + success_vs_budget curve
+    synth_fix.json        5-method fix comparison (causal, correlation, ML-recourse, do-nothing, random lever) + success_vs_budget curve
     synth_demo_case.json  one worked example
     synth_summary.json    headline metrics
-    causrca_graph.json    Gate B results (adjacency F1, comparisons)
+    causrca_graph.json    Gate B results (directed F1, comparisons)
     causrca_regimes.json  per-subsystem per-regime metrics
     causrca_validation.json interventional AUROC/Brier/MAP@3
     figures/*.png         slide figures
@@ -99,21 +102,49 @@ PYTHONWARNINGS=ignore .venv/bin/python -m streamlit run causaltwin/app.py --serv
 
 ## Results JSON contract
 - `results/synth_graph.json` — graph + metrics (SHD=0, directed F1=1.0)
-- `results/synth_fix.json` — 3-method fix comparison + success_vs_budget curve
+- `results/synth_fix.json` — 5-method fix comparison (causal, correlation, ML-recourse, do-nothing, random lever) + success_vs_budget curve
 - `results/synth_demo_case.json` — one worked example
 - `results/synth_summary.json` — headline metrics
 - `results/causrca_graph.json` — Gate B results (3 regimes + published baseline comparison)
 - `results/causrca_regimes.json` — per-subsystem per-regime metrics
-- `results/causrca_validation.json` — interventional AUROC/Brier/MAP@3, fixes
+- `results/causrca_validation.json` — interventional AUROC/Brier/MAP@3, fixes (negative result, see notes)
+- `results/sachs_benchmark.json` — second real dataset (Sachs 2005): PC default vs our stability method vs ground truth, plus GES ablations
+- `results/chamber_graph.json` — third real dataset (Causal Chambers wind tunnel): 42-edge ground truth, randomised-intervention effect test F1 0.7500
 - `results/figures/*.png` — slide figures
 
 ## Gate status
 - **Gate A: PASSED.** Graph SHD=0 / directed F1=1.0. Causal fix success 1.000
-  [1.000, 1.000] vs correlation 0.995 / ml_recourse 0.056 (641 cases).
-- **Gate B: PASSED.** Best adjacency F1 0.6207 >= 0.25 threshold.
-  - Hydraulics: adjF1 real_op=0.0 dig_twin=0.6207 pooled=0.6207 published PC=0.40
-  - Coolant:    adjF1 real_op=0.0 dig_twin=0.5385 pooled=0.5385 published PC=0.29
-  - Probe:      adjF1 real_op=0.3158 dig_twin=0.4000 pooled=0.4000 published PC=0.37
+  [1.000, 1.000] vs correlation 0.995 / ml_recourse 0.056 / random_lever 0.167 /
+  do_nothing 0.000 (641 cases each). Success-vs-budget (150 cases): 0.120 at
+  ±3%, 0.293 at ±5%, 0.793 at ±10%, 0.933 at ±15%, 1.000 at ±20%.
+- **Gate B: PASSED.** Best **directed** F1 0.4500 >= 0.25 threshold. This is the
+  *same metric* the causRCA paper reports (verified against the authors' own
+  `castle` library: max abs diff 0.0000), so the comparison is apples-to-apples.
+  - Hydraulics: directedF1 real_op=0.0000 dig_twin=0.4500 pooled=0.4500 published PC=0.40 → **competitive / above** (no published CI)
+  - Coolant:    directedF1 real_op=0.0000 dig_twin=0.3333 pooled=0.3333 published PC=0.29 → **competitive / above** (no published CI)
+  - Probe:      directedF1 real_op=0.2609 dig_twin=0.3200 pooled=0.3200 published PC=0.3704 → below
+  - (Skeleton/adjacency F1 is higher but is NOT comparable to the paper; it is
+    reported separately in `results/causrca_tuning.json` and never used as the headline.)
 - Honest finding: real_op is near steady-state (only 2 of 17 hydraulics variables
   ever vary). dig_twin fault-injected data recovers the graph; real_op alone does not.
   Regime (ii) dig_twin-only is our headline (CONTRACT-compliant, no pooling).
+- **Interventional validation on causRCA is a negative result, not a win.** The
+  target alarm is constant in real_op and `Hyd_Pressure` is a rail (10000) that
+  appears *after* the alarm in fault runs, so P(alarm | do(cause)) is not reliably
+  estimable. The valid interventional test is the synthetic SCM (ground-truth
+  counterfactuals), where our method is exact. See `results/causrca_validation.json`.
+- **Second real dataset: Sachs 2005.** 7466 real single-cell measurements, 11
+  phosphoproteins, 20-edge ground-truth network. Our PC-bootstrap stability
+  selection + BIC orientation reaches directed F1 **0.4651** (SHD 24) vs standard
+  PC default **0.3478** (SHD 57) on the same data — a 58% SHD reduction. GES is
+  kept as an ablation (GES alone 0.2041 / SHD 48; our method + GES union 0.3448 /
+  SHD 47) and is off by default. Reproduce with `scripts/run_sachs.py`; numbers in
+  `results/sachs_benchmark.json`.
+- **Third real dataset: Causal Chambers wind tunnel (Nature MI 2025).** 28 randomised
+  binary-intervention experiments, 23,449 rows, 42-edge ground-truth graph. Our
+  randomised-intervention effect test (Welch t + BH-FDR) reaches directed F1
+  **0.7500** (P 0.7174, R 0.7857, SHD 22) against the authors' graph. Caveat: the
+  design randomises only manipulable variables and the true graph is source-sink
+  shaped, so direction is identifiable by construction; this measures effect
+  detection, not PC-style orientation from observational data. Reproduce with
+  `scripts/run_chamber.py`; numbers in `results/chamber_graph.json`.

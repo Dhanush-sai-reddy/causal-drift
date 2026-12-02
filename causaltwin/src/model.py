@@ -61,16 +61,19 @@ class DiscreteBNSimulator(CausalSimulator):
         for col in df_disc.columns:
             if col not in self.dag.nodes:
                 continue
-            if df_disc[col].dtype.kind in "bi":  # bool / int already discrete-ish
-                if df_disc[col].nunique() <= 2:
-                    df_disc[col] = df_disc[col].astype(int)
-                    self.discretized[col] = None
-                else:
-                    df_disc[col], edges = pd.qcut(
-                        df_disc[col], N_BINS, retbins=True, duplicates="drop"
-                    )
-                    df_disc[col] = df_disc[col].cat.codes
-                    self.discretized[col] = edges
+            # Any binary column is already discrete, even if stored as float
+            # (e.g. an alarm column of 0.0/1.0). Without this, qcut on a
+            # 90%-zero column can collapse it to a single bin, which made the
+            # failure state vanish and p_fail() return 1.0 for every query.
+            if df_disc[col].nunique(dropna=True) <= 2:
+                df_disc[col] = df_disc[col].astype(int)
+                self.discretized[col] = None
+            elif df_disc[col].dtype.kind in "bi":  # bool / int already discrete-ish
+                df_disc[col], edges = pd.qcut(
+                    df_disc[col], N_BINS, retbins=True, duplicates="drop"
+                )
+                df_disc[col] = df_disc[col].cat.codes
+                self.discretized[col] = edges
             else:
                 df_disc[col], edges = pd.qcut(
                     df_disc[col], N_BINS, retbins=True, duplicates="drop"
@@ -209,6 +212,10 @@ class DiscreteBNSimulator(CausalSimulator):
         values = np.asarray(q.values).ravel()
         # P(target == 1 / "alarm"/failure state)
         names = self.state_names[target]
+        if len(names) < 2:
+            # Target was constant in the fit data, so P(failure) is not
+            # estimable. Returning 1.0 here silently corrupted AUROC.
+            return float("nan")
         # failure state = the last state (assumed alarm/failure = high bin)
         fail_idx = len(names) - 1
         return float(values[fail_idx])

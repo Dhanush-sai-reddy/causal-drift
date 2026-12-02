@@ -27,12 +27,21 @@ run_stream_b_regimes() {
   log "Stream B Gate B finalized in $(( $(date +%s) - start2 ))s"
 }
 
+run_extra_benchmarks() {
+  log "=== Extra benchmarks: Sachs 2005 + Causal Chambers ==="
+  PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/run_sachs.py
+  PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/run_chamber.py
+  log "Extra benchmarks done"
+}
+
 case "${1:-all}" in
   a) run_stream_a ;;
   b) run_stream_b_regimes ;;
+  c) run_extra_benchmarks ;;
   all|*)
     run_stream_a
     run_stream_b_regimes
+    run_extra_benchmarks
     ;;
 esac
 log "ALL DONE. Results in causaltwin/results/"

@@ -4,7 +4,9 @@ Learns on real_op ONLY (observational). Never pools real_op with dig_twin.
 
 PC with discrete independence tests (chisq / gsq — never fisherz on boolean/
 categorical data), stable=True, alpha sweep {0.001, 0.01, 0.05}. GES with the
-discrete BDeu score (local_score_BDeu) as the second learner.
+discrete BDeu score (local_score_BDeu) is available as an optional second
+learner but is OFF by default: once wired correctly it did not help on either
+benchmark (see docs/limitations.md).
 
 Tier constraints (from all_nodes.csv):
   * Alarm nodes cannot cause Variable nodes (forbid Alarm -> Variable).
@@ -21,6 +23,7 @@ accuracy (after CPDAG->DAG conversion).
 """
 from __future__ import annotations
 
+import logging
 import warnings
 from dataclasses import dataclass, field
 from typing import Iterable, Sequence
@@ -30,6 +33,8 @@ import numpy as np
 import pandas as pd
 
 from . import load
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -117,21 +122,58 @@ def _run_pc(data: np.ndarray, names: Sequence[str], alpha: float,
     return _matrix_to_pairs(cg.G.graph, names)
 
 
+def _orient_discrete_bdeu(
+    data: np.ndarray,
+    names: Sequence[str],
+    undirected: Sequence[tuple[str, str]],
+    fixed: Sequence[tuple[str, str]],
+) -> list[tuple[str, str]]:
+    """Orient CPDAG-undirected edges by whichever direction has the higher
+    discrete BDeu local score (same idea as `_orient_by_bic` in discover.py)."""
+    from causallearn.score.LocalScoreFunction import local_score_BDeu
+
+    idx = {n: i for i, n in enumerate(names)}
+    directed: list[tuple[str, str]] = []
+    current = nx.DiGraph(fixed)
+    current.add_nodes_from(n for pair in undirected for n in pair)
+    for a, b in undirected:
+        best: tuple[str, str] | None = None
+        best_score = -np.inf
+        for src, dst in ((a, b), (b, a)):
+            parents = sorted(set(current.predecessors(dst)) - {src})
+            pa_idx = [idx[src]] + [idx[p] for p in parents]
+            try:
+                score = float(local_score_BDeu(data, idx[dst], pa_idx))
+            except Exception:  # noqa: BLE001
+                score = -np.inf
+            if score > best_score:
+                best_score, best = score, (src, dst)
+        if best is not None:
+            directed.append(best)
+            current.add_edge(*best)
+    return directed
+
+
 def _run_ges(data: np.ndarray, names: Sequence[str]):
+    """GES with the discrete BDeu score, returning a fully oriented DAG.
+
+    causal-learn returns a CPDAG (some edges undirected) inside a dict; those
+    leftover pairs are oriented with the BDeu local score so downstream metrics
+    see real directed edges. A genuine failure raises instead of silently
+    producing an empty edge set.
+    """
     from causallearn.search.ScoreBased.GES import ges
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        try:
-            cg = ges(data, score_func="local_score_BDeu")
-        except TypeError:
-            cg = ges(data, score_func="local_score_BDeu", max_p=4)
-    matrix = cg.G.graph
-    directed: set[tuple[str, str]] = set()
-    n = len(names)
-    for j in range(n):
-        for i in range(n):
-            if i != j and matrix[j, i] == 1 and matrix[i, j] == -1:
-                directed.add((names[i], names[j]))
+        record = ges(data, score_func="local_score_BDeu", maxP=4)
+    graph_obj = record.get("G") if isinstance(record, dict) else getattr(record, "G", record)
+    matrix = getattr(graph_obj, "graph", None)
+    if matrix is None:
+        raise RuntimeError(f"GES returned an unusable result: {type(record).__name__}")
+
+    directed, undirected = _matrix_to_pairs(matrix, names)
+    if undirected:
+        directed |= set(_orient_discrete_bdeu(data, names, sorted(undirected), directed))
     return directed
 
 
@@ -166,7 +208,7 @@ def learn_structure_real(frame: pd.DataFrame,
                          n_bootstrap: int = 50,
                          stability_threshold: float = 0.5,
                          indep_test: str = "chisq",
-                         use_ges: bool = True,
+                         use_ges: bool = False,
                          forbid_inputs: bool = False,
                          seed: int = 0) -> LearnResult:
     """Learn one graph from a (wide) real_op frame with bootstrap stability."""
@@ -216,7 +258,8 @@ def learn_structure_real(frame: pd.DataFrame,
     if use_ges:
         try:
             ges_edges = _run_ges(data, names)
-        except Exception:
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("GES failed (%s); continuing with PC-only graph", exc)
             ges_edges = set()
         for e in ges_edges:
             if e[0] in graph.nodes and e[1] in graph.nodes:

@@ -14,6 +14,7 @@ Three things distinguish this from a plain `pc()` call:
 """
 from __future__ import annotations
 
+import logging
 import warnings
 from dataclasses import dataclass, field
 from typing import Iterable, Sequence
@@ -23,6 +24,8 @@ import numpy as np
 import pandas as pd
 
 from . import synth
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_SEED = 0
 ALPHAS: tuple[float, ...] = (0.01, 0.05, 0.1)
@@ -188,6 +191,7 @@ def _orient_by_bic(
     directed: list[tuple[str, str]] = []
     log: list[str] = []
     current = nx.DiGraph(fixed)
+    current.add_nodes_from(n for pair in undirected for n in pair)
     for a, b in undirected:
         best: tuple[str, str] | None = None
         best_bic = np.inf
@@ -339,24 +343,61 @@ def _run_ges(
     """Run causal-learn's GES and return the directed edges it finds.
 
     GES searches over DAG equivalence classes with a likelihood score instead of
-    pairwise conditional-independence tests, so it is not subject to the
-    near-cancellation problem that makes PC drop a real edge.
+    pairwise conditional-independence tests. It is exposed as an optional
+    ablation: enabling it degraded both benchmarks, so the headline learner is
+    PC stability selection without GES.
+
+    causal-learn's API differs between releases: newer versions want
+    ``score_func='local_score_BIC'`` plus ``maxP`` and return a ``dict`` whose
+    ``"G"`` entry is the learned graph; older ones accept ``max_p`` and may
+    return the graph object directly. Both spellings are handled, and a real
+    failure is logged instead of being silently swallowed into "no edges".
     """
     from causallearn.search.ScoreBased.GES import ges
+
+    score_map = {
+        "bic": "local_score_BIC",
+        "bdeu": "local_score_BDeu",
+        "local_score_BIC": "local_score_BIC",
+        "local_score_BDeu": "local_score_BDeu",
+    }
+    score_name = score_map.get(str(score).lower(), str(score))
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
-            cg = ges(data, score_func=score, max_p=max_p)
-        except TypeError:  # installed causal-learn has no max_p kwarg
-            cg = ges(data, score_func=score)
-    matrix = cg.G.graph
+            record = ges(data, score_func=score_name, maxP=max_p)
+        except TypeError:  # older causal-learn: positional/legacy kwargs
+            record = ges(data, score_func=score_name)
+
+    graph_obj = record.get("G") if isinstance(record, dict) else getattr(record, "G", record)
+    matrix = getattr(graph_obj, "graph", None)
+    if matrix is None:
+        logger.warning(
+            "GES returned an unusable result (%s); continuing without GES edges",
+            type(record).__name__,
+        )
+        return set()
+
     directed: set[tuple[str, str]] = set()
+    undirected: list[tuple[str, str]] = []
     n = len(names)
     for j in range(n):
         for i in range(n):
-            if i != j and matrix[j, i] == 1 and matrix[i, j] == -1:
+            if i == j:
+                continue
+            if matrix[j, i] == 1 and matrix[i, j] == -1:
                 directed.add((names[i], names[j]))
+            elif i < j and matrix[i, j] == -1 and matrix[j, i] == -1:
+                undirected.append((names[i], names[j]))
+
+    if undirected:
+        # GES returns a CPDAG: some edges are only oriented as a class. Resolve
+        # the remaining undirected pairs with the same BIC rule the ensemble
+        # uses for PC's undirected edges, so the output is a real DAG.
+        frame = pd.DataFrame(np.asarray(data, dtype=float), columns=list(names))
+        oriented, _ = _orient_by_bic(frame, undirected, list(directed))
+        directed.update(oriented)
     return directed
 
 
@@ -371,19 +412,23 @@ def learn_structure_ensemble(
     forbid_into: Iterable[str] = (),
     leaf_nodes: Iterable[str] = (),
     seed: int = DEFAULT_SEED,
-    use_ges: bool = True,
+    use_ges: bool = False,
     ges_score: str = "bic",
     ges_max_p: int = 4,
     use_failure_parents: bool = True,
     failure_importance_threshold: float = 0.02,
 ) -> LearnResult:
-    """PC with bootstrap stability selection, unioned with a GES second opinion.
+    """PC with bootstrap stability selection and BIC orientation.
 
-    PC alone drops a real edge in the synthetic SCM because `pressure` and
-    `stress` are nearly independent given `valve` (near-cancellation). GES
-    scores whole DAGs rather than pairwise CI tests, so it recovers the edge.
-    Unioning the two is the ensemble approach that TCD-Arena (arXiv:2605.03045)
-    reports improves general robustness.
+    Stability selection keeps only edges (and orientations) that recur across
+    bootstrap resamples, which suppresses PC's unstable orientations, then any
+    leftover undirected edges are oriented by lower Gaussian BIC.
+
+    GES is available as an optional second opinion (`use_ges`) but is OFF by
+    default: with a working GES implementation it added spurious edges on both
+    benchmarks (synthetic SHD 0 -> 4; Sachs SHD 24 -> 47), so unioning it is
+    not part of the headline method. `scripts/run_sachs.py` keeps a GES-only and
+    a GES-union row as an explicit ablation.
     """
     names = list(continuous)
     data = frame[names].to_numpy(dtype=float)
@@ -427,7 +472,8 @@ def learn_structure_ensemble(
     if use_ges:
         try:
             ges_edges = _run_ges(data, names, score=ges_score, max_p=ges_max_p)
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("GES failed (%s); continuing with PC-only graph", exc)
             ges_edges = set()
         for e in ges_edges:
             if e[0] in graph.nodes and e[1] in graph.nodes:

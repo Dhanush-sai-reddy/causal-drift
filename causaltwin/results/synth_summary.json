@@ -41,6 +41,24 @@
       "mean_cost": 0.03000490974847092,
       "cost_ci_low": 0.02965259080459935,
       "cost_ci_high": 0.03035290035584793
+    },
+    "do_nothing": {
+      "n": 641,
+      "success_rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "mean_cost": 0.0,
+      "cost_ci_low": 0.0,
+      "cost_ci_high": 0.0
+    },
+    "random_lever": {
+      "n": 641,
+      "success_rate": 0.1669266770670827,
+      "ci_low": 0.1372854914196568,
+      "ci_high": 0.1981279251170047,
+      "mean_cost": 0.11978159126365055,
+      "cost_ci_low": 0.11229290171606865,
+      "cost_ci_high": 0.12711583463338533
     }
   },
   "lever_usage": {
@@ -55,5 +73,5 @@
       "valve": 641
     }
   },
-  "runtime_seconds": 387.9
+  "runtime_seconds": 1299.0
 }
