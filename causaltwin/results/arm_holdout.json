@@ -1,0 +1,858 @@
+{
+  "dataset": "Causal Chambers wt_validate_v1 (real hardware)",
+  "protocol": "strict leave-one-experiment-out; structure learning and all models re-fit inside each fold; held-out ID isolation asserted",
+  "n_experiments": 28,
+  "n_arm_predictions": 56,
+  "threshold": 596.125,
+  "prereg": "docs/prereg_arm_holdout.md",
+  "models": "causal, correlation, ml_recourse, base_rate",
+  "metrics": {
+    "causal": {
+      "mae": 0.1351,
+      "brier": 0.0316,
+      "spearman": 0.2434,
+      "mae_ci95": [
+        0.1099,
+        0.1684
+      ]
+    },
+    "correlation": {
+      "mae": 0.1281,
+      "brier": 0.0318,
+      "spearman": -0.104,
+      "mae_minus_causal_ci95": [
+        -0.0193,
+        0.006
+      ]
+    },
+    "ml_recourse": {
+      "mae": 0.1155,
+      "brier": 0.0398,
+      "spearman": 0.0622,
+      "mae_minus_causal_ci95": [
+        -0.0442,
+        0.0062
+      ]
+    },
+    "base_rate": {
+      "mae": 0.1358,
+      "brier": 0.0339,
+      "spearman": -0.6832,
+      "mae_minus_causal_ci95": [
+        -0.0103,
+        0.0133
+      ]
+    }
+  },
+  "lever_mae_causal": {
+    "hatch": 0.093,
+    "load_in": 0.1177,
+    "load_out": 0.0877,
+    "osr_1": 0.1226,
+    "osr_2": 0.1245,
+    "osr_ambient": 0.1245,
+    "osr_downwind": 0.1245,
+    "osr_in": 0.0916,
+    "osr_intake": 0.1245,
+    "osr_mic": 0.1525,
+    "osr_out": 0.0223,
+    "osr_upwind": 0.1245,
+    "pot_1": 0.2121,
+    "pot_2": 0.1145,
+    "res_in": 0.2435,
+    "res_out": 0.2256,
+    "v_1": 0.1245,
+    "v_2": 0.1245,
+    "v_in": 0.1245,
+    "v_mic": 0.5,
+    "v_out": 0.119
+  },
+  "ship_rule_passed": false,
+  "placement": "limitation",
+  "arms": [
+    {
+      "experiment": "validate_hatch_mic",
+      "lever": "hatch",
+      "arm": "low",
+      "value": 0.0,
+      "n": 1990,
+      "observed": 0.09899497487437187,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0877,
+        "ml_recourse": 0.0122,
+        "base_rate": 0.0876
+      }
+    },
+    {
+      "experiment": "validate_hatch_mic",
+      "lever": "hatch",
+      "arm": "high",
+      "value": 45.0,
+      "n": 2010,
+      "observed": 0.22039800995024875,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0804,
+        "ml_recourse": 0.0122,
+        "base_rate": 0.0876
+      }
+    },
+    {
+      "experiment": "validate_hatch_pressures",
+      "lever": "hatch",
+      "arm": "low",
+      "value": 0.0,
+      "n": 21,
+      "observed": 0.23809523809523808,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0886,
+        "ml_recourse": 0.016,
+        "base_rate": 0.0998
+      }
+    },
+    {
+      "experiment": "validate_hatch_pressures",
+      "lever": "hatch",
+      "arm": "high",
+      "value": 45.0,
+      "n": 29,
+      "observed": 0.13793103448275862,
+      "predictions": {
+        "causal": 0.1944,
+        "correlation": 0.2135,
+        "ml_recourse": 0.0597,
+        "base_rate": 0.0998
+      }
+    },
+    {
+      "experiment": "validate_hatch_rpms",
+      "lever": "hatch",
+      "arm": "low",
+      "value": 0.0,
+      "n": 117,
+      "observed": 0.2564102564102564,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0878,
+        "ml_recourse": 0.016,
+        "base_rate": 0.0993
+      }
+    },
+    {
+      "experiment": "validate_hatch_rpms",
+      "lever": "hatch",
+      "arm": "high",
+      "value": 45.0,
+      "n": 83,
+      "observed": 0.060240963855421686,
+      "predictions": {
+        "causal": 0.1949,
+        "correlation": 0.2186,
+        "ml_recourse": 0.0683,
+        "base_rate": 0.0993
+      }
+    },
+    {
+      "experiment": "validate_load_in",
+      "lever": "load_in",
+      "arm": "low",
+      "value": 0.009999999776482582,
+      "n": 25,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.0235,
+        "correlation": 0.121,
+        "ml_recourse": 0.0167,
+        "base_rate": 0.1
+      }
+    },
+    {
+      "experiment": "validate_load_in",
+      "lever": "load_in",
+      "arm": "high",
+      "value": 1.0,
+      "n": 25,
+      "observed": 0.16,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.3003,
+        "ml_recourse": 0.2177,
+        "base_rate": 0.1
+      }
+    },
+    {
+      "experiment": "validate_load_in_current_out",
+      "lever": "load_in",
+      "arm": "low",
+      "value": 0.009999999776482582,
+      "n": 39,
+      "observed": 0.1282051282051282,
+      "predictions": {
+        "causal": 0.0233,
+        "correlation": 0.1206,
+        "ml_recourse": 0.0171,
+        "base_rate": 0.0992
+      }
+    },
+    {
+      "experiment": "validate_load_in_current_out",
+      "lever": "load_in",
+      "arm": "high",
+      "value": 1.0,
+      "n": 61,
+      "observed": 0.3770491803278688,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.2979,
+        "ml_recourse": 0.2176,
+        "base_rate": 0.0992
+      }
+    },
+    {
+      "experiment": "validate_load_in_mic",
+      "lever": "load_in",
+      "arm": "low",
+      "value": 0.009999999776482582,
+      "n": 93,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.122,
+        "ml_recourse": 0.0168,
+        "base_rate": 0.0995
+      }
+    },
+    {
+      "experiment": "validate_load_in_mic",
+      "lever": "load_in",
+      "arm": "high",
+      "value": 1.0,
+      "n": 107,
+      "observed": 0.2897196261682243,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.2996,
+        "ml_recourse": 0.2106,
+        "base_rate": 0.0995
+      }
+    },
+    {
+      "experiment": "validate_load_out",
+      "lever": "load_out",
+      "arm": "low",
+      "value": 0.009999999776482582,
+      "n": 23,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0897,
+        "ml_recourse": 0.0161,
+        "base_rate": 0.0999
+      }
+    },
+    {
+      "experiment": "validate_load_out",
+      "lever": "load_out",
+      "arm": "high",
+      "value": 1.0,
+      "n": 26,
+      "observed": 0.2692307692307692,
+      "predictions": {
+        "causal": 0.2701,
+        "correlation": 0.2044,
+        "ml_recourse": 0.1095,
+        "base_rate": 0.0999
+      }
+    },
+    {
+      "experiment": "validate_load_out_current_in",
+      "lever": "load_out",
+      "arm": "low",
+      "value": 0.009999999776482582,
+      "n": 51,
+      "observed": 0.2549019607843137,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0879,
+        "ml_recourse": 0.0168,
+        "base_rate": 0.0992
+      }
+    },
+    {
+      "experiment": "validate_load_out_current_in",
+      "lever": "load_out",
+      "arm": "high",
+      "value": 1.0,
+      "n": 49,
+      "observed": 0.30612244897959184,
+      "predictions": {
+        "causal": 0.2704,
+        "correlation": 0.204,
+        "ml_recourse": 0.1104,
+        "base_rate": 0.0992
+      }
+    },
+    {
+      "experiment": "validate_load_out_mic",
+      "lever": "load_out",
+      "arm": "low",
+      "value": 0.009999999776482582,
+      "n": 95,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0908,
+        "ml_recourse": 0.017,
+        "base_rate": 0.1001
+      }
+    },
+    {
+      "experiment": "validate_load_out_mic",
+      "lever": "load_out",
+      "arm": "high",
+      "value": 1.0,
+      "n": 105,
+      "observed": 0.1523809523809524,
+      "predictions": {
+        "causal": 0.2702,
+        "correlation": 0.2052,
+        "ml_recourse": 0.1078,
+        "base_rate": 0.1001
+      }
+    },
+    {
+      "experiment": "validate_load_out_pressure_intake",
+      "lever": "load_out",
+      "arm": "low",
+      "value": 0.009999999776482582,
+      "n": 1490,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1183,
+        "ml_recourse": 0.0314,
+        "base_rate": 0.1011
+      }
+    },
+    {
+      "experiment": "validate_load_out_pressure_intake",
+      "lever": "load_out",
+      "arm": "high",
+      "value": 1.0,
+      "n": 1510,
+      "observed": 0.18344370860927153,
+      "predictions": {
+        "causal": 0.227,
+        "correlation": 0.2091,
+        "ml_recourse": 0.1023,
+        "base_rate": 0.1011
+      }
+    },
+    {
+      "experiment": "validate_osr_1",
+      "lever": "osr_1",
+      "arm": "low",
+      "value": 1.0,
+      "n": 236,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1021,
+        "ml_recourse": 0.0195,
+        "base_rate": 0.1021
+      }
+    },
+    {
+      "experiment": "validate_osr_1",
+      "lever": "osr_1",
+      "arm": "high",
+      "value": 8.0,
+      "n": 264,
+      "observed": 0.003787878787878788,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1021,
+        "ml_recourse": 0.0195,
+        "base_rate": 0.1021
+      }
+    },
+    {
+      "experiment": "validate_osr_2",
+      "lever": "osr_2",
+      "arm": "low",
+      "value": 1.0,
+      "n": 258,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1021,
+        "ml_recourse": 0.0186,
+        "base_rate": 0.1021
+      }
+    },
+    {
+      "experiment": "validate_osr_2",
+      "lever": "osr_2",
+      "arm": "high",
+      "value": 8.0,
+      "n": 242,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1021,
+        "ml_recourse": 0.0186,
+        "base_rate": 0.1021
+      }
+    },
+    {
+      "experiment": "validate_osr_ambient",
+      "lever": "osr_ambient",
+      "arm": "low",
+      "value": 1.0,
+      "n": 4045,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1517,
+        "ml_recourse": 0.1092,
+        "base_rate": 0.1517
+      }
+    },
+    {
+      "experiment": "validate_osr_ambient",
+      "lever": "osr_ambient",
+      "arm": "high",
+      "value": 8.0,
+      "n": 3955,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1517,
+        "ml_recourse": 0.1092,
+        "base_rate": 0.1517
+      }
+    },
+    {
+      "experiment": "validate_osr_downwind",
+      "lever": "osr_downwind",
+      "arm": "low",
+      "value": 1.0,
+      "n": 99,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.016,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_osr_downwind",
+      "lever": "osr_downwind",
+      "arm": "high",
+      "value": 8.0,
+      "n": 101,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.016,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_osr_in",
+      "lever": "osr_in",
+      "arm": "low",
+      "value": 1.0,
+      "n": 489,
+      "observed": 0.2229038854805726,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0948,
+        "ml_recourse": 0.0129,
+        "base_rate": 0.0948
+      }
+    },
+    {
+      "experiment": "validate_osr_in",
+      "lever": "osr_in",
+      "arm": "high",
+      "value": 8.0,
+      "n": 511,
+      "observed": 0.20939334637964774,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0948,
+        "ml_recourse": 0.0129,
+        "base_rate": 0.0948
+      }
+    },
+    {
+      "experiment": "validate_osr_intake",
+      "lever": "osr_intake",
+      "arm": "low",
+      "value": 1.0,
+      "n": 108,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.016,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_osr_intake",
+      "lever": "osr_intake",
+      "arm": "high",
+      "value": 8.0,
+      "n": 92,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.016,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_osr_mic",
+      "lever": "osr_mic",
+      "arm": "low",
+      "value": 1.0,
+      "n": 259,
+      "observed": 0.305019305019305,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0987,
+        "ml_recourse": 0.0084,
+        "base_rate": 0.0987
+      }
+    },
+    {
+      "experiment": "validate_osr_mic",
+      "lever": "osr_mic",
+      "arm": "high",
+      "value": 8.0,
+      "n": 241,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0987,
+        "ml_recourse": 0.0084,
+        "base_rate": 0.0987
+      }
+    },
+    {
+      "experiment": "validate_osr_out",
+      "lever": "osr_out",
+      "arm": "low",
+      "value": 1.0,
+      "n": 487,
+      "observed": 0.11088295687885011,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0999,
+        "ml_recourse": 0.0163,
+        "base_rate": 0.0999
+      }
+    },
+    {
+      "experiment": "validate_osr_out",
+      "lever": "osr_out",
+      "arm": "high",
+      "value": 8.0,
+      "n": 513,
+      "observed": 0.0935672514619883,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0999,
+        "ml_recourse": 0.0163,
+        "base_rate": 0.0999
+      }
+    },
+    {
+      "experiment": "validate_osr_upwind",
+      "lever": "osr_upwind",
+      "arm": "low",
+      "value": 1.0,
+      "n": 100,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.016,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_osr_upwind",
+      "lever": "osr_upwind",
+      "arm": "high",
+      "value": 8.0,
+      "n": 100,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.016,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_pot_1",
+      "lever": "pot_1",
+      "arm": "low",
+      "value": 0.0,
+      "n": 99,
+      "observed": 0.42424242424242425,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.103,
+        "ml_recourse": 0.0071,
+        "base_rate": 0.099
+      }
+    },
+    {
+      "experiment": "validate_pot_1",
+      "lever": "pot_1",
+      "arm": "high",
+      "value": 255.0,
+      "n": 101,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0485,
+        "ml_recourse": 0.0071,
+        "base_rate": 0.099
+      }
+    },
+    {
+      "experiment": "validate_pot_2",
+      "lever": "pot_2",
+      "arm": "low",
+      "value": 0.0,
+      "n": 100,
+      "observed": 0.01,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.103,
+        "ml_recourse": 0.0182,
+        "base_rate": 0.1007
+      }
+    },
+    {
+      "experiment": "validate_pot_2",
+      "lever": "pot_2",
+      "arm": "high",
+      "value": 255.0,
+      "n": 100,
+      "observed": 0.01,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0719,
+        "ml_recourse": 0.2113,
+        "base_rate": 0.1007
+      }
+    },
+    {
+      "experiment": "validate_res_in",
+      "lever": "res_in",
+      "arm": "low",
+      "value": 0.0,
+      "n": 501,
+      "observed": 0.3812375249500998,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.088,
+        "ml_recourse": 0.0185,
+        "base_rate": 0.088
+      }
+    },
+    {
+      "experiment": "validate_res_in",
+      "lever": "res_in",
+      "arm": "high",
+      "value": 1.0,
+      "n": 499,
+      "observed": 0.35470941883767537,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.088,
+        "ml_recourse": 0.0185,
+        "base_rate": 0.088
+      }
+    },
+    {
+      "experiment": "validate_res_out",
+      "lever": "res_out",
+      "arm": "low",
+      "value": 0.0,
+      "n": 514,
+      "observed": 0.34824902723735407,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0888,
+        "ml_recourse": 0.0174,
+        "base_rate": 0.0888
+      }
+    },
+    {
+      "experiment": "validate_res_out",
+      "lever": "res_out",
+      "arm": "high",
+      "value": 1.0,
+      "n": 486,
+      "observed": 0.35185185185185186,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0888,
+        "ml_recourse": 0.0174,
+        "base_rate": 0.0888
+      }
+    },
+    {
+      "experiment": "validate_v_1",
+      "lever": "v_1",
+      "arm": "low",
+      "value": 1.100000023841858,
+      "n": 105,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0176,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_v_1",
+      "lever": "v_1",
+      "arm": "high",
+      "value": 5.0,
+      "n": 95,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0176,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_v_2",
+      "lever": "v_2",
+      "arm": "low",
+      "value": 1.100000023841858,
+      "n": 110,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0176,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_v_2",
+      "lever": "v_2",
+      "arm": "high",
+      "value": 5.0,
+      "n": 90,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0176,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_v_in",
+      "lever": "v_in",
+      "arm": "low",
+      "value": 1.100000023841858,
+      "n": 95,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0176,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_v_in",
+      "lever": "v_in",
+      "arm": "high",
+      "value": 5.0,
+      "n": 105,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0176,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_v_mic",
+      "lever": "v_mic",
+      "arm": "low",
+      "value": 1.100000023841858,
+      "n": 108,
+      "observed": 1.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0962,
+        "ml_recourse": 0.0037,
+        "base_rate": 0.0962
+      }
+    },
+    {
+      "experiment": "validate_v_mic",
+      "lever": "v_mic",
+      "arm": "high",
+      "value": 5.0,
+      "n": 92,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.0962,
+        "ml_recourse": 0.0037,
+        "base_rate": 0.0962
+      }
+    },
+    {
+      "experiment": "validate_v_out",
+      "lever": "v_out",
+      "arm": "low",
+      "value": 1.100000023841858,
+      "n": 109,
+      "observed": 0.0,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0177,
+        "base_rate": 0.1008
+      }
+    },
+    {
+      "experiment": "validate_v_out",
+      "lever": "v_out",
+      "arm": "high",
+      "value": 5.0,
+      "n": 91,
+      "observed": 0.01098901098901099,
+      "predictions": {
+        "causal": 0.1245,
+        "correlation": 0.1008,
+        "ml_recourse": 0.0177,
+        "base_rate": 0.1008
+      }
+    }
+  ]
+}

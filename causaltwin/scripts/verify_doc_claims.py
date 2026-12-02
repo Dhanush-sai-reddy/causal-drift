@@ -220,6 +220,29 @@ def main() -> int:
     else:
         print("  WARN no causrca_uncertainty.json found; skipping those checks")
 
+    # ---- held-out arm scoreboard (prereg: docs/prereg_arm_holdout.md)
+    arm = load("arm_holdout.json")
+    if arm:
+        print("\nHeld-out arm scoreboard - prereg ship rule")
+        check("arm holdout n experiments", arm["n_experiments"], 28)
+        check("arm holdout n predictions", arm["n_arm_predictions"], 56)
+        check("arm holdout prereg path", arm["prereg"], "docs/prereg_arm_holdout.md")
+        for m, exp in (("causal", 0.1351), ("correlation", 0.1281),
+                       ("ml_recourse", 0.1155), ("base_rate", 0.1358)):
+            check(f"arm holdout {m} MAE", arm["metrics"][m]["mae"], exp)
+        # Ship rule: causal must be strictly better than both learned baselines
+        # AND at least one paired CI lower bound > 0. With these numbers it fails.
+        m = arm["metrics"]
+        ship = (m["causal"]["mae"] < m["correlation"]["mae"]
+                and m["causal"]["mae"] < m["ml_recourse"]["mae"]
+                and any(m[x]["mae_minus_causal_ci95"][0] > 0
+                        for x in ("correlation", "ml_recourse")))
+        check("arm holdout prereg ship rule", arm["ship_rule_passed"], ship)
+        check("arm holdout placement", arm["placement"],
+              "headline" if ship else "limitation")
+    else:
+        print("  WARN no arm_holdout.json found; skipping those checks")
+
     def collect(obj):
         if isinstance(obj, dict):
             for v in obj.values():
