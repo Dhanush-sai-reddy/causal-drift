@@ -1,0 +1,201 @@
+{
+  "dataset": "Sachs 2005 (borrowed idea: nayanjain24 Spearman Fisher-Z)",
+  "learner": "PC bootstrap stability + BIC, rank transform before Fisher-Z",
+  "variants": {
+    "raw": {
+      "directed_f1": 0.4651,
+      "precision": 0.4348,
+      "recall": 0.5,
+      "shd": 24,
+      "n_learned": 23,
+      "edges": [
+        [
+          "akt",
+          "erk"
+        ],
+        [
+          "akt",
+          "jnk"
+        ],
+        [
+          "akt",
+          "mek"
+        ],
+        [
+          "akt",
+          "p38"
+        ],
+        [
+          "akt",
+          "plc"
+        ],
+        [
+          "akt",
+          "raf"
+        ],
+        [
+          "erk",
+          "plc"
+        ],
+        [
+          "jnk",
+          "erk"
+        ],
+        [
+          "jnk",
+          "plc"
+        ],
+        [
+          "p38",
+          "mek"
+        ],
+        [
+          "pip3",
+          "pip2"
+        ],
+        [
+          "pip3",
+          "plc"
+        ],
+        [
+          "pka",
+          "erk"
+        ],
+        [
+          "pka",
+          "mek"
+        ],
+        [
+          "pka",
+          "p38"
+        ],
+        [
+          "pka",
+          "plc"
+        ],
+        [
+          "pka",
+          "raf"
+        ],
+        [
+          "pkc",
+          "jnk"
+        ],
+        [
+          "pkc",
+          "p38"
+        ],
+        [
+          "plc",
+          "mek"
+        ],
+        [
+          "plc",
+          "pip2"
+        ],
+        [
+          "raf",
+          "mek"
+        ],
+        [
+          "raf",
+          "plc"
+        ]
+      ]
+    },
+    "spearman_rank": {
+      "directed_f1": 0.25,
+      "precision": 0.25,
+      "recall": 0.25,
+      "shd": 35,
+      "n_learned": 20,
+      "edges": [
+        [
+          "akt",
+          "p38"
+        ],
+        [
+          "akt",
+          "plc"
+        ],
+        [
+          "erk",
+          "akt"
+        ],
+        [
+          "jnk",
+          "mek"
+        ],
+        [
+          "jnk",
+          "p38"
+        ],
+        [
+          "jnk",
+          "pip3"
+        ],
+        [
+          "jnk",
+          "pkc"
+        ],
+        [
+          "jnk",
+          "plc"
+        ],
+        [
+          "mek",
+          "akt"
+        ],
+        [
+          "p38",
+          "pka"
+        ],
+        [
+          "pip2",
+          "plc"
+        ],
+        [
+          "pip3",
+          "pip2"
+        ],
+        [
+          "pip3",
+          "plc"
+        ],
+        [
+          "pka",
+          "erk"
+        ],
+        [
+          "pka",
+          "pip2"
+        ],
+        [
+          "pka",
+          "plc"
+        ],
+        [
+          "pkc",
+          "pip2"
+        ],
+        [
+          "raf",
+          "mek"
+        ],
+        [
+          "raf",
+          "pip2"
+        ],
+        [
+          "raf",
+          "pka"
+        ]
+      ]
+    }
+  },
+  "headline": "raw",
+  "notes": [
+    "rank transform is unsupervised",
+    "ground truth used only for reporting"
+  ]
+}
