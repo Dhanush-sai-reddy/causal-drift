@@ -1,0 +1,3088 @@
+{
+  "dataset": {
+    "name": "Causal Chambers - wind tunnel, standard configuration",
+    "archive": "wt_validate_v1",
+    "paper": "Gamella, Peters, Buhlmann. Causal chambers as a real-world physical testbed for AI methodology. Nature Machine Intelligence, 2025. doi:10.1038/s42256-024-00964-x",
+    "paper_arxiv": "2404.11341",
+    "license": "Dataset CC BY 4.0; ground-truth graph from the authors' causal-chamber-package (MIT)",
+    "md5": "bde214eb50abc801307bf7d4aadcafc9",
+    "n_experiments": 28,
+    "n_rows": 23449,
+    "n_manipulable": 21,
+    "n_measured": 11,
+    "design": "randomised binary intervention per experiment; the manipulable variable named in the file name is set at random to one of two values, all other manipulable variables are held constant, all 32 sensors recorded"
+  },
+  "method": {
+    "name": "randomised-intervention effect test, two-sample KS",
+    "statistic": "scipy.stats.ks_2samp on the two randomisation arms - the same statistic the Causal Chambers authors use to validate their own ground truth",
+    "pair_rule": "for each (manipulated variable, sensor) pair, the smallest p-value across every experiment that randomises that variable",
+    "threshold": 1e-07,
+    "threshold_source": "the authors' own validation threshold in causal_validation.ipynb, adopted verbatim; no tuning against the ground truth on our side",
+    "what_is_new": "the authors test each KNOWN edge; we test all 231 candidate pairs and read the structure off the result, then score it"
+  },
+  "ground_truth_shape": {
+    "n_edges": 42,
+    "manipulable_that_is_an_effect": [],
+    "measured_that_is_a_cause": [],
+    "sources_are_manipulable": true,
+    "sinks_are_measured": true,
+    "all_manipulable_is_a_cause": true,
+    "all_measured_is_an_effect": true
+  },
+  "metrics": {
+    "directed_f1": 0.95,
+    "adjacency_f1": 0.95,
+    "orientation_accuracy": 1.0,
+    "shd": 4,
+    "precision": 1.0,
+    "recall": 0.9048,
+    "f1": 0.95,
+    "n_true": 42,
+    "n_learned": 38,
+    "tp": 38,
+    "fp": 0,
+    "fn": 4
+  },
+  "operating_point_curve": [
+    {
+      "p_threshold": 0.1,
+      "directed_f1": 0.8077,
+      "adjacency_f1": 0.8077,
+      "orientation_accuracy": 1.0,
+      "shd": 20,
+      "precision": 0.6774,
+      "recall": 1.0,
+      "f1": 0.8077,
+      "n_true": 42,
+      "n_learned": 62,
+      "tp": 42,
+      "fp": 20,
+      "fn": 0
+    },
+    {
+      "p_threshold": 0.01,
+      "directed_f1": 0.9535,
+      "adjacency_f1": 0.9535,
+      "orientation_accuracy": 1.0,
+      "shd": 4,
+      "precision": 0.9318,
+      "recall": 0.9762,
+      "f1": 0.9535,
+      "n_true": 42,
+      "n_learned": 44,
+      "tp": 41,
+      "fp": 3,
+      "fn": 1
+    },
+    {
+      "p_threshold": 0.001,
+      "directed_f1": 0.9762,
+      "adjacency_f1": 0.9762,
+      "orientation_accuracy": 1.0,
+      "shd": 2,
+      "precision": 0.9762,
+      "recall": 0.9762,
+      "f1": 0.9762,
+      "n_true": 42,
+      "n_learned": 42,
+      "tp": 41,
+      "fp": 1,
+      "fn": 1
+    },
+    {
+      "p_threshold": 0.0001,
+      "directed_f1": 0.988,
+      "adjacency_f1": 0.988,
+      "orientation_accuracy": 1.0,
+      "shd": 1,
+      "precision": 1.0,
+      "recall": 0.9762,
+      "f1": 0.988,
+      "n_true": 42,
+      "n_learned": 41,
+      "tp": 41,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "p_threshold": 1e-05,
+      "directed_f1": 0.9756,
+      "adjacency_f1": 0.9756,
+      "orientation_accuracy": 1.0,
+      "shd": 2,
+      "precision": 1.0,
+      "recall": 0.9524,
+      "f1": 0.9756,
+      "n_true": 42,
+      "n_learned": 40,
+      "tp": 40,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "p_threshold": 1e-06,
+      "directed_f1": 0.9756,
+      "adjacency_f1": 0.9756,
+      "orientation_accuracy": 1.0,
+      "shd": 2,
+      "precision": 1.0,
+      "recall": 0.9524,
+      "f1": 0.9756,
+      "n_true": 42,
+      "n_learned": 40,
+      "tp": 40,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "p_threshold": 1e-07,
+      "directed_f1": 0.95,
+      "adjacency_f1": 0.95,
+      "orientation_accuracy": 1.0,
+      "shd": 4,
+      "precision": 1.0,
+      "recall": 0.9048,
+      "f1": 0.95,
+      "n_true": 42,
+      "n_learned": 38,
+      "tp": 38,
+      "fp": 0,
+      "fn": 4
+    },
+    {
+      "p_threshold": 1e-08,
+      "directed_f1": 0.95,
+      "adjacency_f1": 0.95,
+      "orientation_accuracy": 1.0,
+      "shd": 4,
+      "precision": 1.0,
+      "recall": 0.9048,
+      "f1": 0.95,
+      "n_true": 42,
+      "n_learned": 38,
+      "tp": 38,
+      "fp": 0,
+      "fn": 4
+    },
+    {
+      "p_threshold": 1e-10,
+      "directed_f1": 0.9231,
+      "adjacency_f1": 0.9231,
+      "orientation_accuracy": 1.0,
+      "shd": 6,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "n_true": 42,
+      "n_learned": 36,
+      "tp": 36,
+      "fp": 0,
+      "fn": 6
+    }
+  ],
+  "true_edges": [
+    [
+      "load_in",
+      "rpm_in"
+    ],
+    [
+      "res_in",
+      "rpm_in"
+    ],
+    [
+      "load_in",
+      "rpm_out"
+    ],
+    [
+      "load_in",
+      "current_in"
+    ],
+    [
+      "load_in",
+      "current_out"
+    ],
+    [
+      "load_out",
+      "rpm_in"
+    ],
+    [
+      "load_out",
+      "rpm_out"
+    ],
+    [
+      "res_out",
+      "rpm_out"
+    ],
+    [
+      "load_out",
+      "current_out"
+    ],
+    [
+      "load_out",
+      "current_in"
+    ],
+    [
+      "hatch",
+      "rpm_in"
+    ],
+    [
+      "hatch",
+      "rpm_out"
+    ],
+    [
+      "load_in",
+      "pressure_intake"
+    ],
+    [
+      "hatch",
+      "pressure_intake"
+    ],
+    [
+      "load_out",
+      "pressure_intake"
+    ],
+    [
+      "osr_intake",
+      "pressure_intake"
+    ],
+    [
+      "load_in",
+      "pressure_upwind"
+    ],
+    [
+      "hatch",
+      "pressure_upwind"
+    ],
+    [
+      "load_out",
+      "pressure_upwind"
+    ],
+    [
+      "osr_upwind",
+      "pressure_upwind"
+    ],
+    [
+      "load_in",
+      "pressure_downwind"
+    ],
+    [
+      "hatch",
+      "pressure_downwind"
+    ],
+    [
+      "load_out",
+      "pressure_downwind"
+    ],
+    [
+      "osr_downwind",
+      "pressure_downwind"
+    ],
+    [
+      "osr_ambient",
+      "pressure_ambient"
+    ],
+    [
+      "osr_in",
+      "current_in"
+    ],
+    [
+      "v_in",
+      "current_in"
+    ],
+    [
+      "osr_out",
+      "current_out"
+    ],
+    [
+      "v_out",
+      "current_out"
+    ],
+    [
+      "pot_1",
+      "signal_1"
+    ],
+    [
+      "osr_1",
+      "signal_1"
+    ],
+    [
+      "v_1",
+      "signal_1"
+    ],
+    [
+      "pot_1",
+      "signal_2"
+    ],
+    [
+      "pot_2",
+      "signal_2"
+    ],
+    [
+      "osr_2",
+      "signal_2"
+    ],
+    [
+      "v_2",
+      "signal_2"
+    ],
+    [
+      "pot_1",
+      "mic"
+    ],
+    [
+      "load_in",
+      "mic"
+    ],
+    [
+      "load_out",
+      "mic"
+    ],
+    [
+      "hatch",
+      "mic"
+    ],
+    [
+      "osr_mic",
+      "mic"
+    ],
+    [
+      "v_mic",
+      "mic"
+    ]
+  ],
+  "learned_edges": [
+    [
+      "load_out",
+      "current_out"
+    ],
+    [
+      "load_out",
+      "rpm_in"
+    ],
+    [
+      "load_out",
+      "rpm_out"
+    ],
+    [
+      "osr_ambient",
+      "pressure_ambient"
+    ],
+    [
+      "res_in",
+      "rpm_in"
+    ],
+    [
+      "res_out",
+      "rpm_out"
+    ],
+    [
+      "hatch",
+      "pressure_downwind"
+    ],
+    [
+      "load_out",
+      "pressure_downwind"
+    ],
+    [
+      "load_out",
+      "mic"
+    ],
+    [
+      "hatch",
+      "pressure_upwind"
+    ],
+    [
+      "hatch",
+      "rpm_out"
+    ],
+    [
+      "load_out",
+      "pressure_upwind"
+    ],
+    [
+      "pot_2",
+      "signal_2"
+    ],
+    [
+      "pot_1",
+      "signal_1"
+    ],
+    [
+      "v_1",
+      "signal_1"
+    ],
+    [
+      "v_in",
+      "current_in"
+    ],
+    [
+      "load_in",
+      "current_in"
+    ],
+    [
+      "load_in",
+      "rpm_in"
+    ],
+    [
+      "load_in",
+      "rpm_out"
+    ],
+    [
+      "v_mic",
+      "mic"
+    ],
+    [
+      "v_out",
+      "current_out"
+    ],
+    [
+      "v_2",
+      "signal_2"
+    ],
+    [
+      "pot_1",
+      "signal_2"
+    ],
+    [
+      "load_out",
+      "current_in"
+    ],
+    [
+      "osr_1",
+      "signal_1"
+    ],
+    [
+      "osr_2",
+      "signal_2"
+    ],
+    [
+      "osr_mic",
+      "mic"
+    ],
+    [
+      "load_in",
+      "pressure_upwind"
+    ],
+    [
+      "load_in",
+      "pressure_downwind"
+    ],
+    [
+      "osr_intake",
+      "pressure_intake"
+    ],
+    [
+      "load_in",
+      "current_out"
+    ],
+    [
+      "osr_out",
+      "current_out"
+    ],
+    [
+      "osr_in",
+      "current_in"
+    ],
+    [
+      "hatch",
+      "rpm_in"
+    ],
+    [
+      "hatch",
+      "mic"
+    ],
+    [
+      "hatch",
+      "pressure_intake"
+    ],
+    [
+      "load_in",
+      "mic"
+    ],
+    [
+      "pot_1",
+      "mic"
+    ]
+  ],
+  "confidence": {
+    "load_out->current_out": 1.0,
+    "load_out->rpm_in": 1.0,
+    "load_out->rpm_out": 1.0,
+    "osr_ambient->pressure_ambient": 1.0,
+    "res_in->rpm_in": 1.0,
+    "res_out->rpm_out": 1.0,
+    "hatch->pressure_downwind": 1.0,
+    "load_out->pressure_downwind": 1.0,
+    "load_out->mic": 1.0,
+    "hatch->pressure_upwind": 1.0,
+    "hatch->rpm_out": 1.0,
+    "load_out->pressure_upwind": 1.0,
+    "pot_2->signal_2": 1.0,
+    "pot_1->signal_1": 1.0,
+    "v_1->signal_1": 1.0,
+    "v_in->current_in": 1.0,
+    "load_in->current_in": 1.0,
+    "load_in->rpm_in": 1.0,
+    "load_in->rpm_out": 1.0,
+    "v_mic->mic": 1.0,
+    "v_out->current_out": 1.0,
+    "v_2->signal_2": 1.0,
+    "pot_1->signal_2": 1.0,
+    "load_out->current_in": 1.0,
+    "osr_1->signal_1": 1.0,
+    "osr_2->signal_2": 1.0,
+    "osr_mic->mic": 1.0,
+    "load_in->pressure_upwind": 1.0,
+    "load_in->pressure_downwind": 1.0,
+    "osr_intake->pressure_intake": 1.0,
+    "load_in->current_out": 1.0,
+    "osr_out->current_out": 1.0,
+    "osr_in->current_in": 1.0,
+    "hatch->rpm_in": 0.840914,
+    "hatch->mic": 0.762089,
+    "hatch->pressure_intake": 0.502698,
+    "load_in->mic": 0.436885,
+    "pot_1->mic": 0.41754
+  },
+  "per_cause": {
+    "hatch": {
+      "n_true": 6,
+      "n_learned": 6,
+      "n_correct": 6,
+      "missed": [],
+      "spurious": []
+    },
+    "load_in": {
+      "n_true": 8,
+      "n_learned": 7,
+      "n_correct": 7,
+      "missed": [
+        "load_in->pressure_intake"
+      ],
+      "spurious": []
+    },
+    "load_out": {
+      "n_true": 8,
+      "n_learned": 7,
+      "n_correct": 7,
+      "missed": [
+        "load_out->pressure_intake"
+      ],
+      "spurious": []
+    },
+    "osr_1": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "osr_2": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "osr_ambient": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "osr_downwind": {
+      "n_true": 1,
+      "n_learned": 0,
+      "n_correct": 0,
+      "missed": [
+        "osr_downwind->pressure_downwind"
+      ],
+      "spurious": []
+    },
+    "osr_in": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "osr_intake": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "osr_mic": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "osr_out": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "osr_upwind": {
+      "n_true": 1,
+      "n_learned": 0,
+      "n_correct": 0,
+      "missed": [
+        "osr_upwind->pressure_upwind"
+      ],
+      "spurious": []
+    },
+    "pot_1": {
+      "n_true": 3,
+      "n_learned": 3,
+      "n_correct": 3,
+      "missed": [],
+      "spurious": []
+    },
+    "pot_2": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "res_in": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "res_out": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "v_1": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "v_2": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "v_in": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "v_mic": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    },
+    "v_out": {
+      "n_true": 1,
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
+    }
+  },
+  "experiments": [
+    {
+      "name": "validate_hatch_mic",
+      "target": "hatch",
+      "x_low": 0.0,
+      "x_high": 45.0,
+      "n_low": 1990,
+      "n_high": 2010
+    },
+    {
+      "name": "validate_hatch_pressures",
+      "target": "hatch",
+      "x_low": 0.0,
+      "x_high": 45.0,
+      "n_low": 21,
+      "n_high": 29
+    },
+    {
+      "name": "validate_hatch_rpms",
+      "target": "hatch",
+      "x_low": 0.0,
+      "x_high": 45.0,
+      "n_low": 117,
+      "n_high": 83
+    },
+    {
+      "name": "validate_load_in",
+      "target": "load_in",
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_low": 25,
+      "n_high": 25
+    },
+    {
+      "name": "validate_load_in_current_out",
+      "target": "load_in",
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_low": 39,
+      "n_high": 61
+    },
+    {
+      "name": "validate_load_in_mic",
+      "target": "load_in",
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_low": 93,
+      "n_high": 107
+    },
+    {
+      "name": "validate_load_out",
+      "target": "load_out",
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_low": 23,
+      "n_high": 26
+    },
+    {
+      "name": "validate_load_out_current_in",
+      "target": "load_out",
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_low": 51,
+      "n_high": 49
+    },
+    {
+      "name": "validate_load_out_mic",
+      "target": "load_out",
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_low": 95,
+      "n_high": 105
+    },
+    {
+      "name": "validate_load_out_pressure_intake",
+      "target": "load_out",
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_low": 1490,
+      "n_high": 1510
+    },
+    {
+      "name": "validate_osr_1",
+      "target": "osr_1",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 236,
+      "n_high": 264
+    },
+    {
+      "name": "validate_osr_2",
+      "target": "osr_2",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 258,
+      "n_high": 242
+    },
+    {
+      "name": "validate_osr_ambient",
+      "target": "osr_ambient",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 4045,
+      "n_high": 3955
+    },
+    {
+      "name": "validate_osr_downwind",
+      "target": "osr_downwind",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 99,
+      "n_high": 101
+    },
+    {
+      "name": "validate_osr_in",
+      "target": "osr_in",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 489,
+      "n_high": 511
+    },
+    {
+      "name": "validate_osr_intake",
+      "target": "osr_intake",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 108,
+      "n_high": 92
+    },
+    {
+      "name": "validate_osr_mic",
+      "target": "osr_mic",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 259,
+      "n_high": 241
+    },
+    {
+      "name": "validate_osr_out",
+      "target": "osr_out",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 487,
+      "n_high": 513
+    },
+    {
+      "name": "validate_osr_upwind",
+      "target": "osr_upwind",
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_low": 100,
+      "n_high": 100
+    },
+    {
+      "name": "validate_pot_1",
+      "target": "pot_1",
+      "x_low": 0.0,
+      "x_high": 255.0,
+      "n_low": 99,
+      "n_high": 101
+    },
+    {
+      "name": "validate_pot_2",
+      "target": "pot_2",
+      "x_low": 0.0,
+      "x_high": 255.0,
+      "n_low": 100,
+      "n_high": 100
+    },
+    {
+      "name": "validate_res_in",
+      "target": "res_in",
+      "x_low": 0.0,
+      "x_high": 1.0,
+      "n_low": 501,
+      "n_high": 499
+    },
+    {
+      "name": "validate_res_out",
+      "target": "res_out",
+      "x_low": 0.0,
+      "x_high": 1.0,
+      "n_low": 514,
+      "n_high": 486
+    },
+    {
+      "name": "validate_v_1",
+      "target": "v_1",
+      "x_low": 1.100000023841858,
+      "x_high": 5.0,
+      "n_low": 105,
+      "n_high": 95
+    },
+    {
+      "name": "validate_v_2",
+      "target": "v_2",
+      "x_low": 1.100000023841858,
+      "x_high": 5.0,
+      "n_low": 110,
+      "n_high": 90
+    },
+    {
+      "name": "validate_v_in",
+      "target": "v_in",
+      "x_low": 1.100000023841858,
+      "x_high": 5.0,
+      "n_low": 95,
+      "n_high": 105
+    },
+    {
+      "name": "validate_v_mic",
+      "target": "v_mic",
+      "x_low": 1.100000023841858,
+      "x_high": 5.0,
+      "n_low": 108,
+      "n_high": 92
+    },
+    {
+      "name": "validate_v_out",
+      "target": "v_out",
+      "x_low": 1.100000023841858,
+      "x_high": 5.0,
+      "n_low": 109,
+      "n_high": 91
+    }
+  ],
+  "evidence": {
+    "hatch->current_in": {
+      "best_p": 0.2397212291871933,
+      "best_experiment": "validate_hatch_rpms",
+      "best_welch_p": 0.06894851577486241,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 0.41611647202395924,
+        "validate_hatch_pressures": 0.7531381790303603,
+        "validate_hatch_rpms": 0.2397212291871933
+      }
+    },
+    "hatch->current_out": {
+      "best_p": 0.00026758181770176093,
+      "best_experiment": "validate_hatch_mic",
+      "best_welch_p": 9.250608184771499e-06,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 0.00026758181770176093,
+        "validate_hatch_pressures": 0.5634219315308516,
+        "validate_hatch_rpms": 0.1900749890914114
+      }
+    },
+    "hatch->mic": {
+      "best_p": 5.73092878469309e-16,
+      "best_experiment": "validate_hatch_mic",
+      "best_welch_p": 6.268892864866297e-14,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 5.73092878469309e-16,
+        "validate_hatch_pressures": 0.9035220869191863,
+        "validate_hatch_rpms": 0.028282717973035637
+      }
+    },
+    "hatch->pressure_ambient": {
+      "best_p": 0.08922400032964638,
+      "best_experiment": "validate_hatch_mic",
+      "best_welch_p": 0.07068946304191774,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 0.08922400032964638,
+        "validate_hatch_pressures": 0.16070005858680625,
+        "validate_hatch_rpms": 0.86956194009162
+      }
+    },
+    "hatch->pressure_downwind": {
+      "best_p": 2.7112399413827836e-121,
+      "best_experiment": "validate_hatch_mic",
+      "best_welch_p": 3.5944645012574065e-128,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 2.7112399413827836e-121,
+        "validate_hatch_pressures": 2.97055675947442e-14,
+        "validate_hatch_rpms": 7.094057965557674e-23
+      }
+    },
+    "hatch->pressure_intake": {
+      "best_p": 8.831465245917449e-11,
+      "best_experiment": "validate_hatch_pressures",
+      "best_welch_p": 1.6090912843491165e-12,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 0.5434683322459815,
+        "validate_hatch_pressures": 8.831465245917449e-11,
+        "validate_hatch_rpms": 0.001181693181678662
+      }
+    },
+    "hatch->pressure_upwind": {
+      "best_p": 1.3363260865202453e-91,
+      "best_experiment": "validate_hatch_mic",
+      "best_welch_p": 4.621100989608441e-118,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 1.3363260865202453e-91,
+        "validate_hatch_pressures": 2.97055675947442e-14,
+        "validate_hatch_rpms": 2.7481036884255215e-17
+      }
+    },
+    "hatch->rpm_in": {
+      "best_p": 1.5195801706030712e-17,
+      "best_experiment": "validate_hatch_rpms",
+      "best_welch_p": 5.337546357177016e-18,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 2.627824573417397e-08,
+        "validate_hatch_pressures": 0.002262261179815583,
+        "validate_hatch_rpms": 1.5195801706030712e-17
+      }
+    },
+    "hatch->rpm_out": {
+      "best_p": 3.768387998377026e-77,
+      "best_experiment": "validate_hatch_mic",
+      "best_welch_p": 2.4664006177392408e-92,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 3.768387998377026e-77,
+        "validate_hatch_pressures": 0.8959861953523688,
+        "validate_hatch_rpms": 3.9721868948301505e-58
+      }
+    },
+    "hatch->signal_1": {
+      "best_p": 0.04490100088790265,
+      "best_experiment": "validate_hatch_pressures",
+      "best_welch_p": 0.13406432400243762,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 0.3463682528963656,
+        "validate_hatch_pressures": 0.04490100088790265,
+        "validate_hatch_rpms": 0.6310004235883021
+      }
+    },
+    "hatch->signal_2": {
+      "best_p": 0.8543158392740007,
+      "best_experiment": "validate_hatch_pressures",
+      "best_welch_p": 0.9940894739214203,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_hatch_mic": 0.9685331237674766,
+        "validate_hatch_pressures": 0.8543158392740007,
+        "validate_hatch_rpms": 0.9996458703262746
+      }
+    },
+    "load_in->current_in": {
+      "best_p": 3.598023703683461e-59,
+      "best_experiment": "validate_load_in_mic",
+      "best_welch_p": 1.0547580127053158e-193,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 1.582145720489723e-14,
+        "validate_load_in_current_out": 2.218789500927618e-28,
+        "validate_load_in_mic": 3.598023703683461e-59
+      }
+    },
+    "load_in->current_out": {
+      "best_p": 1.7661786306333925e-22,
+      "best_experiment": "validate_load_in_current_out",
+      "best_welch_p": 1.6609370804604108e-25,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 0.03561137027640743,
+        "validate_load_in_current_out": 1.7661786306333925e-22,
+        "validate_load_in_mic": 0.00023623368505849273
+      }
+    },
+    "load_in->mic": {
+      "best_p": 1.8293404988419099e-09,
+      "best_experiment": "validate_load_in_mic",
+      "best_welch_p": 2.8736809926324167e-09,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 0.014838084605848645,
+        "validate_load_in_current_out": 0.022167747744247526,
+        "validate_load_in_mic": 1.8293404988419099e-09
+      }
+    },
+    "load_in->pressure_ambient": {
+      "best_p": 0.4088092153080724,
+      "best_experiment": "validate_load_in_current_out",
+      "best_welch_p": 0.2555997052644004,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 0.4754535018190584,
+        "validate_load_in_current_out": 0.4088092153080724,
+        "validate_load_in_mic": 0.9817046319436963
+      }
+    },
+    "load_in->pressure_downwind": {
+      "best_p": 2.218789500927618e-28,
+      "best_experiment": "validate_load_in_current_out",
+      "best_welch_p": 2.582468181039086e-40,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 1.582145720489723e-14,
+        "validate_load_in_current_out": 2.218789500927618e-28,
+        "validate_load_in_mic": 2.7384318231269035e-18
+      }
+    },
+    "load_in->pressure_intake": {
+      "best_p": 2.514140300058604e-07,
+      "best_experiment": "validate_load_in",
+      "best_welch_p": 1.7351128232773812e-10,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 2.514140300058604e-07,
+        "validate_load_in_current_out": 3.959802398528011e-05,
+        "validate_load_in_mic": 0.0032090453574978917
+      }
+    },
+    "load_in->pressure_upwind": {
+      "best_p": 1.570851011891546e-28,
+      "best_experiment": "validate_load_in_mic",
+      "best_welch_p": 2.1886644785650607e-34,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 1.582145720489723e-14,
+        "validate_load_in_current_out": 2.218789500927618e-28,
+        "validate_load_in_mic": 1.570851011891546e-28
+      }
+    },
+    "load_in->rpm_in": {
+      "best_p": 3.598023703683461e-59,
+      "best_experiment": "validate_load_in_mic",
+      "best_welch_p": 0.0,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 1.582145720489723e-14,
+        "validate_load_in_current_out": 2.218789500927618e-28,
+        "validate_load_in_mic": 3.598023703683461e-59
+      }
+    },
+    "load_in->rpm_out": {
+      "best_p": 3.598023703683461e-59,
+      "best_experiment": "validate_load_in_mic",
+      "best_welch_p": 0.0,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 1.582145720489723e-14,
+        "validate_load_in_current_out": 2.218789500927618e-28,
+        "validate_load_in_mic": 3.598023703683461e-59
+      }
+    },
+    "load_in->signal_1": {
+      "best_p": 0.32590361972855375,
+      "best_experiment": "validate_load_in_mic",
+      "best_welch_p": 0.3908065907473198,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 0.7102038997076623,
+        "validate_load_in_current_out": 0.6599068497536814,
+        "validate_load_in_mic": 0.32590361972855375
+      }
+    },
+    "load_in->signal_2": {
+      "best_p": 0.6630027911219427,
+      "best_experiment": "validate_load_in_mic",
+      "best_welch_p": 0.11354750729983225,
+      "n_experiments": 3,
+      "per_experiment_p": {
+        "validate_load_in": 0.7102038997076623,
+        "validate_load_in_current_out": 0.8204501879628286,
+        "validate_load_in_mic": 0.6630027911219427
+      }
+    },
+    "load_out->current_in": {
+      "best_p": 1.3612411218565928e-39,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 4.295108576218353e-58,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 0.16389561916149947,
+        "validate_load_out_current_in": 1.1243452096372822e-08,
+        "validate_load_out_mic": 3.074150565395172e-06,
+        "validate_load_out_pressure_intake": 1.3612411218565928e-39
+      }
+    },
+    "load_out->current_out": {
+      "best_p": 0.0,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 0.0,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 3.427982394394399e-14,
+        "validate_load_out_current_in": 2.0219772163693417e-29,
+        "validate_load_out_mic": 2.8328647217327884e-59,
+        "validate_load_out_pressure_intake": 0.0
+      }
+    },
+    "load_out->mic": {
+      "best_p": 3.1760108290037435e-110,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 2.1958076502705134e-70,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 0.0011134234361468843,
+        "validate_load_out_current_in": 0.3511683317556898,
+        "validate_load_out_mic": 2.7460196396412356e-07,
+        "validate_load_out_pressure_intake": 3.1760108290037435e-110
+      }
+    },
+    "load_out->pressure_ambient": {
+      "best_p": 0.09874424637341432,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 0.19496891577439288,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 0.8791732024325569,
+        "validate_load_out_current_in": 0.884374482863926,
+        "validate_load_out_mic": 0.9347908948672418,
+        "validate_load_out_pressure_intake": 0.09874424637341432
+      }
+    },
+    "load_out->pressure_downwind": {
+      "best_p": 5.602137652295126e-121,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 9.427247864547913e-55,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 3.427982394394399e-14,
+        "validate_load_out_current_in": 9.697688180318904e-20,
+        "validate_load_out_mic": 5.479358389573975e-52,
+        "validate_load_out_pressure_intake": 5.602137652295126e-121
+      }
+    },
+    "load_out->pressure_intake": {
+      "best_p": 0.08202519930320067,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 0.08224995418245835,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 0.1134842961748586,
+        "validate_load_out_current_in": 0.08575769074661427,
+        "validate_load_out_mic": 0.3507092314596564,
+        "validate_load_out_pressure_intake": 0.08202519930320067
+      }
+    },
+    "load_out->pressure_upwind": {
+      "best_p": 1.0852929118602152e-65,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 1.1285754117194881e-32,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 3.427982394394399e-14,
+        "validate_load_out_current_in": 1.4584259885021439e-10,
+        "validate_load_out_mic": 8.540903586699683e-38,
+        "validate_load_out_pressure_intake": 1.0852929118602152e-65
+      }
+    },
+    "load_out->rpm_in": {
+      "best_p": 0.0,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 0.0,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 3.427982394394399e-14,
+        "validate_load_out_current_in": 2.0219772163693417e-29,
+        "validate_load_out_mic": 2.8328647217327884e-59,
+        "validate_load_out_pressure_intake": 0.0
+      }
+    },
+    "load_out->rpm_out": {
+      "best_p": 0.0,
+      "best_experiment": "validate_load_out_pressure_intake",
+      "best_welch_p": 0.0,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 3.427982394394399e-14,
+        "validate_load_out_current_in": 2.0219772163693417e-29,
+        "validate_load_out_mic": 2.8328647217327884e-59,
+        "validate_load_out_pressure_intake": 0.0
+      }
+    },
+    "load_out->signal_1": {
+      "best_p": 0.3282711935288005,
+      "best_experiment": "validate_load_out_mic",
+      "best_welch_p": 0.05196823006174543,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 0.9312448004968749,
+        "validate_load_out_current_in": 0.40394363097198427,
+        "validate_load_out_mic": 0.3282711935288005,
+        "validate_load_out_pressure_intake": 0.6144011766630717
+      }
+    },
+    "load_out->signal_2": {
+      "best_p": 0.7188374501769151,
+      "best_experiment": "validate_load_out",
+      "best_welch_p": 0.8783934022470004,
+      "n_experiments": 4,
+      "per_experiment_p": {
+        "validate_load_out": 0.7188374501769151,
+        "validate_load_out_current_in": 0.8955420786706525,
+        "validate_load_out_mic": 0.8619113112549823,
+        "validate_load_out_pressure_intake": 0.9999999999999994
+      }
+    },
+    "osr_1->current_in": {
+      "best_p": 0.33616437057243803,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.3121752489576666,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.33616437057243803
+      }
+    },
+    "osr_1->current_out": {
+      "best_p": 0.014847532637626174,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.01693483142954601,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.014847532637626174
+      }
+    },
+    "osr_1->mic": {
+      "best_p": 0.9428446374062504,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.957503919435784,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.9428446374062504
+      }
+    },
+    "osr_1->pressure_ambient": {
+      "best_p": 0.02042672551566907,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.006533462562520295,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.02042672551566907
+      }
+    },
+    "osr_1->pressure_downwind": {
+      "best_p": 0.010047327183985,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.04049230780518849,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.010047327183985
+      }
+    },
+    "osr_1->pressure_intake": {
+      "best_p": 0.09562511149578477,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.255202952566794,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.09562511149578477
+      }
+    },
+    "osr_1->pressure_upwind": {
+      "best_p": 0.001370662620918175,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.09464291082358002,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.001370662620918175
+      }
+    },
+    "osr_1->rpm_in": {
+      "best_p": 0.6814542786938085,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.5853634538628122,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.6814542786938085
+      }
+    },
+    "osr_1->rpm_out": {
+      "best_p": 0.1380231385068614,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.09235202546973917,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.1380231385068614
+      }
+    },
+    "osr_1->signal_1": {
+      "best_p": 6.871850434273921e-36,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.10173525681730404,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 6.871850434273921e-36
+      }
+    },
+    "osr_1->signal_2": {
+      "best_p": 0.42112157537574046,
+      "best_experiment": "validate_osr_1",
+      "best_welch_p": 0.19607135689417543,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_1": 0.42112157537574046
+      }
+    },
+    "osr_2->current_in": {
+      "best_p": 0.8241363650626216,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.6302582942398477,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.8241363650626216
+      }
+    },
+    "osr_2->current_out": {
+      "best_p": 0.2927417165948145,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.15501753896477508,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.2927417165948145
+      }
+    },
+    "osr_2->mic": {
+      "best_p": 0.02087634352111754,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.05156790141678552,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.02087634352111754
+      }
+    },
+    "osr_2->pressure_ambient": {
+      "best_p": 0.8220751556771734,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.7511807225988473,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.8220751556771734
+      }
+    },
+    "osr_2->pressure_downwind": {
+      "best_p": 0.9714256551848447,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.8100770966840429,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.9714256551848447
+      }
+    },
+    "osr_2->pressure_intake": {
+      "best_p": 0.9907065379288806,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.7576900024036086,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.9907065379288806
+      }
+    },
+    "osr_2->pressure_upwind": {
+      "best_p": 0.9449388962996179,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.707420503128523,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.9449388962996179
+      }
+    },
+    "osr_2->rpm_in": {
+      "best_p": 0.8813357112148605,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.9131251490298198,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.8813357112148605
+      }
+    },
+    "osr_2->rpm_out": {
+      "best_p": 0.9854747976465417,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.7233157293637218,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.9854747976465417
+      }
+    },
+    "osr_2->signal_1": {
+      "best_p": 0.46634714698819285,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.6425158051267833,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 0.46634714698819285
+      }
+    },
+    "osr_2->signal_2": {
+      "best_p": 9.456854942243451e-35,
+      "best_experiment": "validate_osr_2",
+      "best_welch_p": 0.1804001919323623,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_2": 9.456854942243451e-35
+      }
+    },
+    "osr_ambient->current_in": {
+      "best_p": 0.5702149824373165,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.8357406726162231,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.5702149824373165
+      }
+    },
+    "osr_ambient->current_out": {
+      "best_p": 0.9337604887159703,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.9574343439523061,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.9337604887159703
+      }
+    },
+    "osr_ambient->mic": {
+      "best_p": 0.9771411468363783,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.5174538713229299,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.9771411468363783
+      }
+    },
+    "osr_ambient->pressure_ambient": {
+      "best_p": 1.525276229401835e-284,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 2.432877503155087e-68,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 1.525276229401835e-284
+      }
+    },
+    "osr_ambient->pressure_downwind": {
+      "best_p": 0.37868631364788813,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.31819715384962777,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.37868631364788813
+      }
+    },
+    "osr_ambient->pressure_intake": {
+      "best_p": 0.06335098618274651,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.5211035272950064,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.06335098618274651
+      }
+    },
+    "osr_ambient->pressure_upwind": {
+      "best_p": 0.5247504684795229,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.3325055049498738,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.5247504684795229
+      }
+    },
+    "osr_ambient->rpm_in": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 1.0
+      }
+    },
+    "osr_ambient->rpm_out": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 1.0
+      }
+    },
+    "osr_ambient->signal_1": {
+      "best_p": 0.9993099793621425,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.38786960883363547,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.9993099793621425
+      }
+    },
+    "osr_ambient->signal_2": {
+      "best_p": 0.9999999888687994,
+      "best_experiment": "validate_osr_ambient",
+      "best_welch_p": 0.7203106739283027,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_ambient": 0.9999999888687994
+      }
+    },
+    "osr_downwind->current_in": {
+      "best_p": 0.7236373410302277,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.5759866146883321,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.7236373410302277
+      }
+    },
+    "osr_downwind->current_out": {
+      "best_p": 0.7344785204663863,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.8321304709010028,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.7344785204663863
+      }
+    },
+    "osr_downwind->mic": {
+      "best_p": 0.5950503156918614,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.653055782673715,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.5950503156918614
+      }
+    },
+    "osr_downwind->pressure_ambient": {
+      "best_p": 0.4058167775041946,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.24629443004262286,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.4058167775041946
+      }
+    },
+    "osr_downwind->pressure_downwind": {
+      "best_p": 1.67127725660931e-05,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.513522126192931,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 1.67127725660931e-05
+      }
+    },
+    "osr_downwind->pressure_intake": {
+      "best_p": 0.793759286277323,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.9158929379148518,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.793759286277323
+      }
+    },
+    "osr_downwind->pressure_upwind": {
+      "best_p": 0.6449505013892483,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.888973111807905,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.6449505013892483
+      }
+    },
+    "osr_downwind->rpm_in": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 1.0
+      }
+    },
+    "osr_downwind->rpm_out": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 1.0
+      }
+    },
+    "osr_downwind->signal_1": {
+      "best_p": 0.6561523399320132,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.27856254719333895,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.6561523399320132
+      }
+    },
+    "osr_downwind->signal_2": {
+      "best_p": 0.20364113627196376,
+      "best_experiment": "validate_osr_downwind",
+      "best_welch_p": 0.02030617723052041,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_downwind": 0.20364113627196376
+      }
+    },
+    "osr_in->current_in": {
+      "best_p": 9.2092144587049e-22,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.4338497007001141,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 9.2092144587049e-22
+      }
+    },
+    "osr_in->current_out": {
+      "best_p": 0.8269036996011377,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.8208806351735998,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.8269036996011377
+      }
+    },
+    "osr_in->mic": {
+      "best_p": 0.4654881680543638,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.3100850641352656,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.4654881680543638
+      }
+    },
+    "osr_in->pressure_ambient": {
+      "best_p": 0.48078042220069744,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.8725348909300682,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.48078042220069744
+      }
+    },
+    "osr_in->pressure_downwind": {
+      "best_p": 0.5731593469942122,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.6751615451901489,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.5731593469942122
+      }
+    },
+    "osr_in->pressure_intake": {
+      "best_p": 0.3709059528268624,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.32174521376701026,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.3709059528268624
+      }
+    },
+    "osr_in->pressure_upwind": {
+      "best_p": 0.8347476621796392,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.6537300127619701,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.8347476621796392
+      }
+    },
+    "osr_in->rpm_in": {
+      "best_p": 0.7090262316837166,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.8797452230745656,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.7090262316837166
+      }
+    },
+    "osr_in->rpm_out": {
+      "best_p": 0.8079616185908877,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.928525757433667,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.8079616185908877
+      }
+    },
+    "osr_in->signal_1": {
+      "best_p": 0.8925777684441213,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.9207358789900623,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.8925777684441213
+      }
+    },
+    "osr_in->signal_2": {
+      "best_p": 0.9567488969270832,
+      "best_experiment": "validate_osr_in",
+      "best_welch_p": 0.9730339119905124,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_in": 0.9567488969270832
+      }
+    },
+    "osr_intake->current_in": {
+      "best_p": 0.9648988743832985,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.6201132546303766,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.9648988743832985
+      }
+    },
+    "osr_intake->current_out": {
+      "best_p": 0.022784972235745733,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.007179502308133504,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.022784972235745733
+      }
+    },
+    "osr_intake->mic": {
+      "best_p": 0.8628771828723152,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.7044799951538198,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.8628771828723152
+      }
+    },
+    "osr_intake->pressure_ambient": {
+      "best_p": 0.42938314133582095,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.21433083766111743,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.42938314133582095
+      }
+    },
+    "osr_intake->pressure_downwind": {
+      "best_p": 0.4938806851129515,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.21697751723737196,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.4938806851129515
+      }
+    },
+    "osr_intake->pressure_intake": {
+      "best_p": 1.0849017015061662e-23,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 9.183900413737427e-18,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 1.0849017015061662e-23
+      }
+    },
+    "osr_intake->pressure_upwind": {
+      "best_p": 0.3439727891523487,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.3100212061559701,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.3439727891523487
+      }
+    },
+    "osr_intake->rpm_in": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 1.0
+      }
+    },
+    "osr_intake->rpm_out": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 1.0
+      }
+    },
+    "osr_intake->signal_1": {
+      "best_p": 0.5118437723673762,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.6156313383324462,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.5118437723673762
+      }
+    },
+    "osr_intake->signal_2": {
+      "best_p": 0.974510443469293,
+      "best_experiment": "validate_osr_intake",
+      "best_welch_p": 0.8970897336926413,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_intake": 0.974510443469293
+      }
+    },
+    "osr_mic->current_in": {
+      "best_p": 0.328281099599644,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.31549732566837463,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.328281099599644
+      }
+    },
+    "osr_mic->current_out": {
+      "best_p": 0.6375236202534569,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.40692185471681486,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.6375236202534569
+      }
+    },
+    "osr_mic->mic": {
+      "best_p": 1.0236000763989335e-32,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.7978020684503911,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 1.0236000763989335e-32
+      }
+    },
+    "osr_mic->pressure_ambient": {
+      "best_p": 0.6158136497445258,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.6971854859745499,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.6158136497445258
+      }
+    },
+    "osr_mic->pressure_downwind": {
+      "best_p": 0.2893658824401456,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.37298901224986447,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.2893658824401456
+      }
+    },
+    "osr_mic->pressure_intake": {
+      "best_p": 0.11778045317518661,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.13812158741840438,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.11778045317518661
+      }
+    },
+    "osr_mic->pressure_upwind": {
+      "best_p": 0.1780896633198883,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.24800527625996827,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.1780896633198883
+      }
+    },
+    "osr_mic->rpm_in": {
+      "best_p": 0.7172570563062692,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.37750425498214296,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.7172570563062692
+      }
+    },
+    "osr_mic->rpm_out": {
+      "best_p": 0.8695026807571573,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.9558823413098678,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.8695026807571573
+      }
+    },
+    "osr_mic->signal_1": {
+      "best_p": 0.6885550880972666,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.7741358100831642,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.6885550880972666
+      }
+    },
+    "osr_mic->signal_2": {
+      "best_p": 0.6466262477714133,
+      "best_experiment": "validate_osr_mic",
+      "best_welch_p": 0.9094621476355231,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_mic": 0.6466262477714133
+      }
+    },
+    "osr_out->current_in": {
+      "best_p": 0.520512103082532,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.531681569388153,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.520512103082532
+      }
+    },
+    "osr_out->current_out": {
+      "best_p": 2.499254494926867e-22,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.1334041789718305,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 2.499254494926867e-22
+      }
+    },
+    "osr_out->mic": {
+      "best_p": 0.5669865077041136,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.3478847277393094,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.5669865077041136
+      }
+    },
+    "osr_out->pressure_ambient": {
+      "best_p": 0.4592230449707459,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.5842196749659614,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.4592230449707459
+      }
+    },
+    "osr_out->pressure_downwind": {
+      "best_p": 0.4558865838728608,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.42054180395046326,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.4558865838728608
+      }
+    },
+    "osr_out->pressure_intake": {
+      "best_p": 0.5349608754547114,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.36964010980048245,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.5349608754547114
+      }
+    },
+    "osr_out->pressure_upwind": {
+      "best_p": 0.7391378674281989,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.5393988352297236,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.7391378674281989
+      }
+    },
+    "osr_out->rpm_in": {
+      "best_p": 0.5975960196309281,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.6099192296999524,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.5975960196309281
+      }
+    },
+    "osr_out->rpm_out": {
+      "best_p": 0.8576024838848265,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.983869514584757,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.8576024838848265
+      }
+    },
+    "osr_out->signal_1": {
+      "best_p": 0.9999757466252158,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.6097525658953931,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.9999757466252158
+      }
+    },
+    "osr_out->signal_2": {
+      "best_p": 0.9999928878914056,
+      "best_experiment": "validate_osr_out",
+      "best_welch_p": 0.5713326910263551,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_out": 0.9999928878914056
+      }
+    },
+    "osr_upwind->current_in": {
+      "best_p": 0.7020569828664881,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.8925709929718523,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.7020569828664881
+      }
+    },
+    "osr_upwind->current_out": {
+      "best_p": 0.7020569828664881,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.6469226296887102,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.7020569828664881
+      }
+    },
+    "osr_upwind->mic": {
+      "best_p": 0.2819416298082479,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.4819117095372015,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.2819416298082479
+      }
+    },
+    "osr_upwind->pressure_ambient": {
+      "best_p": 0.8154147124661313,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.8361736978394453,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.8154147124661313
+      }
+    },
+    "osr_upwind->pressure_downwind": {
+      "best_p": 0.8154147124661313,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.8442460863487893,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.8154147124661313
+      }
+    },
+    "osr_upwind->pressure_intake": {
+      "best_p": 0.21117008625127576,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.9650978962644485,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.21117008625127576
+      }
+    },
+    "osr_upwind->pressure_upwind": {
+      "best_p": 8.001543644272532e-07,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.14946287759594787,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 8.001543644272532e-07
+      }
+    },
+    "osr_upwind->rpm_in": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 1.0
+      }
+    },
+    "osr_upwind->rpm_out": {
+      "best_p": 1.0,
+      "best_experiment": "",
+      "best_welch_p": 1.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 1.0
+      }
+    },
+    "osr_upwind->signal_1": {
+      "best_p": 0.5830090612540064,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.13842247794784432,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.5830090612540064
+      }
+    },
+    "osr_upwind->signal_2": {
+      "best_p": 0.7020569828664881,
+      "best_experiment": "validate_osr_upwind",
+      "best_welch_p": 0.21515910736357652,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_osr_upwind": 0.7020569828664881
+      }
+    },
+    "pot_1->current_in": {
+      "best_p": 0.7797413377390615,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.5793609451737203,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.7797413377390615
+      }
+    },
+    "pot_1->current_out": {
+      "best_p": 0.1486309452324283,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.07012047245626596,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.1486309452324283
+      }
+    },
+    "pot_1->mic": {
+      "best_p": 4.45853484359975e-09,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 2.2534006811001478e-05,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 4.45853484359975e-09
+      }
+    },
+    "pot_1->pressure_ambient": {
+      "best_p": 0.37322958043402693,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.6314687111882235,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.37322958043402693
+      }
+    },
+    "pot_1->pressure_downwind": {
+      "best_p": 0.39635013532044255,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.12397045187660914,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.39635013532044255
+      }
+    },
+    "pot_1->pressure_intake": {
+      "best_p": 0.133516457000051,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.09646637668518404,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.133516457000051
+      }
+    },
+    "pot_1->pressure_upwind": {
+      "best_p": 0.0435801189650825,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.007151536329027969,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.0435801189650825
+      }
+    },
+    "pot_1->rpm_in": {
+      "best_p": 0.0914861655860415,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.1847175933545084,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.0914861655860415
+      }
+    },
+    "pot_1->rpm_out": {
+      "best_p": 0.27250208023685696,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 0.27520134427991594,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 0.27250208023685696
+      }
+    },
+    "pot_1->signal_1": {
+      "best_p": 2.230848300131498e-59,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 2.8523911958374884e-70,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 2.230848300131498e-59
+      }
+    },
+    "pot_1->signal_2": {
+      "best_p": 1.1486637897377087e-55,
+      "best_experiment": "validate_pot_1",
+      "best_welch_p": 1.0028691111957747e-68,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_1": 1.1486637897377087e-55
+      }
+    },
+    "pot_2->current_in": {
+      "best_p": 0.2819416298082479,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.12585029381760662,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.2819416298082479
+      }
+    },
+    "pot_2->current_out": {
+      "best_p": 0.2819416298082479,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.12047400846415292,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.2819416298082479
+      }
+    },
+    "pot_2->mic": {
+      "best_p": 0.5830090612540064,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.8139763772204073,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.5830090612540064
+      }
+    },
+    "pot_2->pressure_ambient": {
+      "best_p": 0.8154147124661313,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.5190118605496299,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.8154147124661313
+      }
+    },
+    "pot_2->pressure_downwind": {
+      "best_p": 0.9084105017744525,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.7412673456997839,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.9084105017744525
+      }
+    },
+    "pot_2->pressure_intake": {
+      "best_p": 0.9684099261397212,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.6754242221273938,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.9684099261397212
+      }
+    },
+    "pot_2->pressure_upwind": {
+      "best_p": 0.7020569828664881,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.3040938774514348,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.7020569828664881
+      }
+    },
+    "pot_2->rpm_in": {
+      "best_p": 0.9084105017744525,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.5939527441442579,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.9084105017744525
+      }
+    },
+    "pot_2->rpm_out": {
+      "best_p": 0.9942356257694902,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.6702642925515379,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.9942356257694902
+      }
+    },
+    "pot_2->signal_1": {
+      "best_p": 0.5830090612540064,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 0.690846170688795,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 0.5830090612540064
+      }
+    },
+    "pot_2->signal_2": {
+      "best_p": 2.2087606931995054e-59,
+      "best_experiment": "validate_pot_2",
+      "best_welch_p": 2.2833954639215346e-65,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_pot_2": 2.2087606931995054e-59
+      }
+    },
+    "res_in->current_in": {
+      "best_p": 0.593641652926691,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.9646398300250993,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.593641652926691
+      }
+    },
+    "res_in->current_out": {
+      "best_p": 0.7764446667293228,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.8638938615228049,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.7764446667293228
+      }
+    },
+    "res_in->mic": {
+      "best_p": 0.45156602849925714,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.8402387639316816,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.45156602849925714
+      }
+    },
+    "res_in->pressure_ambient": {
+      "best_p": 0.4444815882413568,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.5743835990296278,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.4444815882413568
+      }
+    },
+    "res_in->pressure_downwind": {
+      "best_p": 0.9326418075380452,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.7170258021483583,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.9326418075380452
+      }
+    },
+    "res_in->pressure_intake": {
+      "best_p": 0.9797265497666986,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.8605273661829183,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.9797265497666986
+      }
+    },
+    "res_in->pressure_upwind": {
+      "best_p": 0.7405470244545397,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.26196220931179093,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.7405470244545397
+      }
+    },
+    "res_in->rpm_in": {
+      "best_p": 1.3916535936907331e-152,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.7538599175713646,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 1.3916535936907331e-152
+      }
+    },
+    "res_in->rpm_out": {
+      "best_p": 0.36970290548318474,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.12175026530786412,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.36970290548318474
+      }
+    },
+    "res_in->signal_1": {
+      "best_p": 0.37228493796672557,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.2329372123410924,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.37228493796672557
+      }
+    },
+    "res_in->signal_2": {
+      "best_p": 0.9883069050518236,
+      "best_experiment": "validate_res_in",
+      "best_welch_p": 0.5611746564823166,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_in": 0.9883069050518236
+      }
+    },
+    "res_out->current_in": {
+      "best_p": 0.944238329106199,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.577082315518599,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.944238329106199
+      }
+    },
+    "res_out->current_out": {
+      "best_p": 0.07341753319938564,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.25038970641403346,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.07341753319938564
+      }
+    },
+    "res_out->mic": {
+      "best_p": 0.8675411406773218,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.9603032791832691,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.8675411406773218
+      }
+    },
+    "res_out->pressure_ambient": {
+      "best_p": 0.8120530679955784,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.5124203424038078,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.8120530679955784
+      }
+    },
+    "res_out->pressure_downwind": {
+      "best_p": 0.13721115989938487,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.06991251639853148,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.13721115989938487
+      }
+    },
+    "res_out->pressure_intake": {
+      "best_p": 0.6588278038941688,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.39414575413449526,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.6588278038941688
+      }
+    },
+    "res_out->pressure_upwind": {
+      "best_p": 0.8510655633716633,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.7556113912285339,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.8510655633716633
+      }
+    },
+    "res_out->rpm_in": {
+      "best_p": 0.9999999999999996,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.7811281896312969,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.9999999999999996
+      }
+    },
+    "res_out->rpm_out": {
+      "best_p": 8.30536096381912e-122,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.3500245739389935,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 8.30536096381912e-122
+      }
+    },
+    "res_out->signal_1": {
+      "best_p": 0.6091864128811988,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.6312842043761022,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.6091864128811988
+      }
+    },
+    "res_out->signal_2": {
+      "best_p": 0.9992040821764748,
+      "best_experiment": "validate_res_out",
+      "best_welch_p": 0.8474856376032689,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_res_out": 0.9992040821764748
+      }
+    },
+    "v_1->current_in": {
+      "best_p": 0.07153435929097846,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.0035639649943728325,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.07153435929097846
+      }
+    },
+    "v_1->current_out": {
+      "best_p": 0.46006695715930124,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.5772990038097608,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.46006695715930124
+      }
+    },
+    "v_1->mic": {
+      "best_p": 0.24184850680032363,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.16646240465191925,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.24184850680032363
+      }
+    },
+    "v_1->pressure_ambient": {
+      "best_p": 0.9691091808520566,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.9758545641334179,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.9691091808520566
+      }
+    },
+    "v_1->pressure_downwind": {
+      "best_p": 0.8619113112549823,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.9465252355775581,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.8619113112549823
+      }
+    },
+    "v_1->pressure_intake": {
+      "best_p": 0.47618703970514104,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.5530517913749057,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.47618703970514104
+      }
+    },
+    "v_1->pressure_upwind": {
+      "best_p": 0.921056788037443,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.24216423032543907,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.921056788037443
+      }
+    },
+    "v_1->rpm_in": {
+      "best_p": 0.4337443812432783,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.20545545524382544,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.4337443812432783
+      }
+    },
+    "v_1->rpm_out": {
+      "best_p": 0.8522443729265703,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.6580627866473823,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.8522443729265703
+      }
+    },
+    "v_1->signal_1": {
+      "best_p": 2.8328647217327884e-59,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 3.7928531793766084e-293,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 2.8328647217327884e-59
+      }
+    },
+    "v_1->signal_2": {
+      "best_p": 0.007617764530397189,
+      "best_experiment": "validate_v_1",
+      "best_welch_p": 0.0038476437100337783,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_1": 0.007617764530397189
+      }
+    },
+    "v_2->current_in": {
+      "best_p": 0.5779745612688864,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.6808923998752406,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.5779745612688864
+      }
+    },
+    "v_2->current_out": {
+      "best_p": 0.45361602104640825,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.5293651644161348,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.45361602104640825
+      }
+    },
+    "v_2->mic": {
+      "best_p": 0.5898556026705903,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.8690954991429489,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.5898556026705903
+      }
+    },
+    "v_2->pressure_ambient": {
+      "best_p": 0.9213061941785515,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.8681995252183532,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.9213061941785515
+      }
+    },
+    "v_2->pressure_downwind": {
+      "best_p": 0.9674879048859292,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.6450539170814159,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.9674879048859292
+      }
+    },
+    "v_2->pressure_intake": {
+      "best_p": 0.6976113138072452,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.8863967871821551,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.6976113138072452
+      }
+    },
+    "v_2->pressure_upwind": {
+      "best_p": 0.6737179237889558,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.627541549924447,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.6737179237889558
+      }
+    },
+    "v_2->rpm_in": {
+      "best_p": 0.8809773806125757,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.9274520331316924,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.8809773806125757
+      }
+    },
+    "v_2->rpm_out": {
+      "best_p": 0.7564014836590417,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.2356712206272478,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.7564014836590417
+      }
+    },
+    "v_2->signal_1": {
+      "best_p": 0.8012073170930845,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 0.5386759571806329,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 0.8012073170930845
+      }
+    },
+    "v_2->signal_2": {
+      "best_p": 5.984044169728316e-59,
+      "best_experiment": "validate_v_2",
+      "best_welch_p": 4.644642849205507e-308,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_2": 5.984044169728316e-59
+      }
+    },
+    "v_in->current_in": {
+      "best_p": 2.8328647217327884e-59,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 2.8328647217327884e-59
+      }
+    },
+    "v_in->current_out": {
+      "best_p": 0.332792246322031,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.327108936966883,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.332792246322031
+      }
+    },
+    "v_in->mic": {
+      "best_p": 0.6861008479914914,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.2332573687911756,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.6861008479914914
+      }
+    },
+    "v_in->pressure_ambient": {
+      "best_p": 0.49810608124386546,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.32229565269727184,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.49810608124386546
+      }
+    },
+    "v_in->pressure_downwind": {
+      "best_p": 0.2635434484291791,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.36212219640235466,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.2635434484291791
+      }
+    },
+    "v_in->pressure_intake": {
+      "best_p": 0.5554718725393899,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.22897008947485892,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.5554718725393899
+      }
+    },
+    "v_in->pressure_upwind": {
+      "best_p": 0.47618703970514104,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.2997226411022348,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.47618703970514104
+      }
+    },
+    "v_in->rpm_in": {
+      "best_p": 0.6562514091517874,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.9676785108534232,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.6562514091517874
+      }
+    },
+    "v_in->rpm_out": {
+      "best_p": 0.6741765223858244,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.7949429089072876,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.6741765223858244
+      }
+    },
+    "v_in->signal_1": {
+      "best_p": 0.014569639399868177,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.04057582830306876,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.014569639399868177
+      }
+    },
+    "v_in->signal_2": {
+      "best_p": 0.2382471933712222,
+      "best_experiment": "validate_v_in",
+      "best_welch_p": 0.025285518455789774,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_in": 0.2382471933712222
+      }
+    },
+    "v_mic->current_in": {
+      "best_p": 0.06084308694964282,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.10167351260356564,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.06084308694964282
+      }
+    },
+    "v_mic->current_out": {
+      "best_p": 0.7005484512527906,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.7759768681780281,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.7005484512527906
+      }
+    },
+    "v_mic->mic": {
+      "best_p": 4.178350107503371e-59,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 2.5822028621319065e-133,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 4.178350107503371e-59
+      }
+    },
+    "v_mic->pressure_ambient": {
+      "best_p": 0.7151091768854517,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.40311064566048255,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.7151091768854517
+      }
+    },
+    "v_mic->pressure_downwind": {
+      "best_p": 0.7476457399287969,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.7229755092062793,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.7476457399287969
+      }
+    },
+    "v_mic->pressure_intake": {
+      "best_p": 0.8427932818508447,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.7624164790304028,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.8427932818508447
+      }
+    },
+    "v_mic->pressure_upwind": {
+      "best_p": 0.9140133627528124,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.7633353954290155,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.9140133627528124
+      }
+    },
+    "v_mic->rpm_in": {
+      "best_p": 0.6961463782218503,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.8601047929269555,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.6961463782218503
+      }
+    },
+    "v_mic->rpm_out": {
+      "best_p": 0.6961463782218503,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.37787821945447897,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.6961463782218503
+      }
+    },
+    "v_mic->signal_1": {
+      "best_p": 0.8813724461355023,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.2545470396190158,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.8813724461355023
+      }
+    },
+    "v_mic->signal_2": {
+      "best_p": 0.6477928797087972,
+      "best_experiment": "validate_v_mic",
+      "best_welch_p": 0.6848349923452589,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_mic": 0.6477928797087972
+      }
+    },
+    "v_out->current_in": {
+      "best_p": 0.27402143104839094,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.7010064424131313,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.27402143104839094
+      }
+    },
+    "v_out->current_out": {
+      "best_p": 4.950436540411603e-59,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.0,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 4.950436540411603e-59
+      }
+    },
+    "v_out->mic": {
+      "best_p": 0.11265236332310864,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.06030717812072928,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.11265236332310864
+      }
+    },
+    "v_out->pressure_ambient": {
+      "best_p": 0.22803560715038734,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.26131437312677996,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.22803560715038734
+      }
+    },
+    "v_out->pressure_downwind": {
+      "best_p": 0.04196419540493002,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.03846249310387349,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.04196419540493002
+      }
+    },
+    "v_out->pressure_intake": {
+      "best_p": 0.4733873252137883,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.40688112495739936,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.4733873252137883
+      }
+    },
+    "v_out->pressure_upwind": {
+      "best_p": 0.3788071338690379,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.08238226911895878,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.3788071338690379
+      }
+    },
+    "v_out->rpm_in": {
+      "best_p": 0.9323121496375414,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.7904279524306528,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.9323121496375414
+      }
+    },
+    "v_out->rpm_out": {
+      "best_p": 0.2638877559025955,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.9718245988474847,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.2638877559025955
+      }
+    },
+    "v_out->signal_1": {
+      "best_p": 0.9719177177587685,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.5231428582460556,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.9719177177587685
+      }
+    },
+    "v_out->signal_2": {
+      "best_p": 0.30098375744036554,
+      "best_experiment": "validate_v_out",
+      "best_welch_p": 0.041096437933282166,
+      "n_experiments": 1,
+      "per_experiment_p": {
+        "validate_v_out": 0.30098375744036554
+      }
+    }
+  }
+}
