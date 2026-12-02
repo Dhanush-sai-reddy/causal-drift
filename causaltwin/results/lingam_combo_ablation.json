@@ -1,0 +1,45 @@
+{
+  "dataset": "Sachs 2005 (borrowed combo: dptel22 PC+DirectLiNGAM)",
+  "learner": "our PC bootstrap stability + BIC, with DirectLiNGAM topological tie-break",
+  "lingam_order": {
+    "pkc": 0,
+    "jnk": 1,
+    "plc": 2,
+    "pip2": 3,
+    "raf": 4,
+    "pka": 5,
+    "erk": 6,
+    "akt": 7,
+    "mek": 8,
+    "p38": 9,
+    "pip3": 10
+  },
+  "variants": {
+    "ours_bic": {
+      "directed_f1": 0.4651,
+      "precision": 0.4348,
+      "recall": 0.5,
+      "shd": 24,
+      "n_learned": 23
+    },
+    "combo_lingam": {
+      "directed_f1": 0.3721,
+      "precision": 0.3478,
+      "recall": 0.4,
+      "shd": 30,
+      "n_learned": 23
+    },
+    "lingam_only": {
+      "directed_f1": 0.3721,
+      "precision": 0.3478,
+      "recall": 0.4,
+      "shd": 30,
+      "n_learned": 23
+    }
+  },
+  "headline": "ours_bic",
+  "notes": [
+    "DirectLiNGAM needs non-Gaussian continuous data",
+    "ground truth used only for reporting"
+  ]
+}
