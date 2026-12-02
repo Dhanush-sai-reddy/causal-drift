@@ -1,0 +1,1004 @@
+{
+  "dataset": "T\u00fcbingen cause-effect pairs (real measurements, published directions)",
+  "n_pairs_with_2_columns": 98,
+  "ground_truth_rule": "arrow direction per archive README overview (-> or <-)",
+  "protocol": "names never used; only numeric columns; ground truth for scoring only",
+  "methods": {
+    "bic_orientation": {
+      "accuracy": 0.5918,
+      "weighted_accuracy": 0.4614
+    },
+    "lingam_nonGaussian": {
+      "accuracy": 0.4592,
+      "weighted_accuracy": 0.4747
+    },
+    "chance": 0.5
+  },
+  "pairs": [
+    {
+      "pair": "0001",
+      "n": 349,
+      "weight": 0.166,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.0999,
+      "kurt_x_given_y": 0.7298
+    },
+    {
+      "pair": "0002",
+      "n": 349,
+      "weight": 0.166,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 1.2899,
+      "kurt_x_given_y": 10.0561
+    },
+    {
+      "pair": "0003",
+      "n": 349,
+      "weight": 0.167,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 15.9012,
+      "kurt_x_given_y": 0.651
+    },
+    {
+      "pair": "0004",
+      "n": 349,
+      "weight": 0.166,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.1899,
+      "kurt_x_given_y": 9.4273
+    },
+    {
+      "pair": "0005",
+      "n": 4177,
+      "weight": 0.143,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.5035,
+      "kurt_x_given_y": 3.8866
+    },
+    {
+      "pair": "0006",
+      "n": 4177,
+      "weight": 0.143,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.8557,
+      "kurt_x_given_y": 3.414
+    },
+    {
+      "pair": "0007",
+      "n": 4177,
+      "weight": 0.143,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.5458,
+      "kurt_x_given_y": 3.9329
+    },
+    {
+      "pair": "0008",
+      "n": 4177,
+      "weight": 0.143,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 169.6352,
+      "kurt_x_given_y": 21.5486
+    },
+    {
+      "pair": "0009",
+      "n": 4177,
+      "weight": 0.143,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.5511,
+      "kurt_x_given_y": 3.3168
+    },
+    {
+      "pair": "0010",
+      "n": 4177,
+      "weight": 0.143,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 1.0936,
+      "kurt_x_given_y": 3.2831
+    },
+    {
+      "pair": "0011",
+      "n": 4177,
+      "weight": 0.142,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.7039,
+      "kurt_x_given_y": 3.6672
+    },
+    {
+      "pair": "0012",
+      "n": 5000,
+      "weight": 0.5,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 45.6214,
+      "kurt_x_given_y": 0.0505
+    },
+    {
+      "pair": "0013",
+      "n": 392,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 1.3172,
+      "kurt_x_given_y": 0.3666
+    },
+    {
+      "pair": "0014",
+      "n": 392,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.2988,
+      "kurt_x_given_y": 1.4341
+    },
+    {
+      "pair": "0015",
+      "n": 392,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 1.2507,
+      "kurt_x_given_y": 0.2821
+    },
+    {
+      "pair": "0016",
+      "n": 392,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.9192,
+      "kurt_x_given_y": 0.7158
+    },
+    {
+      "pair": "0017",
+      "n": 5000,
+      "weight": 0.5,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 146.7109,
+      "kurt_x_given_y": 0.5581
+    },
+    {
+      "pair": "0018",
+      "n": 314,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 7.1039,
+      "kurt_x_given_y": 0.1788
+    },
+    {
+      "pair": "0019",
+      "n": 194,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.1046,
+      "kurt_x_given_y": 0.3261
+    },
+    {
+      "pair": "0020",
+      "n": 349,
+      "weight": 0.166,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 14.5713,
+      "kurt_x_given_y": 1.0576
+    },
+    {
+      "pair": "0021",
+      "n": 349,
+      "weight": 0.167,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 2.1509,
+      "kurt_x_given_y": 0.7837
+    },
+    {
+      "pair": "0022",
+      "n": 450,
+      "weight": 0.333,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 3.4314,
+      "kurt_x_given_y": 0.5691
+    },
+    {
+      "pair": "0023",
+      "n": 452,
+      "weight": 0.333,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 4.8653,
+      "kurt_x_given_y": 0.5587
+    },
+    {
+      "pair": "0024",
+      "n": 451,
+      "weight": 0.334,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 3.5094,
+      "kurt_x_given_y": 0.5067
+    },
+    {
+      "pair": "0025",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.3512,
+      "kurt_x_given_y": 0.4037
+    },
+    {
+      "pair": "0026",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.3864,
+      "kurt_x_given_y": 0.3566
+    },
+    {
+      "pair": "0027",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.3754,
+      "kurt_x_given_y": 1.3493
+    },
+    {
+      "pair": "0028",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.5121,
+      "kurt_x_given_y": 0.7333
+    },
+    {
+      "pair": "0029",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.2622,
+      "kurt_x_given_y": 1.2037
+    },
+    {
+      "pair": "0030",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.228,
+      "kurt_x_given_y": 0.4758
+    },
+    {
+      "pair": "0031",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.2547,
+      "kurt_x_given_y": 0.0647
+    },
+    {
+      "pair": "0032",
+      "n": 1030,
+      "weight": 0.125,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.1407,
+      "kurt_x_given_y": 13.6243
+    },
+    {
+      "pair": "0033",
+      "n": 345,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 2.7404,
+      "kurt_x_given_y": 3.2195
+    },
+    {
+      "pair": "0034",
+      "n": 345,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.6656,
+      "kurt_x_given_y": 3.2857
+    },
+    {
+      "pair": "0035",
+      "n": 345,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 15.5407,
+      "kurt_x_given_y": 2.9311
+    },
+    {
+      "pair": "0036",
+      "n": 345,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 9.1411,
+      "kurt_x_given_y": 3.0259
+    },
+    {
+      "pair": "0037",
+      "n": 345,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 11.4101,
+      "kurt_x_given_y": 2.8755
+    },
+    {
+      "pair": "0038",
+      "n": 757,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.8793,
+      "kurt_x_given_y": 0.6607
+    },
+    {
+      "pair": "0039",
+      "n": 394,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 5.9971,
+      "kurt_x_given_y": 1.8532
+    },
+    {
+      "pair": "0040",
+      "n": 733,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 1.1517,
+      "kurt_x_given_y": 0.8274
+    },
+    {
+      "pair": "0041",
+      "n": 763,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.0685,
+      "kurt_x_given_y": 0.7577
+    },
+    {
+      "pair": "0042",
+      "n": 9162,
+      "weight": 0.5,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.44,
+      "kurt_x_given_y": 0.9597
+    },
+    {
+      "pair": "0043",
+      "n": 10369,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 4.5004,
+      "kurt_x_given_y": 4.5224
+    },
+    {
+      "pair": "0044",
+      "n": 10369,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 2.8211,
+      "kurt_x_given_y": 2.8212
+    },
+    {
+      "pair": "0045",
+      "n": 10369,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 1.9157,
+      "kurt_x_given_y": 2.0589
+    },
+    {
+      "pair": "0046",
+      "n": 10369,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 9.2439,
+      "kurt_x_given_y": 5.3839
+    },
+    {
+      "pair": "0047",
+      "n": 254,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 1.7949,
+      "kurt_x_given_y": 0.6069
+    },
+    {
+      "pair": "0048",
+      "n": 168,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 1.1253,
+      "kurt_x_given_y": 0.0111
+    },
+    {
+      "pair": "0049",
+      "n": 365,
+      "weight": 0.333,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.6856,
+      "kurt_x_given_y": 0.1617
+    },
+    {
+      "pair": "0050",
+      "n": 365,
+      "weight": 0.333,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.6737,
+      "kurt_x_given_y": 0.4458
+    },
+    {
+      "pair": "0051",
+      "n": 365,
+      "weight": 0.334,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.9731,
+      "kurt_x_given_y": 0.4617
+    },
+    {
+      "pair": "0056",
+      "n": 192,
+      "weight": 0.083,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.7369,
+      "kurt_x_given_y": 0.003
+    },
+    {
+      "pair": "0057",
+      "n": 192,
+      "weight": 0.083,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.5236,
+      "kurt_x_given_y": 0.4293
+    },
+    {
+      "pair": "0058",
+      "n": 192,
+      "weight": 0.084,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.3958,
+      "kurt_x_given_y": 1.9754
+    },
+    {
+      "pair": "0059",
+      "n": 192,
+      "weight": 0.083,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.3395,
+      "kurt_x_given_y": 0.0654
+    },
+    {
+      "pair": "0060",
+      "n": 192,
+      "weight": 0.083,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.484,
+      "kurt_x_given_y": 0.1263
+    },
+    {
+      "pair": "0061",
+      "n": 192,
+      "weight": 0.084,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.3481,
+      "kurt_x_given_y": 0.4727
+    },
+    {
+      "pair": "0062",
+      "n": 192,
+      "weight": 0.083,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.2482,
+      "kurt_x_given_y": 2.3368
+    },
+    {
+      "pair": "0063",
+      "n": 192,
+      "weight": 0.083,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.2528,
+      "kurt_x_given_y": 0.0478
+    },
+    {
+      "pair": "0064",
+      "n": 162,
+      "weight": 0.084,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 2.0547,
+      "kurt_x_given_y": 3.2606
+    },
+    {
+      "pair": "0065",
+      "n": 1331,
+      "weight": 0.333,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 3.3819,
+      "kurt_x_given_y": 2.55
+    },
+    {
+      "pair": "0066",
+      "n": 1331,
+      "weight": 0.333,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 5.4422,
+      "kurt_x_given_y": 5.5272
+    },
+    {
+      "pair": "0067",
+      "n": 1331,
+      "weight": 0.334,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 2.9634,
+      "kurt_x_given_y": 3.0324
+    },
+    {
+      "pair": "0068",
+      "n": 498,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 235.9329,
+      "kurt_x_given_y": 57.5683
+    },
+    {
+      "pair": "0069",
+      "n": 16382,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.9586,
+      "kurt_x_given_y": 0.4223
+    },
+    {
+      "pair": "0070",
+      "n": 4499,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.3556,
+      "kurt_x_given_y": 0.2203
+    },
+    {
+      "pair": "0072",
+      "n": 1632,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.5598,
+      "kurt_x_given_y": 0.431
+    },
+    {
+      "pair": "0073",
+      "n": 5084,
+      "weight": 0.083,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 48.7381,
+      "kurt_x_given_y": 106.0511
+    },
+    {
+      "pair": "0074",
+      "n": 194,
+      "weight": 0.083,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.3398,
+      "kurt_x_given_y": 5.8603
+    },
+    {
+      "pair": "0075",
+      "n": 205,
+      "weight": 0.084,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 6.0574,
+      "kurt_x_given_y": 1.4344
+    },
+    {
+      "pair": "0076",
+      "n": 347,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 14.4655,
+      "kurt_x_given_y": 10.0522
+    },
+    {
+      "pair": "0077",
+      "n": 8401,
+      "weight": 0.5,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.3145,
+      "kurt_x_given_y": 0.0911
+    },
+    {
+      "pair": "0078",
+      "n": 721,
+      "weight": 0.3333,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.1583,
+      "kurt_x_given_y": 0.9488
+    },
+    {
+      "pair": "0079",
+      "n": 721,
+      "weight": 0.3333,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.5186,
+      "kurt_x_given_y": 0.1064
+    },
+    {
+      "pair": "0080",
+      "n": 721,
+      "weight": 0.3334,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.6842,
+      "kurt_x_given_y": 0.493
+    },
+    {
+      "pair": "0084",
+      "n": 3102,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 10.4776,
+      "kurt_x_given_y": 10.6788
+    },
+    {
+      "pair": "0085",
+      "n": 994,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.099,
+      "kurt_x_given_y": 1.1915
+    },
+    {
+      "pair": "0086",
+      "n": 666,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 1.647,
+      "kurt_x_given_y": 9.762
+    },
+    {
+      "pair": "0087",
+      "n": 7753,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 17.1046,
+      "kurt_x_given_y": 0.7585
+    },
+    {
+      "pair": "0088",
+      "n": 261,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 1.0043,
+      "kurt_x_given_y": 0.3098
+    },
+    {
+      "pair": "0089",
+      "n": 131,
+      "weight": 0.25,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 1.7579,
+      "kurt_x_given_y": 2.1298
+    },
+    {
+      "pair": "0090",
+      "n": 126,
+      "weight": 0.25,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.77,
+      "kurt_x_given_y": 0.0886
+    },
+    {
+      "pair": "0091",
+      "n": 149,
+      "weight": 0.25,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.8126,
+      "kurt_x_given_y": 0.6092
+    },
+    {
+      "pair": "0092",
+      "n": 150,
+      "weight": 0.25,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 1.6294,
+      "kurt_x_given_y": 4.7731
+    },
+    {
+      "pair": "0094",
+      "n": 9504,
+      "weight": 0.3333,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.8975,
+      "kurt_x_given_y": 1.2053
+    },
+    {
+      "pair": "0095",
+      "n": 9504,
+      "weight": 0.3333,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 4.9134,
+      "kurt_x_given_y": 1.1442
+    },
+    {
+      "pair": "0096",
+      "n": 9504,
+      "weight": 0.3333,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 7.5928,
+      "kurt_x_given_y": 0.4668
+    },
+    {
+      "pair": "0097",
+      "n": 202,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.8356,
+      "kurt_x_given_y": 0.0353
+    },
+    {
+      "pair": "0098",
+      "n": 94,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.4817,
+      "kurt_x_given_y": 0.0551
+    },
+    {
+      "pair": "0099",
+      "n": 2287,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 2,
+      "lingam": 1,
+      "kurt_y_given_x": 0.6016,
+      "kurt_x_given_y": 0.1577
+    },
+    {
+      "pair": "0100",
+      "n": 209,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.118,
+      "kurt_x_given_y": 0.4933
+    },
+    {
+      "pair": "0101",
+      "n": 300,
+      "weight": 0.5,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 0.1959,
+      "kurt_x_given_y": 0.4064
+    },
+    {
+      "pair": "0102",
+      "n": 109,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.8345,
+      "kurt_x_given_y": 0.2757
+    },
+    {
+      "pair": "0103",
+      "n": 109,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 0.9641,
+      "kurt_x_given_y": 0.1708
+    },
+    {
+      "pair": "0104",
+      "n": 109,
+      "weight": 0.2,
+      "truth": 1,
+      "bic": 1,
+      "lingam": 1,
+      "kurt_y_given_x": 1.1547,
+      "kurt_x_given_y": 1.1173
+    },
+    {
+      "pair": "0106",
+      "n": 114,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 7.2744,
+      "kurt_x_given_y": 19.7257
+    },
+    {
+      "pair": "0107",
+      "n": 240,
+      "weight": 1.0,
+      "truth": 1,
+      "bic": 2,
+      "lingam": 2,
+      "kurt_y_given_x": 0.0716,
+      "kurt_x_given_y": 0.6149
+    },
+    {
+      "pair": "0108",
+      "n": 112,
+      "weight": 1.0,
+      "truth": 2,
+      "bic": 1,
+      "lingam": 2,
+      "kurt_y_given_x": 3.4729,
+      "kurt_x_given_y": 16.7094
+    }
+  ],
+  "notes": [
+    "PC cannot orient a 2-node graph; this tests our BIC orientation rule",
+    "no variable names used \u2014 avoids the published LLM-name-leakage critique",
+    "dataset weight from pairmeta.txt used for weighted accuracy"
+  ]
+}
