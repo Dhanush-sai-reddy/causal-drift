@@ -59,6 +59,19 @@ causaltwin/
     make_figures.py       the slide figures
     make_chamber_figure.py the chamber figure
     make_dead_zone_figure.py  the observational-dead-zone figure
+    # analysis and audit, not part of the headline pipeline
+    views.py               UI adapter: results/*.json -> renderable objects  [src/]
+    analyze_dead_zone.py   measures the observational dead zone in causRCA
+    check_metric_comparability.py  proves which of our metrics matches the paper's
+    fetch_published_baselines.py    pulls the causRCA authors' own results CSV
+    run_tuning.py          alpha x threshold x CI-test sweep on causRCA
+    compare_causrca_learner.py  learner comparison on causRCA
+    compare_sachs_prep.py        Sachs preprocessing sensitivity
+    compare_chamber_rules.py    the chamber rule ablation
+    make_mock.py           stand-in results so the UI boots before the pipeline runs
+    # exploratory only, not used in any reported result
+    check_tuebingen_pairs.py
+    experiment_probe.py
     run_chamber.py        third real dataset (Causal Chambers wind tunnel)
     make_figures.py       slide figures
     run_all.sh            regenerate every results JSON
