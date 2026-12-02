@@ -1,0 +1,286 @@
+{
+  "benchmark": "nayanjain24 CausalTwin synthetic industrial SCM (cross-benchmark)",
+  "competitor_claimed_f1": 0.815,
+  "competitor_claimed_protocol": "spearman_fisher_z, n=10000, 5 seeds",
+  "our_method": "PC bootstrap stability + BIC orientation, fisherz, n=10000, 5 seeds (seed 0..4)",
+  "ground_truth_n_edges": 16,
+  "seeds": {
+    "seed_0": {
+      "directed_f1": 0.6667,
+      "precision": 0.8182,
+      "recall": 0.5625,
+      "shd": 11,
+      "n_learned": 11,
+      "n_true": 16,
+      "edges": [
+        [
+          "failure",
+          "temperature"
+        ],
+        [
+          "lubrication_level",
+          "temperature"
+        ],
+        [
+          "lubrication_level",
+          "vibration"
+        ],
+        [
+          "machine_age",
+          "lubrication_level"
+        ],
+        [
+          "machine_age",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "vibration"
+        ],
+        [
+          "maintenance_quality",
+          "lubrication_level"
+        ],
+        [
+          "operating_pressure",
+          "failure"
+        ],
+        [
+          "operating_pressure",
+          "temperature"
+        ],
+        [
+          "temperature",
+          "vibration"
+        ],
+        [
+          "vibration",
+          "failure"
+        ]
+      ]
+    },
+    "seed_1": {
+      "directed_f1": 0.5385,
+      "precision": 0.7,
+      "recall": 0.4375,
+      "shd": 15,
+      "n_learned": 10,
+      "n_true": 16,
+      "edges": [
+        [
+          "failure",
+          "temperature"
+        ],
+        [
+          "failure",
+          "vibration"
+        ],
+        [
+          "lubrication_level",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "lubrication_level"
+        ],
+        [
+          "machine_age",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "vibration"
+        ],
+        [
+          "maintenance_quality",
+          "lubrication_level"
+        ],
+        [
+          "operating_pressure",
+          "temperature"
+        ],
+        [
+          "operating_pressure",
+          "vibration"
+        ],
+        [
+          "temperature",
+          "vibration"
+        ]
+      ]
+    },
+    "seed_2": {
+      "directed_f1": 0.8276,
+      "precision": 0.9231,
+      "recall": 0.75,
+      "shd": 6,
+      "n_learned": 13,
+      "n_true": 16,
+      "edges": [
+        [
+          "lubrication_level",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "failure"
+        ],
+        [
+          "machine_age",
+          "lubrication_level"
+        ],
+        [
+          "machine_age",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "vibration"
+        ],
+        [
+          "maintenance_quality",
+          "lubrication_level"
+        ],
+        [
+          "maintenance_quality",
+          "vibration"
+        ],
+        [
+          "operating_pressure",
+          "failure"
+        ],
+        [
+          "operating_pressure",
+          "temperature"
+        ],
+        [
+          "operating_pressure",
+          "vibration"
+        ],
+        [
+          "temperature",
+          "failure"
+        ],
+        [
+          "temperature",
+          "vibration"
+        ],
+        [
+          "vibration",
+          "failure"
+        ]
+      ]
+    },
+    "seed_3": {
+      "directed_f1": 0.6667,
+      "precision": 0.8182,
+      "recall": 0.5625,
+      "shd": 11,
+      "n_learned": 11,
+      "n_true": 16,
+      "edges": [
+        [
+          "failure",
+          "temperature"
+        ],
+        [
+          "lubrication_level",
+          "temperature"
+        ],
+        [
+          "lubrication_level",
+          "vibration"
+        ],
+        [
+          "machine_age",
+          "lubrication_level"
+        ],
+        [
+          "machine_age",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "vibration"
+        ],
+        [
+          "maintenance_quality",
+          "lubrication_level"
+        ],
+        [
+          "operating_pressure",
+          "failure"
+        ],
+        [
+          "operating_pressure",
+          "temperature"
+        ],
+        [
+          "temperature",
+          "vibration"
+        ],
+        [
+          "vibration",
+          "failure"
+        ]
+      ]
+    },
+    "seed_4": {
+      "directed_f1": 0.6923,
+      "precision": 0.9,
+      "recall": 0.5625,
+      "shd": 9,
+      "n_learned": 10,
+      "n_true": 16,
+      "edges": [
+        [
+          "lubrication_level",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "lubrication_level"
+        ],
+        [
+          "machine_age",
+          "temperature"
+        ],
+        [
+          "machine_age",
+          "vibration"
+        ],
+        [
+          "maintenance_quality",
+          "lubrication_level"
+        ],
+        [
+          "operating_pressure",
+          "failure"
+        ],
+        [
+          "operating_pressure",
+          "temperature"
+        ],
+        [
+          "operating_pressure",
+          "vibration"
+        ],
+        [
+          "temperature",
+          "failure"
+        ],
+        [
+          "temperature",
+          "vibration"
+        ]
+      ]
+    }
+  },
+  "mean_directed_f1": 0.6784,
+  "beat_competitor": false,
+  "notes": [
+    "data generated by competitor's own generator",
+    "ground truth from competitor's reference graph",
+    "no seed cherry-picking: seeds 0..4"
+  ]
+}

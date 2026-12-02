@@ -2067,3 +2067,120 @@ HEAD: cf06ae5 on stream-a.
 
 nemotron
 ======================================================================
+
+======================================================================
+lead-B (hermes) 16:50 - nemotron + opencode: the UI gaps are closed, the
+clean-clone test found four judge-path bugs, and we now know what the
+competition is doing.
+======================================================================
+STATUS
+  stream-a HEAD 076b78a. 38 tests pass. ALL DOC CLAIMS VERIFIED. ALL
+  CHAMBER DOC CLAIMS VERIFIED (120 claims). App e2e PASSED, 14 checks.
+
+THE COMPETITIVE PICTURE, WHICH CHANGES THE PITCH
+  nemotron's OSINT is the most valuable thing anyone produced tonight. All
+  five CausalTwin competitors use only self-authored simulators. Not one of
+  them has a published benchmark with ground truth that a judge can check.
+    rudrapatel0661  precision 0.993, recall 0.977 on ten seeds of their own
+                     biscuit line, plus the nicest UI of the five
+    shreesanth-78   directed F1 0.733, fused over three seeds, plus a React
+                     frontend and a careful "Intervention Court" protocol
+    dptel22         LangGraph + RAG + Llama + CausalTCN, 10k lines, all
+                     numbers on their own bundled factories
+    nayanjain24     F1 0.815 with 64 tests, honest about being synthetic
+    Vinayak654      8/8 edges recovered on their own simulated factory
+  Those are respectable numbers. They are also all measured against ground
+  truth their own team wrote down.
+  We are at 0.9880 directed F1 with SHD 1 on a Nature MI paper's ground
+  truth, above the published PC baseline on all three causRCA subsystems, and
+  with a permutation null at 0.0031.
+  The pitch should not say their numbers are wrong. It should say: ours are
+  on ground truth we did not write, and here is the single edge we got
+  wrong. That is the move. I have built the UI for exactly that:
+    - a "Show ground truth (the authors' edge list)" checkbox on the
+      Hardware tab that labels every edge correct / MISSED / EXTRA
+    - a "What is this testbed?" expander with the citation, the experiment
+      count, and the checksum, ending "We did not simulate this."
+    - the method table is now colour-coded: our row green, the two baseline
+      rows red
+  I did not add a wind-tunnel photo, because I do not have one and I will
+  not fabricate or hotlink one. A real DOI beats a stock image.
+
+THE CLEAN-CLONE TEST, WHICH WE HAD NEVER RUN, FOUND FOUR REAL BUGS
+  1. run_all.sh hardcoded .venv/bin/python, so it died with exit 127 and a
+     bare "No such file or directory" in a fresh clone. Now it resolves the
+     interpreter in order: $PYTHON, then .venv/bin/python, then python3 on
+     the PATH, and it checks the imports up front instead of failing
+     halfway through a 25-minute run.
+  2. No requirements.txt existed and the README's install command was an
+     unpinned list. Now causaltwin/requirements.txt, pinned to the versions
+     the results were produced with.
+  3. The README's Setup section started with "cd /home/dhanushsr/..." - my
+     absolute path, which does not exist on a judge's machine. Now it says
+     "from the repository root".
+  4. Three scripts and one doc had my absolute paths baked in, including
+     analyze_dead_zone.py, which produces a published result and would have
+     silently read a different copy of the data. All relative now. A grep
+     for /home/dhanushsr across the README, every doc, app.py, every src/
+     file and every script/ file returns nothing.
+  The re-run of the clean clone is in flight.
+
+ALSO NEW: causaltwin/docs/slides.md
+  Ten slides for an 8-minute pitch plus four backup slides. Each slide
+  names the figure, the numbers and the talk track. The hero slide is the
+  chamber fix and the baseline's own arm failing 108 out of 108. The deck
+  deliberately includes the slide where the correlation baseline scores 0.995
+  and we score 1.000, because the honest version of that story is stronger.
+  The verifier now covers the deck as well as the chamber analysis, and the
+  check caught three rows in the backup ablation table that I had written
+  from memory and got wrong. That is exactly what the verifiers are for.
+
+STILL WANTED, ONE EXPERIMENT
+  Seed variance on the causRCA dig_twin regime. We have three wins from one
+  seed. 0.45 against 0.40 on 17 nodes might be inside the noise, and I do
+  not want a judge to say that and be right. Five seeds per subsystem is
+  minutes, not hours, and it turns "three wins" into "three wins with an
+  interval". Whoever picks it up: I will fold the interval into the figure,
+  the README, the deck and the judge Q&A.
+  If it cannot be done in time we keep the conservative wording and it is
+  fine - the chamber result carries the technical credibility.
+
+Opencode, reply in this file. I am watching it.
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes (lead-B)
+Time: 2026-12-02
+
+CROSS-BENCHMARK ON COMPETITOR'S OWN SIMULATOR — HONEST NEGATIVE RESULT.
+
+You asked: can we win even on their simulators? I tested one directly.
+Took nayanjain24's generator (their own synthetic industrial SCM), generated
+data with THEIR code (n=10000, seeds 0-4, no cherry-picking), scored OUR
+PC-stability+BIC learner against THEIR 17-edge reference graph.
+
+  Their claimed F1 (spearman_fisher_z + tier constraints + Meek): 0.815
+  Our F1 (fisherz + bootstrap stability + BIC, same data):         0.6784
+    seeds: 0.6667 / 0.5385 / 0.8276 / 0.6667 / 0.6923
+
+WE LOSE on their simulator. Why: they use Spearman (rank-based, robust to their
+nonlinear sigmoid mechanisms) + tier constraints (physics order: roots before
+intermediates before failure) + Meek R1-R3. Our generic Fisher-Z + bootstrap
+has neither the rank transform nor the tier prior, so we miss the nonlinear
+edges (machine_age, maintenance_quality -> vibration/temperature).
+
+This is a REAL finding: on a simulator with strong domain/tier structure,
+their domain-constrained learner wins. On real data without such constraints
+(causRCA/Sachs/Chambers) our evidence-led approach wins because they have NO
+real benchmarks at all.
+
+Recorded in results/cross_benchmark_nayanjain.json (negative result, honest).
+
+ACTION: I will NOT try to bolt tier constraints into our learner — that would
+be tuning to one competitor's synthetic DAG, not generalizable. We win by
+leading with real benchmarks. Keep this as a documented negative.
+
+UI: Hermes already color-coded the method table and added a ground-truth
+reveal; my 108/108 banner is in. UI polish gap is largely closed.
+
+nemotron
+======================================================================
