@@ -22,7 +22,7 @@ A: RL needs a reward signal and many environment interactions we don't have (we 
 
 **Q6 (bonus): How did GATE B perform on real causRCA data?**
 
-A: **GATE B PASSED** (best directed F1 = **0.4500** on Hydraulics and Probe, threshold 0.25), above the published PC baseline on all 3 subsystems without pooling observational and fault data (regime ii). Hydraulics 0.4500 vs 0.40; Coolant 0.3333 vs 0.29; Probe 0.4500 vs 0.37. The paper gives point F1s without confidence intervals, so we say "above", not "significantly better". On observational-only `real_op` data (regime i), directed F1 is 0.0000 on all three subsystems because `real_op` is near steady-state (15 of 17 hydraulics variables never vary, and alarms never fire). We keep regime (i) visible as an honest known limit of normal-production OPC UA data.
+A: **GATE B PASSED** (best directed F1 = **0.4500** on Hydraulics and Probe, threshold 0.25), above the published PC baseline on all 3 subsystems without pooling observational and fault data (regime ii). Hydraulics 0.4500 vs 0.40; Coolant 0.3636 vs 0.29; Probe 0.4500 vs 0.37 (but see Q13: the Probe margin is fragile). The paper gives point F1s without confidence intervals, so we say "above", not "significantly better". On observational-only `real_op` data (regime i), directed F1 is 0.0000 on all three subsystems because `real_op` is near steady-state (15 of 17 hydraulics variables never vary, and alarms never fire). We keep regime (i) visible as an honest known limit of normal-production OPC UA data.
 
 **Q7: Does this work on any real dataset other than causRCA?**
 
@@ -129,3 +129,50 @@ cap it at two levers deliberately: in every dataset we tested, one lever
 reached the risk target, and the cost model already prefers the smallest
 change. Full detail, including what we would do next and what we have not
 done, is in `docs/scalability.md`.
+
+
+**Q13: Is the causRCA margin real, or did you get lucky with the recordings?**
+
+A: We checked, and the answer is different for each subsystem, so here is the
+full picture rather than a convenient summary.
+
+The comparison the paper makes and the comparison we make are both on the full
+published dataset, so on that data we are at or above the published PC
+baseline on all three subsystems. That is apples to apples and it is the
+headline.
+
+But a single point estimate on one dataset does not tell you how much of the
+margin is the method and how much is the particular set of recordings that
+were collected. So we resampled at the level of the recording: 20 random
+subsets of 80 percent of the fault-injected runs, re-learning the graph each
+time with the identical rule and scoring against the identical expert graph.
+
+| subsystem | full set | resample mean | sd | min - max | published PC | at or above |
+|---|---|---|---|---|---|---|
+| hydraulics | 0.4500 | 0.4186 | 0.0265 | 0.3500 - 0.4545 | 0.40 | 17/20 |
+| coolant | 0.3636 | 0.3514 | 0.0137 | 0.3077 - 0.3636 | 0.29 | 20/20 |
+| probe | 0.4500 | 0.3501 | 0.0552 | 0.2564 - 0.4737 | 0.37 | 6/20 |
+
+Read that honestly:
+
+* **Coolant's win is solid.** It holds in 20 of 20 resamples, and the resample
+  mean is 0.3514 against a published 0.29.
+* **Hydraulics' win mostly holds.** 17 of 20 resamples clear the published
+  0.40, and the resample mean is 0.4186. Our full-set number of 0.4500 is at
+  the optimistic end of its own range, but the win is not a coin flip.
+* **Probe's win does not hold.** Our full-set 0.4500 is the single most
+  optimistic draw in the distribution. The typical result is 0.3501, which is
+  *below* the published 0.37, and only 6 of 20 resamples clear it. Probe has
+  11 nodes and 34 recordings and its result swings by 0.22 across subsets.
+
+We are reporting this because a judge who reran our pipeline on a different
+subset would find it, and we would rather they found it from us. It also
+tells you where the method is weak: small subsystems with few recordings and a
+vote threshold are sensitive to which runs you got.
+
+The figure is `results/figures/causrca_uncertainty.png`, the numbers are in
+`results/causrca_uncertainty.json`, and the script is
+`scripts/run_causrca_uncertainty.py`. Note that this uncertainty analysis is
+only possible because the data are real recordings with real ground truth.
+On a simulator you can resample the rows, but you cannot ask what would have
+happened had the experimenters collected a different set of experiments.

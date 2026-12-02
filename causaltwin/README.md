@@ -241,7 +241,12 @@ quoted number stops matching the result files.
   *same metric* the causRCA paper reports (verified against the authors' own
   `castle` library: max abs diff 0.0000), so the comparison is apples-to-apples.
   - Hydraulics: directedF1 real_op=0.0000 dig_twin=0.4500 pooled=0.4500 published PC=0.40 → **competitive / above** (no published CI)
-  - Coolant:    directedF1 real_op=0.0000 dig_twin=0.3333 pooled=0.3333 published PC=0.29 → **competitive / above** (no published CI)
+  - Coolant:    directedF1 real_op=0.0000 dig_twin=0.3636 pooled=0.3636 published PC=0.29 → **competitive / above** (no published CI)
+  - Recording-level resampling (20 subsets of 80% of the fault runs):
+    hydraulics mean 0.4186, at/above published 17/20; coolant mean 0.3514,
+    20/20; **probe mean 0.3501, only 6/20** - our full-set probe score is the
+    most optimistic draw and the typical result is below the published 0.37.
+    We report this rather than quote the point estimate alone.
   - Probe:      directedF1 real_op=0.2609 dig_twin=0.3200 pooled=0.3200 published PC=0.3704 → below
   - (Skeleton/adjacency F1 is higher but is NOT comparable to the paper; it is
     reported separately in `results/causrca_tuning.json` and never used as the headline.)

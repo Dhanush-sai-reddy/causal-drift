@@ -223,7 +223,7 @@ explains the benchmark rather than blaming ourselves for a bad number.
 | subsystem | ours (directed F1) | published PC F1 |
 |---|---|---|
 | hydraulics | 0.4500 | 0.40 |
-| coolant | 0.3333 | 0.29 |
+| coolant | 0.3636 | 0.29 |
 | probe | 0.4500 | 0.37 |
 
 > Observational-only regime: 0.00 on all three. We report that too.
@@ -235,11 +235,17 @@ randomised interventions. We score against the authors' own expert graph.
 We use directed F1 because that is what their metric is - we checked it by
 running their own evaluation library on our adjacency matrix.
 
-Three points of honesty. One: our number is from a single seed, so we say
-"at or above the baseline", not "beats it". Two: the observational-only
-column is 0.00 on all three, and slide 7 explains exactly why. Three: our
-SHD is worse than theirs on hydraulics, because we recover the same edges
-more often but also add more. We do not hide that either.
+Four points of honesty, and I would rather say them than have you find them.
+One: we say "at or above the baseline", not "beats it", because the paper
+gives no confidence interval. Two: the observational-only column is 0.00 on
+all three, and slide 7 explains exactly why. Three: our SHD is worse than
+theirs on hydraulics, because we recover the same edges more often but also
+add more. Four, and this is the one to watch: we resampled the recordings to
+see how much of the margin survives a different set of fault runs, and the
+answer is subsystem-specific. Coolant holds in 20 of 20 resamples.
+Hydraulics holds in 17 of 20. Probe holds in only 6 of 20 - our full-set
+0.45 is the single most optimistic draw, and the typical result is 0.35
+against a published 0.37. That is the next slide.
 
 ---
 
@@ -326,7 +332,32 @@ baseline spends more because it changes the *right* variable. Our claim is
 not that we score higher on this table. Our claim is that on this table the
 methods are nearly indistinguishable, and only one of them can tell you why.
 
-## Backup C - what we cannot do
+## Backup C - how much of the causRCA margin survives a change of recordings?
+
+**On the slide:** `results/figures/causrca_uncertainty.png`
+
+| subsystem | full set | resample mean | sd | published PC | at or above |
+|---|---|---|---|---|---|
+| hydraulics | 0.4500 | 0.4186 | 0.0265 | 0.40 | 17/20 |
+| coolant | 0.3636 | 0.3514 | 0.0137 | 0.29 | 20/20 |
+| probe | 0.4500 | 0.3501 | 0.0552 | 0.37 | 6/20 |
+
+**Talk track (40 s):** Twenty random subsets of 80 percent of the
+fault-injected runs, each re-learning the graph with the identical rule.
+Coolant's win holds every time. Hydraulics' holds 17 times out of 20.
+Probe's holds 6 times out of 20: our headline 0.45 is the most optimistic
+draw in the distribution and the typical result is 0.35, below the published
+0.37.
+
+Why we did it: a point estimate on one dataset does not separate the method
+from the particular runs that were collected. This does, and it tells you
+where we are weak, which is small subsystems with few recordings.
+
+And why it is only possible for us: you can resample rows of a simulator all
+day, but you cannot ask what would have happened had the experimenters
+collected a different set of experiments.
+
+## Backup D - what we cannot do
 
 * The single-slope model breaks on one wind-tunnel variable, `hatch`, whose
   effect changes sign in one configuration. We detected it, we assert it in a
@@ -337,7 +368,7 @@ methods are nearly indistinguishable, and only one of them can tell you why.
   benchmarks with published ground truth.
 * The observational-only regime on causRCA is 0.00. Slide 7 explains why.
 
-## Backup D - where the numbers come from
+## Backup E - where the numbers come from
 
 | claim | file |
 |---|---|
@@ -347,6 +378,7 @@ methods are nearly indistinguishable, and only one of them can tell you why.
 | causRCA regimes and gate | `results/causrca_graph.json`, `results/causrca_regimes.json` |
 | published baselines | `results/published_baselines.json` (fetched from the authors' own CSV) |
 | dead zone | `results/observational_dead_zone.json` |
+| causRCA recording resampling | `results/causrca_uncertainty.json` |
 | Sachs | `results/sachs_benchmark.json` |
 
 Re-derive all of it with:

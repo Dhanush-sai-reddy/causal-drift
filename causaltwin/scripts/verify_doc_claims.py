@@ -38,6 +38,7 @@ def main() -> int:
     metric = load("metric_comparability.json")
     tuning = load("causrca_tuning.json")
     dead = load("observational_dead_zone.json")
+    caus_unc = load("causrca_uncertainty.json")
     if not (regimes and published and metric and dead):
         return 1
 
@@ -179,6 +180,46 @@ def main() -> int:
     for m in re.finditer(r"0\.\d{3,4}", scan):
         quoted.add(float(m.group(0)))
     known = set()
+    # ---------------- the recording-resampling uncertainty claims
+    if caus_unc and caus_unc.get("subsystems"):
+        for sub, row in caus_unc["subsystems"].items():
+            check(f"{sub} resample mean directed F1",
+                  round(row["resample_directed_f1_mean"], 4),
+                  {"hydraulics": 0.4186, "coolant": 0.3514, "probe": 0.3501}[sub])
+            check(f"{sub} resample sd directed F1",
+                  round(row["resample_directed_f1_std"], 4),
+                  {"hydraulics": 0.0265, "coolant": 0.0137, "probe": 0.0552}[sub])
+            check(f"{sub} resample min directed F1",
+                  round(row["resample_directed_f1_min"], 4),
+                  {"hydraulics": 0.3500, "coolant": 0.3077, "probe": 0.2564}[sub])
+            check(f"{sub} resample max directed F1",
+                  round(row["resample_directed_f1_max"], 4),
+                  {"hydraulics": 0.4545, "coolant": 0.3636, "probe": 0.4737}[sub])
+            check(f"{sub} at or above published count",
+                  row["n_at_or_above_published_pc"],
+                  {"hydraulics": 17, "coolant": 20, "probe": 6}[sub])
+            check(f"{sub} n resamples", row["n_resamples"], 20)
+            check(f"{sub} recordings per resample", row["n_recordings_per_resample"],
+                  {"hydraulics": 33, "coolant": 20, "probe": 27}[sub])
+            check(f"{sub} published pc", row["published_pc_f1"],
+                  {"hydraulics": 0.40, "coolant": 0.29, "probe": 0.37}[sub])
+        # Every document that quotes the uncertainty must quote it correctly.
+        for name in ("benchmark_analysis.md", "judge_qa.md", "slides.md"):
+            path = ROOT / "docs" / name
+            if not path.exists():
+                continue
+            body = path.read_text()
+            for needle in ("0.4186", "0.3514", "0.3501",
+                           "17/20", "20/20", "6/20"):
+                check(f"{path.name} quotes {needle}", needle in body, True)
+        readme = ROOT / "README.md"
+        if readme.exists():
+            body = readme.read_text()
+            for needle in ("0.4186", "0.3514", "0.3501"):
+                check(f"README.md quotes {needle}", needle in body, True)
+    else:
+        print("  WARN no causrca_uncertainty.json found; skipping those checks")
+
     def collect(obj):
         if isinstance(obj, dict):
             for v in obj.values():
@@ -191,7 +232,8 @@ def main() -> int:
             known.add(round(obj, 3))
         elif isinstance(obj, int):
             known.add(float(obj))
-    for blob in (regimes, published, metric, tuning, dead, sachs, prep, cham):
+    for blob in (regimes, published, metric, tuning, dead, sachs, prep, cham,
+                 caus_unc):
         collect(blob)
     unknown = sorted(q for q in quoted if q not in known)
     if unknown:

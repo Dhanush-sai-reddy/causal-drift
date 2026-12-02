@@ -248,6 +248,63 @@ F1s: different data, different protocols, different metrics.
   assumes causal sufficiency; on the synthetic machine there are none by
   construction, on real data this is an assumption, not a guarantee.
 
+
+---
+
+## 8b. How much of the causRCA margin survives a change of recordings?
+
+The dead zone explains why the observational regime scores zero. It does not
+tell you whether the fault-injected numbers are stable, and the causRCA paper
+does not say: it reports one point estimate per subsystem, computed on the one
+set of recordings that was collected.
+
+We measured it. The hybrid learner is a deterministic majority vote over the
+fault-injected runs, so there is no RNG seed and re-running with a different
+seed gives an identical answer - there is no seed noise to quote. The
+uncertainty is in the data. So we resampled at the level of the **recording**:
+20 random subsets of 80 percent of the fault-injected runs, re-learning the
+graph each time with the identical rule and scoring against the identical
+expert graph.
+
+| subsystem | nodes | runs | full set | resample mean | sd | min - max | published PC | at or above |
+|---|---|---|---|---|---|---|---|---|
+| hydraulics | 17 | 41 | 0.4500 | 0.4186 | 0.0265 | 0.3500 - 0.4545 | 0.40 | 17/20 |
+| coolant | 15 | 25 | 0.3636 | 0.3514 | 0.0137 | 0.3077 - 0.3636 | 0.29 | 20/20 |
+| probe | 11 | 34 | 0.4500 | 0.3501 | 0.0552 | 0.2564 - 0.4737 | 0.37 | 6/20 |
+
+Three things follow, and we state all three.
+
+1. **Coolant's win is solid.** It survives every resample, with a mean of
+   0.3514 against a published 0.29.
+2. **Hydraulics' win mostly survives.** 17 of 20 resamples clear the published
+   0.40 and the mean is 0.4186, but our full-set 0.4500 sits at the optimistic
+   end of its own range.
+3. **Probe's win does not survive.** Our full-set 0.4500 is the single most
+   optimistic draw in the distribution. The typical result is 0.3501, which is
+   below the published 0.37, and only 6 of 20 resamples clear it. Probe has the
+   fewest nodes (11) and swings by 0.22 across subsets.
+
+This is the same pattern as the dead zone, running in the other direction.
+Hydraulics has the most nodes and the most recordings and is the most stable.
+Probe has the fewest nodes, a vote threshold, and the most variance. The
+method's stability scales with the size of the evidence, and the benchmark
+never says so.
+
+Reproduce with:
+
+```bash
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/run_causrca_uncertainty.py
+PYTHONWARNINGS=ignore .venv/bin/python causaltwin/scripts/make_uncertainty_figure.py
+```
+
+Results: `results/causrca_uncertainty.json`, figure
+`results/figures/causrca_uncertainty.png`.
+
+This analysis is only possible because the data are real recordings against a
+published expert graph. On a simulator you can resample the rows, but you
+cannot ask what would have happened had the experimenters collected a
+different set of experiments.
+
 ---
 
 ## 9. How to reproduce all of it

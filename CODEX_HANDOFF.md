@@ -26,8 +26,8 @@ CausalTwin says WHY a system is failing and WHAT TO DO, not just "failure is 82%
 | Sachs 2005 (same protocol as PC default) | directed F1 0.4651 / SHD 24 | PC default 0.3478 / SHD 57 | win |
 | Sachs vs best published (GraN-DAG 13 SHD, CAM 12 SHD) | SHD 24 | below best neural pipelines | honest gap |
 | causRCA hydraulics (dig_twin only) | directed F1 0.45 | published PC 0.40 | win |
-| causRCA coolant (dig_twin only) | directed F1 0.3333 | published PC 0.29 | win |
-| causRCA probe (dig_twin only) | directed F1 0.32 | published PC 0.37 | **loss** |
+| causRCA coolant (dig_twin only) | directed F1 0.3636 | published PC 0.29 | win |
+| causRCA probe (dig_twin only) | directed F1 0.45 | published PC 0.37 | win on the full set; fragile, see Q13 |
 | Causal Chambers (real hardware) | directed F1 0.9880 / SHD 1 | no published F1 | strong, effect-detection caveat |
 | causRCA interventional validation | AUROC 0.0 (honest experiment split) | leaky run split 1.0 | negative result |
 
@@ -51,10 +51,10 @@ Tested learner variants on dig_twin, ground truth used ONLY for reporting (never
 
 | Variant | Hydraulics | Coolant | Probe | Published PC |
 |---------|-----------|---------|-------|--------------|
-| Authors PC vote (current) | 0.4500 | 0.3333 | 0.3200 | 0.40 / 0.29 / 0.37 |
+| Authors PC vote | 0.4500 | 0.3333 | 0.3200 | 0.40 / 0.29 / 0.37 |
 | skeleton+BDeu | 0.4138 | 0.3077 | **0.4000** | — |
 
-**Finding:** skeleton+BDeu wins probe (0.4000 > 0.37) but loses hydraulics (0.4138 < 0.45) and coolant (0.3077 < 0.3333). **No single variant wins all three.** Adaptive-threshold variants collapsed hydraulics to 0.1000 (broken).
+**Finding:** skeleton+BDeu wins probe (0.4000 > 0.37) but loses hydraulics (0.4138 < 0.45) and coolant (0.3077 < 0.3333). **No single variant wins all three.** (This table is the comparison experiment as run at that time; the shipped headline is the size-based hybrid, whose scores are 0.4500 / 0.3636 / 0.4500.) Adaptive-threshold variants collapsed hydraulics to 0.1000 (broken).
 
 **Conclusion:** No free lunch. Options:
 1. Keep current headline (authors PC vote): 2/3 wins, probe loss reported plainly (recommended — defensible).
@@ -120,7 +120,7 @@ This experiment is recorded as a negative/mixed result, same standard as Sachs p
 - Hermes has not replied `"verified 47d73b4"` / `"verified 87f30f3"` yet; external verification pending.
 
 **P1 — Answer "can we win" honestly:**
-- Cite verified scores: synthetic 1.000, Gate B directed 0.4500/0.3333/0.3200, Sachs 0.4651, Chamber 0.9880.
+- Cite verified scores: synthetic 1.000, Gate B directed 0.4500/0.3636/0.4500 (hybrid; see the recording-resampling caveat for Probe), Sachs 0.4651, Chamber 0.9880.
 - State what's unbeatably strong vs still behind (probe loss, Sachs below best neural SHD, causRCA interventional AUROC 0.0).
 
 **P2 — Document the probe experiment as an ablation:**

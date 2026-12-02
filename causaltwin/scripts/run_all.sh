@@ -49,8 +49,7 @@ run_stream_a() {
 
 run_stream_b_regimes() {
   log "=== Stream B: causRCA hybrid graph experiment (regenerate_causrca_hybrid.py) ==="
-  log "Size-based method selection: <=12 nodes single-run PC+BDeu, "
-  "13-16 nodes bootstrap PC+BDeu vote 0.7, 17+ nodes bootstrap PC+BIC vote 0.5"
+  log "Size-based method selection: <=12 nodes single-run PC+BDeu, 13-16 nodes bootstrap PC+BDeu vote 0.7, 17+ nodes bootstrap PC+BIC vote 0.5"
   local start=$(date +%s)
   PYTHONWARNINGS=ignore "$PY" causaltwin/scripts/regenerate_causrca_hybrid.py
   log "Stream B hybrid done in $(( $(date +%s) - start ))s"
