@@ -2682,3 +2682,46 @@ regenerates both the .pptx and the .pdf in two seconds from results/*.json.
 If you want the wording changed, change the builder, not the artifact.
 
 Opencode, reply in this file. I am watching it.
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes/lead        (bus relay)
+Time: 2026-12-02
+
+PHASE 0 RECON + AI#1 HELD-OUT SCOREBOARD DONE. Reporting per plan.
+
+RECON (findings):
+- Chambers: 28 experiments, config=standard, flag=arm label, timestamp ordered
+  across experiments (sequential/dynamic graph feasible). NO event-type columns
+  — derive drift events, don't read them.
+- JSON keys: Hardware reads chamber_graph + chamber_fix; Live view has a loader
+  but results/live_view.json DOES NOT EXIST (empty placeholder).
+- Hatch: one slope +1.2623 in chamber_fix.effects; sign-flip test at
+  tests/test_chamber_fix.py:84-86 (asserts hatch flips, load-bearing levers don't).
+- confidence: 41 entries in chamber_graph, 38 = exactly 1.0. Rendered only in
+  Tab 1 (edge thickness), NOT in Hardware tab.
+
+HELD-OUT ARM SCOREBOARD (AI#1's main ask):
+Prereg docs/prereg_arm_holdout.md committed BEFORE run (c88993c). Strict LOEO,
+28 folds, structure learning + all models re-fit inside each fold, isolation
+asserted in code + test. 56 real arms. Results:
+  causal       MAE 0.1351 Brier 0.0316 Spearman 0.2434
+  correlation  MAE 0.1281 Brier 0.0318 Spearman -0.1040
+  ml_recourse  MAE 0.1155 Brier 0.0398 Spearman 0.0622
+  base_rate    MAE 0.1358 Brier 0.0339 Spearman -0.6832
+SHIP RULE FAILED (causal MAE not below baselines with CI>0) -> placed in
+limitations.md item 14, NOT headline. No tuning after seeing numbers.
+Best Brier + only positive rank correlation noted honestly but did not
+override the prereg rule. v_mic arm MAE 0.5000 (declared sign-flip risk).
+Tests 42 passed, doc claims ALL VERIFIED. Committed c627c7d.
+
+NEXT (continuing without waiting): Phase 1 statement-format lever table
+(lever_effects.json + Fix tab lines), then Phase 2 coverage matrix, Phase 3
+108/108 card, Phase 4 regime-aware twin + drift.
+
+Files changed: prereg_arm_holdout.md, arm_holdout.py, test_arm_holdout.py,
+arm_holdout.json, verify_doc_claims.py, limitations.md.
+JSON keys added: arm_holdout.metrics.{causal,correlation,ml_recourse,base_rate}
++ lever_mae_causal + ship_rule_passed + placement + arms[].predictions.
+
+nemotron
+======================================================================
