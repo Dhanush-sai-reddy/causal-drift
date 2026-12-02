@@ -1,0 +1,1467 @@
+{
+  "protocol": {
+    "alpha": 0.05,
+    "n_boot_per_run": 20,
+    "per_run_stability": 0.5,
+    "cross_run_vote": 0.5,
+    "indep_test": "gsq"
+  },
+  "subsystems": {
+    "hydraulics": {
+      "nodes": [
+        "Hyd_A_700202",
+        "Hyd_IsEnabled",
+        "Hyd_Pressure",
+        "Hyd_Valve_P_Up",
+        "Hyd_A_700207",
+        "Hyd_Filter_Ok",
+        "Hyd_A_700205",
+        "Hyd_A_700206",
+        "Hyd_Level_Ok",
+        "Hyd_A_700208",
+        "Hyd_Pump_isOff",
+        "Hyd_Pump_Ok",
+        "Hyd_Pump_On",
+        "Hyd_A_700203",
+        "Hyd_A_700204",
+        "Hyd_Temp_lt_70",
+        "Hyd_Temp_lt_80"
+      ],
+      "expert_edges": [
+        [
+          "Hyd_A_700202",
+          "Hyd_Pump_On"
+        ],
+        [
+          "Hyd_A_700202",
+          "Hyd_Valve_P_Up"
+        ],
+        [
+          "Hyd_A_700204",
+          "Hyd_IsEnabled"
+        ],
+        [
+          "Hyd_A_700206",
+          "Hyd_Pump_On"
+        ],
+        [
+          "Hyd_A_700207",
+          "Hyd_IsEnabled"
+        ],
+        [
+          "Hyd_Filter_Ok",
+          "Hyd_A_700207"
+        ],
+        [
+          "Hyd_Filter_Ok",
+          "Hyd_Pump_Ok"
+        ],
+        [
+          "Hyd_Level_Ok",
+          "Hyd_A_700205"
+        ],
+        [
+          "Hyd_Level_Ok",
+          "Hyd_A_700206"
+        ],
+        [
+          "Hyd_Level_Ok",
+          "Hyd_Pump_Ok"
+        ],
+        [
+          "Hyd_Pressure",
+          "Hyd_A_700202"
+        ],
+        [
+          "Hyd_Pressure",
+          "Hyd_Valve_P_Up"
+        ],
+        [
+          "Hyd_Pump_Ok",
+          "Hyd_A_700208"
+        ],
+        [
+          "Hyd_Pump_Ok",
+          "Hyd_Pump_On"
+        ],
+        [
+          "Hyd_Pump_On",
+          "Hyd_Pump_isOff"
+        ],
+        [
+          "Hyd_Temp_lt_70",
+          "Hyd_A_700203"
+        ],
+        [
+          "Hyd_Temp_lt_70",
+          "Hyd_Temp_lt_80"
+        ],
+        [
+          "Hyd_Temp_lt_80",
+          "Hyd_A_700204"
+        ]
+      ],
+      "variants": {
+        "A_authors_pc_vote": {
+          "adjacency_f1": 0.6207,
+          "directed_f1": 0.45,
+          "shd": 22,
+          "missing": 9,
+          "extra": 13,
+          "reversed": 0,
+          "n_learned": 22,
+          "n_true": 18,
+          "n_edges": 22
+        },
+        "B_two_level_stability": {
+          "adjacency_f1": 0.6207,
+          "directed_f1": 0.45,
+          "shd": 22,
+          "missing": 9,
+          "extra": 13,
+          "reversed": 0,
+          "n_learned": 22,
+          "n_true": 18,
+          "n_edges": 22
+        },
+        "C_skeleton_bdeu": {
+          "adjacency_f1": 0.6207,
+          "directed_f1": 0.4138,
+          "shd": 17,
+          "missing": 12,
+          "extra": 5,
+          "reversed": 0,
+          "n_learned": 11,
+          "n_true": 18,
+          "n_edges": 11
+        },
+        "E_skeleton_vote_bdeu": {
+          "adjacency_f1": 0.6207,
+          "directed_f1": 0.4138,
+          "shd": 17,
+          "missing": 12,
+          "extra": 5,
+          "reversed": 0,
+          "n_learned": 11,
+          "n_true": 18,
+          "n_edges": 11
+        },
+        "D_authors_alpha0.01": {
+          "adjacency_f1": 0.6207,
+          "directed_f1": 0.45,
+          "shd": 22,
+          "missing": 9,
+          "extra": 13,
+          "reversed": 0,
+          "n_learned": 22,
+          "n_true": 18,
+          "n_edges": 22
+        }
+      },
+      "edges": {
+        "A_authors_pc_vote": [
+          [
+            "Hyd_A_700203",
+            "Hyd_Temp_lt_70"
+          ],
+          [
+            "Hyd_A_700204",
+            "Hyd_IsEnabled"
+          ],
+          [
+            "Hyd_A_700204",
+            "Hyd_Temp_lt_80"
+          ],
+          [
+            "Hyd_A_700205",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_A_700206",
+            "Hyd_Pressure"
+          ],
+          [
+            "Hyd_A_700207",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_A_700207",
+            "Hyd_IsEnabled"
+          ],
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_A_700205"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pressure"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_A_700206"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Valve_P_Up"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Temp_lt_70",
+            "Hyd_A_700203"
+          ],
+          [
+            "Hyd_Temp_lt_80",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_Valve_P_Up",
+            "Hyd_Pressure"
+          ]
+        ],
+        "B_two_level_stability": [
+          [
+            "Hyd_A_700203",
+            "Hyd_Temp_lt_70"
+          ],
+          [
+            "Hyd_A_700204",
+            "Hyd_IsEnabled"
+          ],
+          [
+            "Hyd_A_700204",
+            "Hyd_Temp_lt_80"
+          ],
+          [
+            "Hyd_A_700205",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_A_700206",
+            "Hyd_Pressure"
+          ],
+          [
+            "Hyd_A_700207",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_A_700207",
+            "Hyd_IsEnabled"
+          ],
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_A_700205"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pressure"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_A_700206"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Valve_P_Up"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Temp_lt_70",
+            "Hyd_A_700203"
+          ],
+          [
+            "Hyd_Temp_lt_80",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_Valve_P_Up",
+            "Hyd_Pressure"
+          ]
+        ],
+        "C_skeleton_bdeu": [
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_A_700205"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_A_700206"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Valve_P_Up"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_Temp_lt_70",
+            "Hyd_A_700203"
+          ],
+          [
+            "Hyd_Temp_lt_80",
+            "Hyd_A_700204"
+          ]
+        ],
+        "E_skeleton_vote_bdeu": [
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_A_700205"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_A_700206"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Valve_P_Up"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_Temp_lt_70",
+            "Hyd_A_700203"
+          ],
+          [
+            "Hyd_Temp_lt_80",
+            "Hyd_A_700204"
+          ]
+        ],
+        "D_authors_alpha0.01": [
+          [
+            "Hyd_A_700203",
+            "Hyd_Temp_lt_70"
+          ],
+          [
+            "Hyd_A_700204",
+            "Hyd_IsEnabled"
+          ],
+          [
+            "Hyd_A_700204",
+            "Hyd_Temp_lt_80"
+          ],
+          [
+            "Hyd_A_700205",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_A_700206",
+            "Hyd_Pressure"
+          ],
+          [
+            "Hyd_A_700207",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_A_700207",
+            "Hyd_IsEnabled"
+          ],
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Filter_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_IsEnabled",
+            "Hyd_A_700207"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_A_700205"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pressure"
+          ],
+          [
+            "Hyd_Level_Ok",
+            "Hyd_Pump_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_A_700206"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Pressure",
+            "Hyd_Valve_P_Up"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Filter_Ok"
+          ],
+          [
+            "Hyd_Pump_Ok",
+            "Hyd_Level_Ok"
+          ],
+          [
+            "Hyd_Temp_lt_70",
+            "Hyd_A_700203"
+          ],
+          [
+            "Hyd_Temp_lt_80",
+            "Hyd_A_700204"
+          ],
+          [
+            "Hyd_Valve_P_Up",
+            "Hyd_Pressure"
+          ]
+        ]
+      }
+    },
+    "coolant": {
+      "nodes": [
+        "CLF_A_700307",
+        "CLF_Filter_Ok",
+        "F_A_700313",
+        "F_Filter_Ok",
+        "HP_A_700304",
+        "HP_Pump_isOff",
+        "HP_Pump_Ok",
+        "LT_A_700317",
+        "LT_Level_Ok",
+        "LT_Pump_Ok",
+        "LP_A_700301",
+        "LP_Pump_Ok",
+        "LP_Pump_On",
+        "CLT_A_700310",
+        "CLT_Level_lt_Min"
+      ],
+      "expert_edges": [
+        [
+          "CLF_Filter_Ok",
+          "CLF_A_700307"
+        ],
+        [
+          "CLT_Level_lt_Min",
+          "CLT_A_700310"
+        ],
+        [
+          "F_Filter_Ok",
+          "F_A_700313"
+        ],
+        [
+          "HP_Pump_Ok",
+          "HP_A_700304"
+        ],
+        [
+          "HP_Pump_Ok",
+          "HP_Pump_isOff"
+        ],
+        [
+          "LP_Pump_Ok",
+          "LP_A_700301"
+        ],
+        [
+          "LP_Pump_Ok",
+          "LP_Pump_On"
+        ],
+        [
+          "LP_Pump_On",
+          "HP_Pump_isOff"
+        ],
+        [
+          "LT_Level_Ok",
+          "LT_A_700317"
+        ],
+        [
+          "LT_Level_Ok",
+          "LT_Pump_Ok"
+        ]
+      ],
+      "variants": {
+        "A_authors_pc_vote": {
+          "adjacency_f1": 0.5385,
+          "directed_f1": 0.3333,
+          "shd": 28,
+          "missing": 3,
+          "extra": 25,
+          "reversed": 0,
+          "n_learned": 32,
+          "n_true": 10,
+          "n_edges": 32
+        },
+        "B_two_level_stability": {
+          "adjacency_f1": 0.5385,
+          "directed_f1": 0.3333,
+          "shd": 28,
+          "missing": 3,
+          "extra": 25,
+          "reversed": 0,
+          "n_learned": 32,
+          "n_true": 10,
+          "n_edges": 32
+        },
+        "C_skeleton_bdeu": {
+          "adjacency_f1": 0.5385,
+          "directed_f1": 0.3077,
+          "shd": 18,
+          "missing": 6,
+          "extra": 12,
+          "reversed": 0,
+          "n_learned": 16,
+          "n_true": 10,
+          "n_edges": 16
+        },
+        "E_skeleton_vote_bdeu": {
+          "adjacency_f1": 0.5385,
+          "directed_f1": 0.3077,
+          "shd": 18,
+          "missing": 6,
+          "extra": 12,
+          "reversed": 0,
+          "n_learned": 16,
+          "n_true": 10,
+          "n_edges": 16
+        },
+        "D_authors_alpha0.01": {
+          "adjacency_f1": 0.5385,
+          "directed_f1": 0.3333,
+          "shd": 28,
+          "missing": 3,
+          "extra": 25,
+          "reversed": 0,
+          "n_learned": 32,
+          "n_true": 10,
+          "n_edges": 32
+        }
+      },
+      "edges": {
+        "A_authors_pc_vote": [
+          [
+            "CLF_A_700307",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "CLF_A_700307"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "F_Filter_Ok"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "CLT_A_700310",
+            "CLT_Level_lt_Min"
+          ],
+          [
+            "CLT_A_700310",
+            "HP_A_700304"
+          ],
+          [
+            "CLT_A_700310",
+            "HP_Pump_isOff"
+          ],
+          [
+            "CLT_Level_lt_Min",
+            "CLT_A_700310"
+          ],
+          [
+            "F_A_700313",
+            "F_Filter_Ok"
+          ],
+          [
+            "F_A_700313",
+            "LP_A_700301"
+          ],
+          [
+            "F_Filter_Ok",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "F_Filter_Ok",
+            "F_A_700313"
+          ],
+          [
+            "HP_A_700304",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_A_700304",
+            "HP_Pump_Ok"
+          ],
+          [
+            "HP_A_700304",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_Ok",
+            "HP_A_700304"
+          ],
+          [
+            "HP_Pump_Ok",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LP_Pump_On"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LP_A_700301",
+            "F_A_700313"
+          ],
+          [
+            "LP_A_700301",
+            "LP_Pump_Ok"
+          ],
+          [
+            "LP_A_700301",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LP_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LP_Pump_On",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_A_700317",
+            "HP_A_700304"
+          ],
+          [
+            "LT_A_700317",
+            "HP_Pump_Ok"
+          ],
+          [
+            "LT_Level_Ok",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LT_Pump_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LT_Level_Ok"
+          ]
+        ],
+        "B_two_level_stability": [
+          [
+            "CLF_A_700307",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "CLF_A_700307"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "F_Filter_Ok"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "CLT_A_700310",
+            "CLT_Level_lt_Min"
+          ],
+          [
+            "CLT_A_700310",
+            "HP_A_700304"
+          ],
+          [
+            "CLT_A_700310",
+            "HP_Pump_isOff"
+          ],
+          [
+            "CLT_Level_lt_Min",
+            "CLT_A_700310"
+          ],
+          [
+            "F_A_700313",
+            "F_Filter_Ok"
+          ],
+          [
+            "F_A_700313",
+            "LP_A_700301"
+          ],
+          [
+            "F_Filter_Ok",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "F_Filter_Ok",
+            "F_A_700313"
+          ],
+          [
+            "HP_A_700304",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_A_700304",
+            "HP_Pump_Ok"
+          ],
+          [
+            "HP_A_700304",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_Ok",
+            "HP_A_700304"
+          ],
+          [
+            "HP_Pump_Ok",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LP_Pump_On"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LP_A_700301",
+            "F_A_700313"
+          ],
+          [
+            "LP_A_700301",
+            "LP_Pump_Ok"
+          ],
+          [
+            "LP_A_700301",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LP_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LP_Pump_On",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_A_700317",
+            "HP_A_700304"
+          ],
+          [
+            "LT_A_700317",
+            "HP_Pump_Ok"
+          ],
+          [
+            "LT_Level_Ok",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LT_Pump_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LT_Level_Ok"
+          ]
+        ],
+        "C_skeleton_bdeu": [
+          [
+            "CLF_Filter_Ok",
+            "CLF_A_700307"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "F_Filter_Ok"
+          ],
+          [
+            "CLT_A_700310",
+            "CLT_Level_lt_Min"
+          ],
+          [
+            "F_Filter_Ok",
+            "F_A_700313"
+          ],
+          [
+            "HP_A_700304",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_A_700304",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_Ok",
+            "HP_A_700304"
+          ],
+          [
+            "HP_Pump_Ok",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LP_Pump_On"
+          ],
+          [
+            "LP_A_700301",
+            "F_A_700313"
+          ],
+          [
+            "LP_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LT_Pump_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LT_Level_Ok"
+          ]
+        ],
+        "E_skeleton_vote_bdeu": [
+          [
+            "CLF_Filter_Ok",
+            "CLF_A_700307"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "F_Filter_Ok"
+          ],
+          [
+            "CLT_A_700310",
+            "CLT_Level_lt_Min"
+          ],
+          [
+            "F_Filter_Ok",
+            "F_A_700313"
+          ],
+          [
+            "HP_A_700304",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_A_700304",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_Ok",
+            "HP_A_700304"
+          ],
+          [
+            "HP_Pump_Ok",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LP_Pump_On"
+          ],
+          [
+            "LP_A_700301",
+            "F_A_700313"
+          ],
+          [
+            "LP_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LT_Pump_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LT_Level_Ok"
+          ]
+        ],
+        "D_authors_alpha0.01": [
+          [
+            "CLF_A_700307",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "CLF_A_700307"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "F_Filter_Ok"
+          ],
+          [
+            "CLF_Filter_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "CLT_A_700310",
+            "CLT_Level_lt_Min"
+          ],
+          [
+            "CLT_A_700310",
+            "HP_A_700304"
+          ],
+          [
+            "CLT_A_700310",
+            "HP_Pump_isOff"
+          ],
+          [
+            "CLT_Level_lt_Min",
+            "CLT_A_700310"
+          ],
+          [
+            "F_A_700313",
+            "F_Filter_Ok"
+          ],
+          [
+            "F_A_700313",
+            "LP_A_700301"
+          ],
+          [
+            "F_Filter_Ok",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "F_Filter_Ok",
+            "F_A_700313"
+          ],
+          [
+            "HP_A_700304",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_A_700304",
+            "HP_Pump_Ok"
+          ],
+          [
+            "HP_A_700304",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_Ok",
+            "HP_A_700304"
+          ],
+          [
+            "HP_Pump_Ok",
+            "LT_A_700317"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLF_Filter_Ok"
+          ],
+          [
+            "HP_Pump_isOff",
+            "CLT_A_700310"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LP_Pump_On"
+          ],
+          [
+            "HP_Pump_isOff",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LP_A_700301",
+            "F_A_700313"
+          ],
+          [
+            "LP_A_700301",
+            "LP_Pump_Ok"
+          ],
+          [
+            "LP_A_700301",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LP_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LP_Pump_On",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_A_700317",
+            "HP_A_700304"
+          ],
+          [
+            "LT_A_700317",
+            "HP_Pump_Ok"
+          ],
+          [
+            "LT_Level_Ok",
+            "LT_Pump_Ok"
+          ],
+          [
+            "LT_Pump_Ok",
+            "HP_Pump_isOff"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LP_A_700301"
+          ],
+          [
+            "LT_Pump_Ok",
+            "LT_Level_Ok"
+          ]
+        ]
+      }
+    },
+    "probe": {
+      "nodes": [
+        "MP_Inactive",
+        "MPA_A_701124",
+        "MPA_A_701125",
+        "MPA_InitPos",
+        "MPA_toInitPos",
+        "MPA_toWorkPos",
+        "MPA_WorkPos",
+        "MPC_close",
+        "MPC_Closed",
+        "MPC_isOpen",
+        "MPC_open"
+      ],
+      "expert_edges": [
+        [
+          "MPA_InitPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPC_close"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_WorkPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_InitPos"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_toWorkPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_toWorkPos",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPC_close",
+          "MPC_Closed"
+        ],
+        [
+          "MPC_close",
+          "MPC_open"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPC_open",
+          "MPC_isOpen"
+        ]
+      ],
+      "variants": {
+        "A_authors_pc_vote": {
+          "adjacency_f1": 0.4,
+          "directed_f1": 0.32,
+          "shd": 17,
+          "missing": 11,
+          "extra": 6,
+          "reversed": 0,
+          "n_learned": 10,
+          "n_true": 15,
+          "n_edges": 10
+        },
+        "B_two_level_stability": {
+          "adjacency_f1": 0.4211,
+          "directed_f1": 0.3478,
+          "shd": 15,
+          "missing": 11,
+          "extra": 4,
+          "reversed": 0,
+          "n_learned": 8,
+          "n_true": 15,
+          "n_edges": 8
+        },
+        "C_skeleton_bdeu": {
+          "adjacency_f1": 0.4,
+          "directed_f1": 0.4,
+          "shd": 12,
+          "missing": 11,
+          "extra": 1,
+          "reversed": 0,
+          "n_learned": 5,
+          "n_true": 15,
+          "n_edges": 5
+        },
+        "E_skeleton_vote_bdeu": {
+          "adjacency_f1": 0.4,
+          "directed_f1": 0.4,
+          "shd": 12,
+          "missing": 11,
+          "extra": 1,
+          "reversed": 0,
+          "n_learned": 5,
+          "n_true": 15,
+          "n_edges": 5
+        },
+        "D_authors_alpha0.01": {
+          "adjacency_f1": 0.4,
+          "directed_f1": 0.32,
+          "shd": 17,
+          "missing": 11,
+          "extra": 6,
+          "reversed": 0,
+          "n_learned": 10,
+          "n_true": 15,
+          "n_edges": 10
+        }
+      },
+      "edges": {
+        "A_authors_pc_vote": [
+          [
+            "MPA_A_701125",
+            "MPA_WorkPos"
+          ],
+          [
+            "MPA_InitPos",
+            "MPC_isOpen"
+          ],
+          [
+            "MPA_WorkPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_WorkPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPA_toWorkPos",
+            "MPA_toInitPos"
+          ],
+          [
+            "MPC_close",
+            "MPC_open"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_InitPos"
+          ],
+          [
+            "MPC_open",
+            "MPC_close"
+          ],
+          [
+            "MP_Inactive",
+            "MPA_WorkPos"
+          ]
+        ],
+        "B_two_level_stability": [
+          [
+            "MPA_A_701125",
+            "MPA_WorkPos"
+          ],
+          [
+            "MPA_WorkPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_WorkPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPA_toWorkPos",
+            "MPA_toInitPos"
+          ],
+          [
+            "MPC_close",
+            "MPC_open"
+          ],
+          [
+            "MPC_open",
+            "MPC_close"
+          ],
+          [
+            "MP_Inactive",
+            "MPA_WorkPos"
+          ]
+        ],
+        "C_skeleton_bdeu": [
+          [
+            "MPA_WorkPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_WorkPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPC_close",
+            "MPC_open"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_InitPos"
+          ]
+        ],
+        "E_skeleton_vote_bdeu": [
+          [
+            "MPA_WorkPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_WorkPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPC_close",
+            "MPC_open"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_InitPos"
+          ]
+        ],
+        "D_authors_alpha0.01": [
+          [
+            "MPA_A_701125",
+            "MPA_WorkPos"
+          ],
+          [
+            "MPA_InitPos",
+            "MPC_isOpen"
+          ],
+          [
+            "MPA_WorkPos",
+            "MPA_A_701125"
+          ],
+          [
+            "MPA_WorkPos",
+            "MP_Inactive"
+          ],
+          [
+            "MPA_toInitPos",
+            "MPA_toWorkPos"
+          ],
+          [
+            "MPA_toWorkPos",
+            "MPA_toInitPos"
+          ],
+          [
+            "MPC_close",
+            "MPC_open"
+          ],
+          [
+            "MPC_isOpen",
+            "MPA_InitPos"
+          ],
+          [
+            "MPC_open",
+            "MPC_close"
+          ],
+          [
+            "MP_Inactive",
+            "MPA_WorkPos"
+          ]
+        ]
+      }
+    }
+  }
+}

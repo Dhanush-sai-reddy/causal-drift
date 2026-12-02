@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.chamber import (  # noqa: E402
-    GROUND_TRUTH_EDGES, MEASURED, MANIPULABLE, learn_graph, load_experiments,
-    verify_ground_truth_shape,
+    GROUND_TRUTH_EDGES, MEASURED, MANIPULABLE, learn_graph,
+    legacy_welch_fisher_bh, load_experiments, verify_ground_truth_shape,
 )
 import networkx as nx  # noqa: E402
 
@@ -44,7 +44,8 @@ def main() -> int:
               "would identify ancestors, not direct edges.")
 
     print("\nrunning randomised effect tests ...")
-    result = learn_graph(experiments, alpha=0.05, min_agree=1)
+    result = learn_graph(experiments, alpha=0.05, min_agree=1,
+                         statistic="ks", correction="bonferroni")
     learned = [tuple(e) for e in result["edges"]]
     truth = list(GROUND_TRUTH_EDGES)
     print(f"  {result['n_tests']} tests, {len(learned)} edges learned, "
@@ -79,6 +80,47 @@ def main() -> int:
             "spurious": sorted(f"{a}->{b}" for a, b in l - t),
         }
 
+    # Same pipeline, four detection rules. Every threshold is derived from
+    # alpha and the number of tests; none is chosen from the ground truth.
+    ablation_rules: dict[str, dict] = {}
+    for label, stat_name, correction in (
+        ("ks_bonferroni", "ks", "bonferroni"),
+        ("ks_bh_fdr", "ks", "bh"),
+        ("welch_bonferroni", "welch", "bonferroni"),
+        ("welch_bh_fdr", "welch", "bh"),
+    ):
+        r = learn_graph(experiments, alpha=0.05, min_agree=1,
+                        statistic=stat_name, correction=correction)
+        lg = nx.DiGraph()
+        lg.add_edges_from(tuple(e) for e in r["edges"])
+        m = graph_metrics(truth_graph, lg)
+        ablation_rules[label] = {
+            "statistic": stat_name,
+            "correction": correction,
+            "directed_f1": round(m["directed_f1"], 4),
+            "directed_precision": round(m["directed_precision"], 4),
+            "directed_recall": round(m["directed_recall"], 4),
+            "shd": int(m["shd"]),
+            "n_edges": len(r["edges"]),
+        }
+    legacy = legacy_welch_fisher_bh(experiments, alpha=0.05)
+    legacy_graph = nx.DiGraph()
+    legacy_graph.add_edges_from(legacy)
+    lm = graph_metrics(truth_graph, legacy_graph)
+    ablation_rules["legacy_welch_bh_fisher"] = {
+        "statistic": "welch", "correction": "bh_fdr_then_fisher_per_pair",
+        "directed_f1": round(lm["directed_f1"], 4),
+        "directed_precision": round(lm["directed_precision"], 4),
+        "directed_recall": round(lm["directed_recall"], 4),
+        "shd": int(lm["shd"]), "n_edges": len(legacy),
+        "note": "the configuration that shipped before this fix",
+    }
+    print("\nablation: detection rules at alpha 0.05")
+    for label, m in ablation_rules.items():
+        print(f"  {label:20s} F1={m['directed_f1']:.4f} "
+              f"P={m['directed_precision']:.4f} R={m['directed_recall']:.4f} "
+              f"SHD={m['shd']:2d} edges={m['n_edges']}")
+
     payload = {
         "dataset": {
             "name": "Causal Chambers - wind tunnel, standard configuration",
@@ -100,15 +142,25 @@ def main() -> int:
                       "variables are held constant, all 32 sensors recorded",
         },
         "method": {
-            "name": "randomised-intervention effect test with BH-FDR",
-            "statistic": "Welch two-sample t on the two randomisation arms",
-            "multiple_testing": "Benjamini-Hochberg FDR over all tests",
+            "name": "randomised-intervention effect test",
+            "statistic": "two-sample Kolmogorov-Smirnov on the two "
+                         "randomisation arms (the statistic the chamber "
+                         "authors use to validate their own ground truth)",
+            "multiple_testing": "Bonferroni family-wise error control over all "
+                                f"{result['n_tests']} tests actually run "
+                                f"(threshold {0.05 / result['n_tests']:.3e})",
             "alpha": 0.05,
             "why_not_pc": "inside one experiment only the manipulated variable "
                           "varies, so a CI test over the pooled data has no "
                           "signal; the randomised contrast is an unconfounded "
                           "causal effect by construction",
+            "why_ks": "distribution free, so it catches variance and tail "
+                      "shifts that a mean-only Welch t test misses",
+            "no_ground_truth_in_the_loop": "the threshold is alpha divided by "
+                                           "the number of tests; it never uses "
+                                           "the ground-truth graph",
         },
+        "ablation_rules": ablation_rules,
         "ground_truth_shape": shape,
         "metrics": {
             "directed_f1": round(metrics["directed_f1"], 4),

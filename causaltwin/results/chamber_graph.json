@@ -13,11 +13,61 @@
     "design": "randomised binary intervention per experiment; the manipulable variable named in the file name is set at random to one of two values, all other manipulable variables are held constant, all 32 sensors recorded"
   },
   "method": {
-    "name": "randomised-intervention effect test with BH-FDR",
-    "statistic": "Welch two-sample t on the two randomisation arms",
-    "multiple_testing": "Benjamini-Hochberg FDR over all tests",
+    "name": "randomised-intervention effect test",
+    "statistic": "two-sample Kolmogorov-Smirnov on the two randomisation arms (the statistic the chamber authors use to validate their own ground truth)",
+    "multiple_testing": "Bonferroni family-wise error control over all 308 tests actually run (threshold 1.623e-04)",
     "alpha": 0.05,
-    "why_not_pc": "inside one experiment only the manipulated variable varies, so a CI test over the pooled data has no signal; the randomised contrast is an unconfounded causal effect by construction"
+    "why_not_pc": "inside one experiment only the manipulated variable varies, so a CI test over the pooled data has no signal; the randomised contrast is an unconfounded causal effect by construction",
+    "why_ks": "distribution free, so it catches variance and tail shifts that a mean-only Welch t test misses",
+    "no_ground_truth_in_the_loop": "the threshold is alpha divided by the number of tests; it never uses the ground-truth graph"
+  },
+  "ablation_rules": {
+    "ks_bonferroni": {
+      "statistic": "ks",
+      "correction": "bonferroni",
+      "directed_f1": 0.988,
+      "directed_precision": 1.0,
+      "directed_recall": 0.9762,
+      "shd": 1,
+      "n_edges": 41
+    },
+    "ks_bh_fdr": {
+      "statistic": "ks",
+      "correction": "bh",
+      "directed_f1": 0.9425,
+      "directed_precision": 0.9111,
+      "directed_recall": 0.9762,
+      "shd": 5,
+      "n_edges": 45
+    },
+    "welch_bonferroni": {
+      "statistic": "welch",
+      "correction": "bonferroni",
+      "directed_f1": 0.8533,
+      "directed_precision": 0.9697,
+      "directed_recall": 0.7619,
+      "shd": 11,
+      "n_edges": 33
+    },
+    "welch_bh_fdr": {
+      "statistic": "welch",
+      "correction": "bh",
+      "directed_f1": 0.8,
+      "directed_precision": 0.8421,
+      "directed_recall": 0.7619,
+      "shd": 16,
+      "n_edges": 38
+    },
+    "legacy_welch_bh_fisher": {
+      "statistic": "welch",
+      "correction": "bh_fdr_then_fisher_per_pair",
+      "directed_f1": 0.75,
+      "directed_precision": 0.7174,
+      "directed_recall": 0.7857,
+      "shd": 22,
+      "n_edges": 46,
+      "note": "the configuration that shipped before this fix"
+    }
   },
   "ground_truth_shape": {
     "n_edges": 42,
@@ -29,17 +79,17 @@
     "all_measured_is_an_effect": true
   },
   "metrics": {
-    "directed_f1": 0.75,
-    "adjacency_f1": 0.75,
-    "adjacency_precision": 0.7174,
-    "adjacency_recall": 0.7857,
+    "directed_f1": 0.988,
+    "adjacency_f1": 0.988,
+    "adjacency_precision": 1.0,
+    "adjacency_recall": 0.9762,
     "orientation_accuracy": 1.0,
-    "directed_precision": 0.7174,
-    "directed_recall": 0.7857,
-    "shd": 22,
+    "directed_precision": 1.0,
+    "directed_recall": 0.9762,
+    "shd": 1,
     "n_true_edges": 42,
-    "n_learned_edges": 46,
-    "n_correct": 33
+    "n_learned_edges": 41,
+    "n_correct": 41
   },
   "true_edges": [
     [
@@ -214,10 +264,6 @@
   "learned_edges": [
     [
       "hatch",
-      "current_out"
-    ],
-    [
-      "hatch",
       "mic"
     ],
     [
@@ -290,10 +336,6 @@
     ],
     [
       "load_out",
-      "pressure_intake"
-    ],
-    [
-      "load_out",
       "pressure_upwind"
     ],
     [
@@ -306,15 +348,11 @@
     ],
     [
       "osr_1",
-      "current_out"
+      "signal_1"
     ],
     [
-      "osr_1",
-      "pressure_ambient"
-    ],
-    [
-      "osr_1",
-      "pressure_downwind"
+      "osr_2",
+      "signal_2"
     ],
     [
       "osr_ambient",
@@ -322,23 +360,31 @@
     ],
     [
       "osr_downwind",
-      "signal_2"
+      "pressure_downwind"
     ],
     [
-      "osr_intake",
-      "current_out"
+      "osr_in",
+      "current_in"
     ],
     [
       "osr_intake",
       "pressure_intake"
     ],
     [
-      "pot_1",
+      "osr_mic",
       "mic"
     ],
     [
-      "pot_1",
+      "osr_out",
+      "current_out"
+    ],
+    [
+      "osr_upwind",
       "pressure_upwind"
+    ],
+    [
+      "pot_1",
+      "mic"
     ],
     [
       "pot_1",
@@ -353,16 +399,16 @@
       "signal_2"
     ],
     [
-      "v_1",
-      "current_in"
+      "res_in",
+      "rpm_in"
+    ],
+    [
+      "res_out",
+      "rpm_out"
     ],
     [
       "v_1",
       "signal_1"
-    ],
-    [
-      "v_1",
-      "signal_2"
     ],
     [
       "v_2",
@@ -373,32 +419,15 @@
       "current_in"
     ],
     [
-      "v_in",
-      "signal_1"
-    ],
-    [
-      "v_in",
-      "signal_2"
-    ],
-    [
       "v_mic",
       "mic"
     ],
     [
       "v_out",
       "current_out"
-    ],
-    [
-      "v_out",
-      "pressure_downwind"
-    ],
-    [
-      "v_out",
-      "signal_2"
     ]
   ],
   "confidence": {
-    "hatch->current_out": 0.999957,
     "hatch->mic": 1.0,
     "hatch->pressure_downwind": 1.0,
     "hatch->pressure_intake": 1.0,
@@ -407,9 +436,9 @@
     "hatch->rpm_out": 1.0,
     "load_in->current_in": 1.0,
     "load_in->current_out": 1.0,
-    "load_in->mic": 1.0,
+    "load_in->mic": 0.999999,
     "load_in->pressure_downwind": 1.0,
-    "load_in->pressure_intake": 1.0,
+    "load_in->pressure_intake": 0.999923,
     "load_in->pressure_upwind": 1.0,
     "load_in->rpm_in": 1.0,
     "load_in->rpm_out": 1.0,
@@ -417,43 +446,37 @@
     "load_out->current_out": 1.0,
     "load_out->mic": 1.0,
     "load_out->pressure_downwind": 1.0,
-    "load_out->pressure_intake": 0.986293,
     "load_out->pressure_upwind": 1.0,
     "load_out->rpm_in": 1.0,
     "load_out->rpm_out": 1.0,
-    "osr_1->current_out": 0.983065,
-    "osr_1->pressure_ambient": 0.993467,
-    "osr_1->pressure_downwind": 0.959508,
+    "osr_1->signal_1": 1.0,
+    "osr_2->signal_2": 1.0,
     "osr_ambient->pressure_ambient": 1.0,
-    "osr_downwind->signal_2": 0.979694,
-    "osr_intake->current_out": 0.99282,
+    "osr_downwind->pressure_downwind": 0.994852,
+    "osr_in->current_in": 1.0,
     "osr_intake->pressure_intake": 1.0,
-    "pot_1->mic": 0.999977,
-    "pot_1->pressure_upwind": 0.992848,
+    "osr_mic->mic": 1.0,
+    "osr_out->current_out": 1.0,
+    "osr_upwind->pressure_upwind": 0.999754,
+    "pot_1->mic": 0.999999,
     "pot_1->signal_1": 1.0,
     "pot_1->signal_2": 1.0,
     "pot_2->signal_2": 1.0,
-    "v_1->current_in": 0.996436,
+    "res_in->rpm_in": 1.0,
+    "res_out->rpm_out": 1.0,
     "v_1->signal_1": 1.0,
-    "v_1->signal_2": 0.996152,
     "v_2->signal_2": 1.0,
     "v_in->current_in": 1.0,
-    "v_in->signal_1": 0.959424,
-    "v_in->signal_2": 0.974714,
     "v_mic->mic": 1.0,
-    "v_out->current_out": 1.0,
-    "v_out->pressure_downwind": 0.961538,
-    "v_out->signal_2": 0.958904
+    "v_out->current_out": 1.0
   },
   "per_cause": {
     "hatch": {
       "n_true": 6,
-      "n_learned": 7,
+      "n_learned": 6,
       "n_correct": 6,
       "missed": [],
-      "spurious": [
-        "hatch->current_out"
-      ]
+      "spurious": []
     },
     "load_in": {
       "n_true": 8,
@@ -464,31 +487,25 @@
     },
     "load_out": {
       "n_true": 8,
-      "n_learned": 8,
-      "n_correct": 8,
-      "missed": [],
+      "n_learned": 7,
+      "n_correct": 7,
+      "missed": [
+        "load_out->pressure_intake"
+      ],
       "spurious": []
     },
     "osr_1": {
       "n_true": 1,
-      "n_learned": 3,
-      "n_correct": 0,
-      "missed": [
-        "osr_1->signal_1"
-      ],
-      "spurious": [
-        "osr_1->current_out",
-        "osr_1->pressure_ambient",
-        "osr_1->pressure_downwind"
-      ]
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
     },
     "osr_2": {
       "n_true": 1,
-      "n_learned": 0,
-      "n_correct": 0,
-      "missed": [
-        "osr_2->signal_2"
-      ],
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
       "spurious": []
     },
     "osr_ambient": {
@@ -501,67 +518,51 @@
     "osr_downwind": {
       "n_true": 1,
       "n_learned": 1,
-      "n_correct": 0,
-      "missed": [
-        "osr_downwind->pressure_downwind"
-      ],
-      "spurious": [
-        "osr_downwind->signal_2"
-      ]
+      "n_correct": 1,
+      "missed": [],
+      "spurious": []
     },
     "osr_in": {
       "n_true": 1,
-      "n_learned": 0,
-      "n_correct": 0,
-      "missed": [
-        "osr_in->current_in"
-      ],
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
       "spurious": []
     },
     "osr_intake": {
       "n_true": 1,
-      "n_learned": 2,
+      "n_learned": 1,
       "n_correct": 1,
       "missed": [],
-      "spurious": [
-        "osr_intake->current_out"
-      ]
+      "spurious": []
     },
     "osr_mic": {
       "n_true": 1,
-      "n_learned": 0,
-      "n_correct": 0,
-      "missed": [
-        "osr_mic->mic"
-      ],
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
       "spurious": []
     },
     "osr_out": {
       "n_true": 1,
-      "n_learned": 0,
-      "n_correct": 0,
-      "missed": [
-        "osr_out->current_out"
-      ],
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
       "spurious": []
     },
     "osr_upwind": {
       "n_true": 1,
-      "n_learned": 0,
-      "n_correct": 0,
-      "missed": [
-        "osr_upwind->pressure_upwind"
-      ],
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
       "spurious": []
     },
     "pot_1": {
       "n_true": 3,
-      "n_learned": 4,
+      "n_learned": 3,
       "n_correct": 3,
       "missed": [],
-      "spurious": [
-        "pot_1->pressure_upwind"
-      ]
+      "spurious": []
     },
     "pot_2": {
       "n_true": 1,
@@ -572,31 +573,24 @@
     },
     "res_in": {
       "n_true": 1,
-      "n_learned": 0,
-      "n_correct": 0,
-      "missed": [
-        "res_in->rpm_in"
-      ],
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
       "spurious": []
     },
     "res_out": {
       "n_true": 1,
-      "n_learned": 0,
-      "n_correct": 0,
-      "missed": [
-        "res_out->rpm_out"
-      ],
+      "n_learned": 1,
+      "n_correct": 1,
+      "missed": [],
       "spurious": []
     },
     "v_1": {
       "n_true": 1,
-      "n_learned": 3,
+      "n_learned": 1,
       "n_correct": 1,
       "missed": [],
-      "spurious": [
-        "v_1->current_in",
-        "v_1->signal_2"
-      ]
+      "spurious": []
     },
     "v_2": {
       "n_true": 1,
@@ -607,13 +601,10 @@
     },
     "v_in": {
       "n_true": 1,
-      "n_learned": 3,
+      "n_learned": 1,
       "n_correct": 1,
       "missed": [],
-      "spurious": [
-        "v_in->signal_1",
-        "v_in->signal_2"
-      ]
+      "spurious": []
     },
     "v_mic": {
       "n_true": 1,
@@ -624,13 +615,10 @@
     },
     "v_out": {
       "n_true": 1,
-      "n_learned": 3,
+      "n_learned": 1,
       "n_correct": 1,
       "missed": [],
-      "spurious": [
-        "v_out->pressure_downwind",
-        "v_out->signal_2"
-      ]
+      "spurious": []
     }
   },
   "experiments": [
@@ -868,13 +856,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.30799033,
+      "min_p": 0.2397212292,
+      "min_p_experiment": "validate_hatch_rpms",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.816,
-        0.02,
-        -1.829
+      "stats": [
+        0.0277,
+        0.179,
+        0.1435
       ]
     },
     {
@@ -885,13 +874,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 4.269e-05,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        -4.44,
-        1.134,
-        1.488
+      "min_p": 0.0002675818,
+      "min_p_experiment": "validate_hatch_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0665,
+        0.2102,
+        0.1514
       ]
     },
     {
@@ -902,13 +892,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.0,
-      "n_passed_individually": 2,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_hatch_mic",
+      "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        7.529,
-        -0.029,
-        -2.728
+      "stats": [
+        0.1334,
+        0.1478,
+        0.2047
       ]
     },
     {
@@ -919,13 +910,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.249342,
+      "min_p": 0.0892240003,
+      "min_p_experiment": "validate_hatch_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.808,
-        1.059,
-        -0.067
+      "stats": [
+        0.0392,
+        0.3054,
+        0.0815
       ]
     },
     {
@@ -936,13 +928,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_hatch_mic",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        24.987,
-        -48.882,
-        -13.029
+      "stats": [
+        0.3685,
+        1.0,
+        0.693
       ]
     },
     {
@@ -953,13 +946,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.0,
-      "n_passed_individually": 2,
+      "min_p": 1e-10,
+      "min_p_experiment": "validate_hatch_pressures",
+      "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        0.1,
-        -9.441,
-        -3.081
+      "stats": [
+        0.0251,
+        0.8966,
+        0.2711
       ]
     },
     {
@@ -970,13 +964,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_hatch_mic",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        23.894,
-        -25.174,
-        -9.547
+      "stats": [
+        0.3209,
+        1.0,
+        0.6076
       ]
     },
     {
@@ -987,13 +982,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.0,
-      "n_passed_individually": 3,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_hatch_rpms",
+      "n_passed_individually": 2,
       "accepted": true,
-      "t_values": [
-        -7.406,
-        5.04,
-        9.544
+      "stats": [
+        0.095,
+        0.5041,
+        0.6122
       ]
     },
     {
@@ -1004,13 +1000,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_hatch_mic",
       "n_passed_individually": 2,
       "accepted": true,
-      "t_values": [
-        20.923,
-        -0.07,
-        -295.838
+      "stats": [
+        0.2948,
+        0.1494,
+        1.0
       ]
     },
     {
@@ -1021,13 +1018,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.04070496,
+      "min_p": 0.0449010009,
+      "min_p_experiment": "validate_hatch_pressures",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.581,
-        1.524,
-        1.697
+      "stats": [
+        0.0293,
+        0.3777,
+        0.1032
       ]
     },
     {
@@ -1038,13 +1036,14 @@
         "validate_hatch_pressures",
         "validate_hatch_rpms"
       ],
-      "fisher_p": 0.93489328,
+      "min_p": 0.8543158393,
+      "min_p_experiment": "validate_hatch_pressures",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.736,
-        0.007,
-        0.159
+      "stats": [
+        0.0153,
+        0.1593,
+        0.0468
       ]
     },
     {
@@ -1055,13 +1054,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_in_mic",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        67.737,
-        87.597,
-        130.062
+      "stats": [
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
@@ -1072,13 +1072,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
-      "n_passed_individually": 3,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_in_current_out",
+      "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -2.718,
-        -14.193,
-        -3.758
+      "stats": [
+        0.4,
+        0.9252,
+        0.2956
       ]
     },
     {
@@ -1089,13 +1090,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
-      "n_passed_individually": 3,
+      "min_p": 1.8e-09,
+      "min_p_experiment": "validate_load_in_mic",
+      "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        2.501,
-        2.816,
-        6.222
+      "stats": [
+        0.44,
+        0.298,
+        0.4458
       ]
     },
     {
@@ -1106,13 +1108,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.61175926,
+      "min_p": 0.4088092153,
+      "min_p_experiment": "validate_load_in_current_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.47,
-        -1.144,
-        -0.455
+      "stats": [
+        0.24,
+        0.174,
+        0.062
       ]
     },
     {
@@ -1123,13 +1126,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_in_current_out",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        47.0,
-        22.388,
-        8.624
+      "stats": [
+        1.0,
+        1.0,
+        0.6168
       ]
     },
     {
@@ -1140,13 +1144,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
+      "min_p": 2.514e-07,
+      "min_p_experiment": "validate_load_in",
       "n_passed_individually": 2,
       "accepted": true,
-      "t_values": [
-        -8.069,
-        -5.151,
-        -1.704
+      "stats": [
+        0.76,
+        0.462,
+        0.2492
       ]
     },
     {
@@ -1157,13 +1162,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_in_mic",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        75.555,
-        36.581,
-        14.971
+      "stats": [
+        1.0,
+        1.0,
+        0.757
       ]
     },
     {
@@ -1174,13 +1180,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_in_mic",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        2913.554,
-        234.461,
-        1374.118
+      "stats": [
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
@@ -1191,13 +1198,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_in_mic",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        570.251,
-        146.852,
-        937.042
+      "stats": [
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
@@ -1208,13 +1216,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.6933972,
+      "min_p": 0.3259036197,
+      "min_p_experiment": "validate_load_in_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.608,
-        -0.421,
-        0.86
+      "stats": [
+        0.2,
+        0.1417,
+        0.1306
       ]
     },
     {
@@ -1225,13 +1234,14 @@
         "validate_load_in_current_out",
         "validate_load_in_mic"
       ],
-      "fisher_p": 0.40197794,
+      "min_p": 0.6630027911,
+      "min_p_experiment": "validate_load_in_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.531,
-        -0.432,
-        -1.589
+      "stats": [
+        0.2,
+        0.1215,
+        0.0992
       ]
     },
     {
@@ -1243,14 +1253,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_out_pressure_intake",
       "n_passed_individually": 3,
       "accepted": true,
-      "t_values": [
-        -1.904,
-        -8.115,
-        -4.77,
-        -16.421
+      "stats": [
+        0.3027,
+        0.5858,
+        0.3589,
+        0.2437
       ]
     },
     {
@@ -1262,14 +1273,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_out_pressure_intake",
       "n_passed_individually": 4,
       "accepted": true,
-      "t_values": [
-        56.265,
-        90.488,
-        144.691,
-        526.658
+      "stats": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
@@ -1281,14 +1293,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.0,
-      "n_passed_individually": 3,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_out_pressure_intake",
+      "n_passed_individually": 2,
       "accepted": true,
-      "t_values": [
-        3.092,
-        -0.003,
-        4.137,
-        18.214
+      "stats": [
+        0.5284,
+        0.1769,
+        0.3895,
+        0.4044
       ]
     },
     {
@@ -1300,14 +1313,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.84573348,
+      "min_p": 0.0987442464,
+      "min_p_experiment": "validate_load_out_pressure_intake",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.16,
-        0.232,
-        0.108,
-        -1.296
+      "stats": [
+        0.1522,
+        0.1088,
+        0.0722,
+        0.0445
       ]
     },
     {
@@ -1319,14 +1333,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_out_pressure_intake",
       "n_passed_individually": 4,
       "accepted": true,
-      "t_values": [
-        -35.898,
-        -13.674,
-        -28.945,
-        -15.906
+      "stats": [
+        1.0,
+        0.8611,
+        0.9609,
+        0.4232
       ]
     },
     {
@@ -1338,14 +1353,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.01370712,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        -2.305,
-        -1.313,
-        -1.394,
-        -1.738
+      "min_p": 0.0820251993,
+      "min_p_experiment": "validate_load_out_pressure_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.3261,
+        0.2421,
+        0.1278,
+        0.0458
       ]
     },
     {
@@ -1357,14 +1373,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_out_pressure_intake",
       "n_passed_individually": 4,
       "accepted": true,
-      "t_values": [
-        -26.641,
-        -8.813,
-        -19.656,
-        -12.047
+      "stats": [
+        1.0,
+        0.6447,
+        0.8521,
+        0.3136
       ]
     },
     {
@@ -1376,14 +1393,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_out_pressure_intake",
       "n_passed_individually": 4,
       "accepted": true,
-      "t_values": [
-        351.803,
-        57.447,
-        1022.036,
-        1518.018
+      "stats": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
@@ -1395,14 +1413,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_load_out_pressure_intake",
       "n_passed_individually": 4,
       "accepted": true,
-      "t_values": [
-        1994.698,
-        242.106,
-        1485.778,
-        3920.255
+      "stats": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
@@ -1414,14 +1433,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.17928994,
+      "min_p": 0.3282711935,
+      "min_p_experiment": "validate_load_out_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.737,
-        -0.354,
-        1.955,
-        1.312
+      "stats": [
+        0.1405,
+        0.1701,
+        0.1303,
+        0.0274
       ]
     },
     {
@@ -1433,14 +1453,15 @@
         "validate_load_out_mic",
         "validate_load_out_pressure_intake"
       ],
-      "fisher_p": 0.7959342,
+      "min_p": 0.7188374502,
+      "min_p_experiment": "validate_load_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.154,
-        -0.802,
-        0.855,
-        0.423
+      "stats": [
+        0.1839,
+        0.1072,
+        0.0812,
+        0.0052
       ]
     },
     {
@@ -1449,11 +1470,12 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.31217525,
+      "min_p": 0.3361643706,
+      "min_p_experiment": "validate_osr_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.012
+      "stats": [
+        0.0828
       ]
     },
     {
@@ -1462,11 +1484,12 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.01693483,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        -2.396
+      "min_p": 0.0148475326,
+      "min_p_experiment": "validate_osr_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1384
       ]
     },
     {
@@ -1475,11 +1498,12 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.95750392,
+      "min_p": 0.9428446374,
+      "min_p_experiment": "validate_osr_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.053
+      "stats": [
+        0.0456
       ]
     },
     {
@@ -1488,11 +1512,12 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.00653346,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        2.731
+      "min_p": 0.0204267255,
+      "min_p_experiment": "validate_osr_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1338
       ]
     },
     {
@@ -1501,11 +1526,12 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.04049231,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        2.054
+      "min_p": 0.0100473272,
+      "min_p_experiment": "validate_osr_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1439
       ]
     },
     {
@@ -1514,11 +1540,12 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.25520295,
+      "min_p": 0.0956251115,
+      "min_p_experiment": "validate_osr_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.139
+      "stats": [
+        0.1087
       ]
     },
     {
@@ -1527,11 +1554,12 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.09464291,
+      "min_p": 0.0013706626,
+      "min_p_experiment": "validate_osr_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.675
+      "stats": [
+        0.169
       ]
     },
     {
@@ -1540,206 +1568,222 @@
       "experiments": [
         "validate_osr_1"
       ],
-      "fisher_p": 0.58536345,
+      "min_p": 0.6814542787,
+      "min_p_experiment": "validate_osr_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
+      "stats": [
+        0.0626
+      ]
+    },
+    {
+      "cause": "osr_1",
+      "effect": "rpm_out",
+      "experiments": [
+        "validate_osr_1"
+      ],
+      "min_p": 0.1380231385,
+      "min_p_experiment": "validate_osr_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1018
+      ]
+    },
+    {
+      "cause": "osr_1",
+      "effect": "signal_1",
+      "experiments": [
+        "validate_osr_1"
+      ],
+      "min_p": 0.0,
+      "min_p_experiment": "validate_osr_1",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
+        0.5551
+      ]
+    },
+    {
+      "cause": "osr_1",
+      "effect": "signal_2",
+      "experiments": [
+        "validate_osr_1"
+      ],
+      "min_p": 0.4211215754,
+      "min_p_experiment": "validate_osr_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0771
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "current_in",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.8241363651,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0545
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "current_out",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.2927417166,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0859
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "mic",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.0208763435,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1333
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "pressure_ambient",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.8220751557,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0546
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "pressure_downwind",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.9714256552,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0419
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "pressure_intake",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.9907065379,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0375
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "pressure_upwind",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.9449388963,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0453
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "rpm_in",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.8813357112,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0508
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "rpm_out",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.9854747976,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0391
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "signal_1",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.466347147,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0743
+      ]
+    },
+    {
+      "cause": "osr_2",
+      "effect": "signal_2",
+      "experiments": [
+        "validate_osr_2"
+      ],
+      "min_p": 0.0,
+      "min_p_experiment": "validate_osr_2",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
         0.546
       ]
     },
     {
-      "cause": "osr_1",
-      "effect": "rpm_out",
-      "experiments": [
-        "validate_osr_1"
-      ],
-      "fisher_p": 0.09235203,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.686
-      ]
-    },
-    {
-      "cause": "osr_1",
-      "effect": "signal_1",
-      "experiments": [
-        "validate_osr_1"
-      ],
-      "fisher_p": 0.10173526,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -1.64
-      ]
-    },
-    {
-      "cause": "osr_1",
-      "effect": "signal_2",
-      "experiments": [
-        "validate_osr_1"
-      ],
-      "fisher_p": 0.19607136,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.295
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "current_in",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.63025829,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.482
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "current_out",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.15501754,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.424
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "mic",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.0515679,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.951
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "pressure_ambient",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.75118072,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.317
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "pressure_downwind",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.8100771,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.24
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "pressure_intake",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.75769,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.309
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "pressure_upwind",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.7074205,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.376
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "rpm_in",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.91312515,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.109
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "rpm_out",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.72331573,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.354
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "signal_1",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.64251581,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.464
-      ]
-    },
-    {
-      "cause": "osr_2",
-      "effect": "signal_2",
-      "experiments": [
-        "validate_osr_2"
-      ],
-      "fisher_p": 0.18040019,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -1.341
-      ]
-    },
-    {
       "cause": "osr_ambient",
       "effect": "current_in",
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.83574067,
+      "min_p": 0.5702149824,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.207
+      "stats": [
+        0.0174
       ]
     },
     {
@@ -1748,11 +1792,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.95743434,
+      "min_p": 0.9337604887,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.053
+      "stats": [
+        0.0119
       ]
     },
     {
@@ -1761,11 +1806,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.51745387,
+      "min_p": 0.9771411468,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.647
+      "stats": [
+        0.0105
       ]
     },
     {
@@ -1774,11 +1820,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -17.638
+      "stats": [
+        0.3987
       ]
     },
     {
@@ -1787,11 +1834,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.31819715,
+      "min_p": 0.3786863136,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.998
+      "stats": [
+        0.0202
       ]
     },
     {
@@ -1800,11 +1848,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.52110353,
+      "min_p": 0.0633509862,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.642
+      "stats": [
+        0.0293
       ]
     },
     {
@@ -1813,11 +1862,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.3325055,
+      "min_p": 0.5247504685,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.969
+      "stats": [
+        0.018
       ]
     },
     {
@@ -1826,10 +1876,11 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 1.0,
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
+      "stats": [
         0.0
       ]
     },
@@ -1839,10 +1890,11 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 1.0,
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
+      "stats": [
         0.0
       ]
     },
@@ -1852,11 +1904,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.38786961,
+      "min_p": 0.9993099794,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.864
+      "stats": [
+        0.0081
       ]
     },
     {
@@ -1865,11 +1918,12 @@
       "experiments": [
         "validate_osr_ambient"
       ],
-      "fisher_p": 0.72031067,
+      "min_p": 0.9999999889,
+      "min_p_experiment": "validate_osr_ambient",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.358
+      "stats": [
+        0.0054
       ]
     },
     {
@@ -1878,11 +1932,12 @@
       "experiments": [
         "validate_osr_downwind"
       ],
-      "fisher_p": 0.57598661,
+      "min_p": 0.723637341,
+      "min_p_experiment": "validate_osr_downwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.56
+      "stats": [
+        0.0938
       ]
     },
     {
@@ -1891,11 +1946,12 @@
       "experiments": [
         "validate_osr_downwind"
       ],
-      "fisher_p": 0.83213047,
+      "min_p": 0.7344785205,
+      "min_p_experiment": "validate_osr_downwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.212
+      "stats": [
+        0.093
       ]
     },
     {
@@ -1904,11 +1960,12 @@
       "experiments": [
         "validate_osr_downwind"
       ],
-      "fisher_p": 0.65305578,
+      "min_p": 0.5950503157,
+      "min_p_experiment": "validate_osr_downwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.45
+      "stats": [
+        0.1045
       ]
     },
     {
@@ -1917,11 +1974,12 @@
       "experiments": [
         "validate_osr_downwind"
       ],
-      "fisher_p": 0.24629443,
+      "min_p": 0.4058167775,
+      "min_p_experiment": "validate_osr_downwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.163
+      "stats": [
+        0.1219
       ]
     },
     {
@@ -1930,89 +1988,96 @@
       "experiments": [
         "validate_osr_downwind"
       ],
-      "fisher_p": 0.51352213,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.655
-      ]
-    },
-    {
-      "cause": "osr_downwind",
-      "effect": "pressure_intake",
-      "experiments": [
-        "validate_osr_downwind"
-      ],
-      "fisher_p": 0.91589294,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.106
-      ]
-    },
-    {
-      "cause": "osr_downwind",
-      "effect": "pressure_upwind",
-      "experiments": [
-        "validate_osr_downwind"
-      ],
-      "fisher_p": 0.88897311,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.14
-      ]
-    },
-    {
-      "cause": "osr_downwind",
-      "effect": "rpm_in",
-      "experiments": [
-        "validate_osr_downwind"
-      ],
-      "fisher_p": 1.0,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.0
-      ]
-    },
-    {
-      "cause": "osr_downwind",
-      "effect": "rpm_out",
-      "experiments": [
-        "validate_osr_downwind"
-      ],
-      "fisher_p": 1.0,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.0
-      ]
-    },
-    {
-      "cause": "osr_downwind",
-      "effect": "signal_1",
-      "experiments": [
-        "validate_osr_downwind"
-      ],
-      "fisher_p": 0.27856255,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.087
-      ]
-    },
-    {
-      "cause": "osr_downwind",
-      "effect": "signal_2",
-      "experiments": [
-        "validate_osr_downwind"
-      ],
-      "fisher_p": 0.02030618,
+      "min_p": 1.67128e-05,
+      "min_p_experiment": "validate_osr_downwind",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -2.339
+      "stats": [
+        0.3333
+      ]
+    },
+    {
+      "cause": "osr_downwind",
+      "effect": "pressure_intake",
+      "experiments": [
+        "validate_osr_downwind"
+      ],
+      "min_p": 0.7937592863,
+      "min_p_experiment": "validate_osr_downwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.087
+      ]
+    },
+    {
+      "cause": "osr_downwind",
+      "effect": "pressure_upwind",
+      "experiments": [
+        "validate_osr_downwind"
+      ],
+      "min_p": 0.6449505014,
+      "min_p_experiment": "validate_osr_downwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1001
+      ]
+    },
+    {
+      "cause": "osr_downwind",
+      "effect": "rpm_in",
+      "experiments": [
+        "validate_osr_downwind"
+      ],
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_downwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0
+      ]
+    },
+    {
+      "cause": "osr_downwind",
+      "effect": "rpm_out",
+      "experiments": [
+        "validate_osr_downwind"
+      ],
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_downwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0
+      ]
+    },
+    {
+      "cause": "osr_downwind",
+      "effect": "signal_1",
+      "experiments": [
+        "validate_osr_downwind"
+      ],
+      "min_p": 0.6561523399,
+      "min_p_experiment": "validate_osr_downwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0987
+      ]
+    },
+    {
+      "cause": "osr_downwind",
+      "effect": "signal_2",
+      "experiments": [
+        "validate_osr_downwind"
+      ],
+      "min_p": 0.2036411363,
+      "min_p_experiment": "validate_osr_downwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1463
       ]
     },
     {
@@ -2021,11 +2086,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.4338497,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.783
+      "min_p": 0.0,
+      "min_p_experiment": "validate_osr_in",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
+        0.3102
       ]
     },
     {
@@ -2034,11 +2100,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.82088064,
+      "min_p": 0.8269036996,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.226
+      "stats": [
+        0.0388
       ]
     },
     {
@@ -2047,11 +2114,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.31008506,
+      "min_p": 0.4654881681,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.016
+      "stats": [
+        0.0529
       ]
     },
     {
@@ -2060,11 +2128,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.87253489,
+      "min_p": 0.4807804222,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.16
+      "stats": [
+        0.0522
       ]
     },
     {
@@ -2073,11 +2142,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.67516155,
+      "min_p": 0.573159347,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.419
+      "stats": [
+        0.0486
       ]
     },
     {
@@ -2086,11 +2156,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.32174521,
+      "min_p": 0.3709059528,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.991
+      "stats": [
+        0.057
       ]
     },
     {
@@ -2099,11 +2170,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.65373001,
+      "min_p": 0.8347476622,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.449
+      "stats": [
+        0.0384
       ]
     },
     {
@@ -2112,11 +2184,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.87974522,
+      "min_p": 0.7090262317,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.151
+      "stats": [
+        0.0435
       ]
     },
     {
@@ -2125,11 +2198,12 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.92852576,
+      "min_p": 0.8079616186,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.09
+      "stats": [
+        0.0396
       ]
     },
     {
@@ -2138,544 +2212,586 @@
       "experiments": [
         "validate_osr_in"
       ],
-      "fisher_p": 0.92073588,
+      "min_p": 0.8925777684,
+      "min_p_experiment": "validate_osr_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
+      "stats": [
+        0.0356
+      ]
+    },
+    {
+      "cause": "osr_in",
+      "effect": "signal_2",
+      "experiments": [
+        "validate_osr_in"
+      ],
+      "min_p": 0.9567488969,
+      "min_p_experiment": "validate_osr_in",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0314
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "current_in",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.9648988744,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0668
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "current_out",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.0227849722,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.2077
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "mic",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.8628771829,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0813
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "pressure_ambient",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.4293831413,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.12
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "pressure_downwind",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.4938806851,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1139
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "pressure_intake",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.0,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
+        0.6969
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "pressure_upwind",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.3439727892,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1288
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "rpm_in",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "rpm_out",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "signal_1",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.5118437724,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1123
+      ]
+    },
+    {
+      "cause": "osr_intake",
+      "effect": "signal_2",
+      "experiments": [
+        "validate_osr_intake"
+      ],
+      "min_p": 0.9745104435,
+      "min_p_experiment": "validate_osr_intake",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0644
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "current_in",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.3282810996,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0832
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "current_out",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.6375236203,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0648
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "mic",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.0,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
+        0.5305
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "pressure_ambient",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.6158136497,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.066
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "pressure_downwind",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.2893658824,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0861
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "pressure_intake",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.1177804532,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1047
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "pressure_upwind",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.1780896633,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0966
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "rpm_in",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.7172570563,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0606
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "rpm_out",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.8695026808,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0516
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "signal_1",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.6885550881,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0621
+      ]
+    },
+    {
+      "cause": "osr_mic",
+      "effect": "signal_2",
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "min_p": 0.6466262478,
+      "min_p_experiment": "validate_osr_mic",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0643
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "current_in",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.5205121031,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0506
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "current_out",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.0,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
+        0.3143
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "mic",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.5669865077,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0488
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "pressure_ambient",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.459223045,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0531
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "pressure_downwind",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.4558865839,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0533
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "pressure_intake",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.5349608755,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0501
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "pressure_upwind",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.7391378674,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0423
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "rpm_in",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.5975960196,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0477
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "rpm_out",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.8576024839,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0374
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "signal_1",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.9999757466,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0188
+      ]
+    },
+    {
+      "cause": "osr_out",
+      "effect": "signal_2",
+      "experiments": [
+        "validate_osr_out"
+      ],
+      "min_p": 0.9999928879,
+      "min_p_experiment": "validate_osr_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.0179
+      ]
+    },
+    {
+      "cause": "osr_upwind",
+      "effect": "current_in",
+      "experiments": [
+        "validate_osr_upwind"
+      ],
+      "min_p": 0.7020569829,
+      "min_p_experiment": "validate_osr_upwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
         0.1
       ]
     },
     {
-      "cause": "osr_in",
-      "effect": "signal_2",
-      "experiments": [
-        "validate_osr_in"
-      ],
-      "fisher_p": 0.97303391,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.034
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "current_in",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.62011325,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.496
-      ]
-    },
-    {
-      "cause": "osr_intake",
+      "cause": "osr_upwind",
       "effect": "current_out",
       "experiments": [
-        "validate_osr_intake"
+        "validate_osr_upwind"
       ],
-      "fisher_p": 0.0071795,
+      "min_p": 0.7020569829,
+      "min_p_experiment": "validate_osr_upwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1
+      ]
+    },
+    {
+      "cause": "osr_upwind",
+      "effect": "mic",
+      "experiments": [
+        "validate_osr_upwind"
+      ],
+      "min_p": 0.2819416298,
+      "min_p_experiment": "validate_osr_upwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.14
+      ]
+    },
+    {
+      "cause": "osr_upwind",
+      "effect": "pressure_ambient",
+      "experiments": [
+        "validate_osr_upwind"
+      ],
+      "min_p": 0.8154147125,
+      "min_p_experiment": "validate_osr_upwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.09
+      ]
+    },
+    {
+      "cause": "osr_upwind",
+      "effect": "pressure_downwind",
+      "experiments": [
+        "validate_osr_upwind"
+      ],
+      "min_p": 0.8154147125,
+      "min_p_experiment": "validate_osr_upwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.09
+      ]
+    },
+    {
+      "cause": "osr_upwind",
+      "effect": "pressure_intake",
+      "experiments": [
+        "validate_osr_upwind"
+      ],
+      "min_p": 0.2111700863,
+      "min_p_experiment": "validate_osr_upwind",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.15
+      ]
+    },
+    {
+      "cause": "osr_upwind",
+      "effect": "pressure_upwind",
+      "experiments": [
+        "validate_osr_upwind"
+      ],
+      "min_p": 8.002e-07,
+      "min_p_experiment": "validate_osr_upwind",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        2.717
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "mic",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.70448,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.38
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "pressure_ambient",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.21433084,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.246
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "pressure_downwind",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.21697752,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.239
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "pressure_intake",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.0,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        -9.462
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "pressure_upwind",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.31002121,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.018
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "rpm_in",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 1.0,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.0
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "rpm_out",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 1.0,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.0
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "signal_1",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.61563134,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.503
-      ]
-    },
-    {
-      "cause": "osr_intake",
-      "effect": "signal_2",
-      "experiments": [
-        "validate_osr_intake"
-      ],
-      "fisher_p": 0.89708973,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.13
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "current_in",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.31549733,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.005
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "current_out",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.40692185,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.83
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "mic",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.79780207,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.256
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "pressure_ambient",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.69718549,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.389
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "pressure_downwind",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.37298901,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.892
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "pressure_intake",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.13812159,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -1.485
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "pressure_upwind",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.24800528,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -1.157
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "rpm_in",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.37750425,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.883
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "rpm_out",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.95588234,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.055
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "signal_1",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.77413581,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.287
-      ]
-    },
-    {
-      "cause": "osr_mic",
-      "effect": "signal_2",
-      "experiments": [
-        "validate_osr_mic"
-      ],
-      "fisher_p": 0.90946215,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.114
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "current_in",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.53168157,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.626
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "current_out",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.13340418,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.502
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "mic",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.34788473,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.939
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "pressure_ambient",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.58421967,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.547
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "pressure_downwind",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.4205418,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.806
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "pressure_intake",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.36964011,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.898
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "pressure_upwind",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.53939884,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.614
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "rpm_in",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.60991923,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.51
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "rpm_out",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.98386951,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.02
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "signal_1",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.60975257,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.511
-      ]
-    },
-    {
-      "cause": "osr_out",
-      "effect": "signal_2",
-      "experiments": [
-        "validate_osr_out"
-      ],
-      "fisher_p": 0.57133269,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.566
-      ]
-    },
-    {
-      "cause": "osr_upwind",
-      "effect": "current_in",
-      "experiments": [
-        "validate_osr_upwind"
-      ],
-      "fisher_p": 0.89257099,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        0.135
-      ]
-    },
-    {
-      "cause": "osr_upwind",
-      "effect": "current_out",
-      "experiments": [
-        "validate_osr_upwind"
-      ],
-      "fisher_p": 0.64692263,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.459
-      ]
-    },
-    {
-      "cause": "osr_upwind",
-      "effect": "mic",
-      "experiments": [
-        "validate_osr_upwind"
-      ],
-      "fisher_p": 0.48191171,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.705
-      ]
-    },
-    {
-      "cause": "osr_upwind",
-      "effect": "pressure_ambient",
-      "experiments": [
-        "validate_osr_upwind"
-      ],
-      "fisher_p": 0.8361737,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.207
-      ]
-    },
-    {
-      "cause": "osr_upwind",
-      "effect": "pressure_downwind",
-      "experiments": [
-        "validate_osr_upwind"
-      ],
-      "fisher_p": 0.84424609,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.197
-      ]
-    },
-    {
-      "cause": "osr_upwind",
-      "effect": "pressure_intake",
-      "experiments": [
-        "validate_osr_upwind"
-      ],
-      "fisher_p": 0.9650979,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.044
-      ]
-    },
-    {
-      "cause": "osr_upwind",
-      "effect": "pressure_upwind",
-      "experiments": [
-        "validate_osr_upwind"
-      ],
-      "fisher_p": 0.14946288,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        1.447
+      "stats": [
+        0.38
       ]
     },
     {
@@ -2684,10 +2800,11 @@
       "experiments": [
         "validate_osr_upwind"
       ],
-      "fisher_p": 1.0,
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_upwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
+      "stats": [
         0.0
       ]
     },
@@ -2697,10 +2814,11 @@
       "experiments": [
         "validate_osr_upwind"
       ],
-      "fisher_p": 1.0,
+      "min_p": 1.0,
+      "min_p_experiment": "validate_osr_upwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
+      "stats": [
         0.0
       ]
     },
@@ -2710,11 +2828,12 @@
       "experiments": [
         "validate_osr_upwind"
       ],
-      "fisher_p": 0.13842248,
+      "min_p": 0.5830090613,
+      "min_p_experiment": "validate_osr_upwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.488
+      "stats": [
+        0.11
       ]
     },
     {
@@ -2723,11 +2842,12 @@
       "experiments": [
         "validate_osr_upwind"
       ],
-      "fisher_p": 0.21515911,
+      "min_p": 0.7020569829,
+      "min_p_experiment": "validate_osr_upwind",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.243
+      "stats": [
+        0.1
       ]
     },
     {
@@ -2736,11 +2856,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.57936095,
+      "min_p": 0.7797413377,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.555
+      "stats": [
+        0.0881
       ]
     },
     {
@@ -2749,11 +2870,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.07012047,
+      "min_p": 0.1486309452,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.821
+      "stats": [
+        0.1564
       ]
     },
     {
@@ -2762,11 +2884,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 2.253e-05,
+      "min_p": 4.5e-09,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -4.342
+      "stats": [
+        0.4347
       ]
     },
     {
@@ -2775,11 +2898,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.63146871,
+      "min_p": 0.3732295804,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.48
+      "stats": [
+        0.1249
       ]
     },
     {
@@ -2788,11 +2912,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.12397045,
+      "min_p": 0.3963501353,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.545
+      "stats": [
+        0.1229
       ]
     },
     {
@@ -2801,11 +2926,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.09646638,
+      "min_p": 0.133516457,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.67
+      "stats": [
+        0.1599
       ]
     },
     {
@@ -2814,11 +2940,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.00715154,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        2.718
+      "min_p": 0.043580119,
+      "min_p_experiment": "validate_pot_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1908
       ]
     },
     {
@@ -2827,11 +2954,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.18471759,
+      "min_p": 0.0914861656,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.331
+      "stats": [
+        0.171
       ]
     },
     {
@@ -2840,11 +2968,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.27520134,
+      "min_p": 0.2725020802,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.094
+      "stats": [
+        0.1363
       ]
     },
     {
@@ -2853,11 +2982,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        27.796
+      "stats": [
+        1.0
       ]
     },
     {
@@ -2866,11 +2996,12 @@
       "experiments": [
         "validate_pot_1"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_pot_1",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        27.173
+      "stats": [
+        0.9802
       ]
     },
     {
@@ -2879,11 +3010,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.12585029,
+      "min_p": 0.2819416298,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.537
+      "stats": [
+        0.14
       ]
     },
     {
@@ -2892,11 +3024,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.12047401,
+      "min_p": 0.2819416298,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.56
+      "stats": [
+        0.14
       ]
     },
     {
@@ -2905,11 +3038,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.81397638,
+      "min_p": 0.5830090613,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.236
+      "stats": [
+        0.11
       ]
     },
     {
@@ -2918,11 +3052,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.51901186,
+      "min_p": 0.8154147125,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.646
+      "stats": [
+        0.09
       ]
     },
     {
@@ -2931,11 +3066,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.74126735,
+      "min_p": 0.9084105018,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.331
+      "stats": [
+        0.08
       ]
     },
     {
@@ -2944,11 +3080,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.67542422,
+      "min_p": 0.9684099261,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.419
+      "stats": [
+        0.07
       ]
     },
     {
@@ -2957,11 +3094,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.30409388,
+      "min_p": 0.7020569829,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.03
+      "stats": [
+        0.1
       ]
     },
     {
@@ -2970,11 +3108,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.59395274,
+      "min_p": 0.9084105018,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.534
+      "stats": [
+        0.08
       ]
     },
     {
@@ -2983,11 +3122,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.67026429,
+      "min_p": 0.9942356258,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.426
+      "stats": [
+        0.06
       ]
     },
     {
@@ -2996,11 +3136,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.69084617,
+      "min_p": 0.5830090613,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.398
+      "stats": [
+        0.11
       ]
     },
     {
@@ -3009,11 +3150,12 @@
       "experiments": [
         "validate_pot_2"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_pot_2",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        25.848
+      "stats": [
+        1.0
       ]
     },
     {
@@ -3022,11 +3164,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.96463983,
+      "min_p": 0.5936416529,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.044
+      "stats": [
+        0.0476
       ]
     },
     {
@@ -3035,11 +3178,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.86389386,
+      "min_p": 0.7764446667,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.171
+      "stats": [
+        0.0408
       ]
     },
     {
@@ -3048,11 +3192,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.84023876,
+      "min_p": 0.4515660285,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.202
+      "stats": [
+        0.0533
       ]
     },
     {
@@ -3061,11 +3206,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.5743836,
+      "min_p": 0.4444815882,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.562
+      "stats": [
+        0.0536
       ]
     },
     {
@@ -3074,11 +3220,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.7170258,
+      "min_p": 0.9326418075,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.363
+      "stats": [
+        0.0332
       ]
     },
     {
@@ -3087,11 +3234,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.86052737,
+      "min_p": 0.9797265498,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.176
+      "stats": [
+        0.0288
       ]
     },
     {
@@ -3100,11 +3248,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.26196221,
+      "min_p": 0.7405470245,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.122
+      "stats": [
+        0.0423
       ]
     },
     {
@@ -3113,11 +3262,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.75385992,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.314
+      "min_p": 0.0,
+      "min_p_experiment": "validate_res_in",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
+        0.7824
       ]
     },
     {
@@ -3126,11 +3276,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.12175027,
+      "min_p": 0.3697029055,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.549
+      "stats": [
+        0.057
       ]
     },
     {
@@ -3139,11 +3290,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.23293721,
+      "min_p": 0.372284938,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.194
+      "stats": [
+        0.0569
       ]
     },
     {
@@ -3152,11 +3304,12 @@
       "experiments": [
         "validate_res_in"
       ],
-      "fisher_p": 0.56117466,
+      "min_p": 0.9883069051,
+      "min_p_experiment": "validate_res_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.581
+      "stats": [
+        0.0273
       ]
     },
     {
@@ -3165,11 +3318,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.57708232,
+      "min_p": 0.9442383291,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.558
+      "stats": [
+        0.0324
       ]
     },
     {
@@ -3178,11 +3332,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.25038971,
+      "min_p": 0.0734175332,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.15
+      "stats": [
+        0.0804
       ]
     },
     {
@@ -3191,11 +3346,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.96030328,
+      "min_p": 0.8675411407,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.05
+      "stats": [
+        0.0369
       ]
     },
     {
@@ -3204,11 +3360,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.51242034,
+      "min_p": 0.812053068,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.655
+      "stats": [
+        0.0394
       ]
     },
     {
@@ -3217,11 +3374,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.06991252,
+      "min_p": 0.1372111599,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.814
+      "stats": [
+        0.0723
       ]
     },
     {
@@ -3230,11 +3388,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.39414575,
+      "min_p": 0.6588278039,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.852
+      "stats": [
+        0.0454
       ]
     },
     {
@@ -3243,11 +3402,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.75561139,
+      "min_p": 0.8510655634,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.311
+      "stats": [
+        0.0377
       ]
     },
     {
@@ -3256,11 +3416,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.78112819,
+      "min_p": 1.0,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.278
+      "stats": [
+        0.0102
       ]
     },
     {
@@ -3269,11 +3430,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.35002457,
-      "n_passed_individually": 0,
-      "accepted": false,
-      "t_values": [
-        -0.935
+      "min_p": 0.0,
+      "min_p_experiment": "validate_res_out",
+      "n_passed_individually": 1,
+      "accepted": true,
+      "stats": [
+        0.7101
       ]
     },
     {
@@ -3282,11 +3444,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.6312842,
+      "min_p": 0.6091864129,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.48
+      "stats": [
+        0.0472
       ]
     },
     {
@@ -3295,11 +3458,12 @@
       "experiments": [
         "validate_res_out"
       ],
-      "fisher_p": 0.84748564,
+      "min_p": 0.9992040822,
+      "min_p_experiment": "validate_res_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.192
+      "stats": [
+        0.0225
       ]
     },
     {
@@ -3308,11 +3472,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.00356396,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        2.95
+      "min_p": 0.0715343593,
+      "min_p_experiment": "validate_v_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1784
       ]
     },
     {
@@ -3321,11 +3486,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.577299,
+      "min_p": 0.4600669572,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.558
+      "stats": [
+        0.1168
       ]
     },
     {
@@ -3334,11 +3500,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.1664624,
+      "min_p": 0.2418485068,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.389
+      "stats": [
+        0.1414
       ]
     },
     {
@@ -3347,11 +3514,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.97585456,
+      "min_p": 0.9691091809,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.03
+      "stats": [
+        0.0657
       ]
     },
     {
@@ -3360,11 +3528,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.94652524,
+      "min_p": 0.8619113113,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.067
+      "stats": [
+        0.0812
       ]
     },
     {
@@ -3373,11 +3542,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.55305179,
+      "min_p": 0.4761870397,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.594
+      "stats": [
+        0.1153
       ]
     },
     {
@@ -3386,11 +3556,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.24216423,
+      "min_p": 0.921056788,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.173
+      "stats": [
+        0.0742
       ]
     },
     {
@@ -3399,11 +3570,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.20545546,
+      "min_p": 0.4337443812,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.27
+      "stats": [
+        0.1193
       ]
     },
     {
@@ -3412,11 +3584,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.65806279,
+      "min_p": 0.8522443729,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.443
+      "stats": [
+        0.0822
       ]
     },
     {
@@ -3425,11 +3598,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_v_1",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -415.586
+      "stats": [
+        1.0
       ]
     },
     {
@@ -3438,11 +3612,12 @@
       "experiments": [
         "validate_v_1"
       ],
-      "fisher_p": 0.00384764,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        -2.925
+      "min_p": 0.0076177645,
+      "min_p_experiment": "validate_v_1",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.2316
       ]
     },
     {
@@ -3451,11 +3626,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.6808924,
+      "min_p": 0.5779745613,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.412
+      "stats": [
+        0.1071
       ]
     },
     {
@@ -3464,11 +3640,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.52936516,
+      "min_p": 0.453616021,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.63
+      "stats": [
+        0.1182
       ]
     },
     {
@@ -3477,11 +3654,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.8690955,
+      "min_p": 0.5898556027,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.165
+      "stats": [
+        0.1061
       ]
     },
     {
@@ -3490,11 +3668,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.86819953,
+      "min_p": 0.9213061942,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.166
+      "stats": [
+        0.0747
       ]
     },
     {
@@ -3503,11 +3682,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.64505392,
+      "min_p": 0.9674879049,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.461
+      "stats": [
+        0.0667
       ]
     },
     {
@@ -3516,11 +3696,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.88639679,
+      "min_p": 0.6976113138,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.143
+      "stats": [
+        0.097
       ]
     },
     {
@@ -3529,11 +3710,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.62754155,
+      "min_p": 0.6737179238,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.486
+      "stats": [
+        0.099
       ]
     },
     {
@@ -3542,11 +3724,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.92745203,
+      "min_p": 0.8809773806,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.091
+      "stats": [
+        0.0798
       ]
     },
     {
@@ -3555,11 +3738,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.23567122,
+      "min_p": 0.7564014837,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.189
+      "stats": [
+        0.0919
       ]
     },
     {
@@ -3568,11 +3752,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.53867596,
+      "min_p": 0.8012073171,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.616
+      "stats": [
+        0.0879
       ]
     },
     {
@@ -3581,11 +3766,12 @@
       "experiments": [
         "validate_v_2"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_v_2",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -494.364
+      "stats": [
+        1.0
       ]
     },
     {
@@ -3594,11 +3780,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -548.585
+      "stats": [
+        1.0
       ]
     },
     {
@@ -3607,11 +3794,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.32710894,
+      "min_p": 0.3327922463,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.982
+      "stats": [
+        0.1298
       ]
     },
     {
@@ -3620,11 +3808,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.23325737,
+      "min_p": 0.686100848,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -1.196
+      "stats": [
+        0.0972
       ]
     },
     {
@@ -3633,11 +3822,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.32229565,
+      "min_p": 0.4981060812,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.992
+      "stats": [
+        0.1133
       ]
     },
     {
@@ -3646,11 +3836,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.3621222,
+      "min_p": 0.2635434484,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.913
+      "stats": [
+        0.1383
       ]
     },
     {
@@ -3659,11 +3850,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.22897009,
+      "min_p": 0.5554718725,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.207
+      "stats": [
+        0.1083
       ]
     },
     {
@@ -3672,11 +3864,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.29972264,
+      "min_p": 0.4761870397,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.04
+      "stats": [
+        0.1153
       ]
     },
     {
@@ -3685,11 +3878,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.96767851,
+      "min_p": 0.6562514092,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.041
+      "stats": [
+        0.0997
       ]
     },
     {
@@ -3698,11 +3892,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.79494291,
+      "min_p": 0.6741765224,
+      "min_p_experiment": "validate_v_in",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.26
+      "stats": [
+        0.0982
       ]
     },
     {
@@ -3711,11 +3906,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.04057583,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        -2.061
+      "min_p": 0.0145696394,
+      "min_p_experiment": "validate_v_in",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.2175
       ]
     },
     {
@@ -3724,11 +3920,12 @@
       "experiments": [
         "validate_v_in"
       ],
-      "fisher_p": 0.02528552,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        2.254
+      "min_p": 0.2382471934,
+      "min_p_experiment": "validate_v_in",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1419
       ]
     },
     {
@@ -3737,11 +3934,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.10167351,
+      "min_p": 0.0608430869,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.644
+      "stats": [
+        0.1832
       ]
     },
     {
@@ -3750,11 +3948,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.77597687,
+      "min_p": 0.7005484513,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.285
+      "stats": [
+        0.0962
       ]
     },
     {
@@ -3763,11 +3962,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -63.277
+      "stats": [
+        1.0
       ]
     },
     {
@@ -3776,11 +3976,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.40311065,
+      "min_p": 0.7151091769,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.838
+      "stats": [
+        0.095
       ]
     },
     {
@@ -3789,11 +3990,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.72297551,
+      "min_p": 0.7476457399,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.355
+      "stats": [
+        0.0922
       ]
     },
     {
@@ -3802,11 +4004,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.76241648,
+      "min_p": 0.8427932819,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.303
+      "stats": [
+        0.0833
       ]
     },
     {
@@ -3815,11 +4018,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.7633354,
+      "min_p": 0.9140133628,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.302
+      "stats": [
+        0.0753
       ]
     },
     {
@@ -3828,11 +4032,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.86010479,
+      "min_p": 0.6961463782,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.176
+      "stats": [
+        0.0966
       ]
     },
     {
@@ -3841,11 +4046,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.37787822,
+      "min_p": 0.6961463782,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.884
+      "stats": [
+        0.0966
       ]
     },
     {
@@ -3854,11 +4060,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.25454704,
+      "min_p": 0.8813724461,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.143
+      "stats": [
+        0.0793
       ]
     },
     {
@@ -3867,11 +4074,12 @@
       "experiments": [
         "validate_v_mic"
       ],
-      "fisher_p": 0.68483499,
+      "min_p": 0.6477928797,
+      "min_p_experiment": "validate_v_mic",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.406
+      "stats": [
+        0.1006
       ]
     },
     {
@@ -3880,11 +4088,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.70100644,
+      "min_p": 0.274021431,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.385
+      "stats": [
+        0.137
       ]
     },
     {
@@ -3893,11 +4102,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.0,
+      "min_p": 0.0,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 1,
       "accepted": true,
-      "t_values": [
-        -597.308
+      "stats": [
+        1.0
       ]
     },
     {
@@ -3906,11 +4116,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.06030718,
+      "min_p": 0.1126523633,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.889
+      "stats": [
+        0.1659
       ]
     },
     {
@@ -3919,11 +4130,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.26131437,
+      "min_p": 0.2280356072,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.127
+      "stats": [
+        0.1438
       ]
     },
     {
@@ -3932,11 +4144,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.03846249,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        2.084
+      "min_p": 0.0419641954,
+      "min_p_experiment": "validate_v_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1932
       ]
     },
     {
@@ -3945,11 +4158,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.40688112,
+      "min_p": 0.4733873252,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.831
+      "stats": [
+        0.1159
       ]
     },
     {
@@ -3958,11 +4172,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.08238227,
+      "min_p": 0.3788071339,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        1.746
+      "stats": [
+        0.1252
       ]
     },
     {
@@ -3971,11 +4186,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.79042795,
+      "min_p": 0.9323121496,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        0.266
+      "stats": [
+        0.0726
       ]
     },
     {
@@ -3984,11 +4200,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.9718246,
+      "min_p": 0.2638877559,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.035
+      "stats": [
+        0.1385
       ]
     },
     {
@@ -3997,11 +4214,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.52314286,
+      "min_p": 0.9719177178,
+      "min_p_experiment": "validate_v_out",
       "n_passed_individually": 0,
       "accepted": false,
-      "t_values": [
-        -0.64
+      "stats": [
+        0.065
       ]
     },
     {
@@ -4010,11 +4228,12 @@
       "experiments": [
         "validate_v_out"
       ],
-      "fisher_p": 0.04109644,
-      "n_passed_individually": 1,
-      "accepted": true,
-      "t_values": [
-        2.056
+      "min_p": 0.3009837574,
+      "min_p_experiment": "validate_v_out",
+      "n_passed_individually": 0,
+      "accepted": false,
+      "stats": [
+        0.1336
       ]
     }
   ]

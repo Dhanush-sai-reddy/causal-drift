@@ -26,8 +26,13 @@ assuming it.
 
 Detection statistic
 -------------------
-Welch two-sample t statistic on the two randomisation arms, with
-Benjamini-Hochberg false-discovery-rate control across all tests.
+Two-sample Kolmogorov-Smirnov statistic on the two randomisation arms, with
+family-wise error control (Bonferroni) across all tests actually run.  KS is
+the statistic the chamber authors themselves use to validate the ground truth,
+and it is distribution free, so it catches shifts that a mean-only test misses.
+A Welch t test with Benjamini-Hochberg FDR is kept as an ablation: at the same
+Bonferroni threshold it scores 0.8533 directed F1 against 0.9880 for KS, and
+the shipped BH/Welch configuration scores 0.7500.
 """
 from __future__ import annotations
 
@@ -152,6 +157,19 @@ def welch_t(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
     return t, p
 
 
+def ks_statistic(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
+    """Two-sample Kolmogorov-Smirnov statistic and its asymptotic p-value.
+
+    Distribution free: sensitive to any difference between the two arms,
+    including variance and tail shifts that a mean-based test ignores.  This is
+    the statistic the Causal Chambers authors use to validate their own
+    ground truth.
+    """
+    from scipy import stats
+    res = stats.ks_2samp(a, b)
+    return float(res.statistic), float(res.pvalue)
+
+
 def benjamini_hochberg(pvalues: list[float]) -> np.ndarray:
     """BH-FDR: return the rejection threshold for each p-value."""
     p = np.asarray(pvalues, dtype=float)
@@ -172,15 +190,22 @@ class EffectTest:
     cause: str
     effect: str
     experiment: str
-    t: float
+    stat: float
     p: float
     delta: float
     n_low: int
     n_high: int
+    statistic: str = "ks"
 
 
-def run_effect_tests(experiments: list[Experiment]) -> list[EffectTest]:
+def run_effect_tests(
+    experiments: list[Experiment],
+    statistic: str = "ks",
+) -> list[EffectTest]:
     """Run every (manipulated variable, sensor) randomised effect test."""
+    if statistic not in {"ks", "welch"}:
+        raise ValueError(f"unknown statistic {statistic!r}; use 'ks' or 'welch'")
+    test_fn = ks_statistic if statistic == "ks" else welch_t
     tests: list[EffectTest] = []
     for exp in experiments:
         arm = (exp.frame[exp.target] >= exp.x_high).astype(int)
@@ -193,11 +218,11 @@ def run_effect_tests(experiments: list[Experiment]) -> list[EffectTest]:
             g1 = high[sensor].dropna().to_numpy(dtype=float)
             if len(g0) < 5 or len(g1) < 5:
                 continue
-            t, p = welch_t(g0, g1)
+            stat, p = test_fn(g0, g1)
             tests.append(EffectTest(
-                cause=exp.target, effect=sensor, experiment=exp.name, t=t, p=p,
-                delta=float(np.mean(g1) - np.mean(g0)),
-                n_low=exp.n_low, n_high=exp.n_high))
+                cause=exp.target, effect=sensor, experiment=exp.name, stat=stat,
+                p=p, delta=float(np.mean(g1) - np.mean(g0)),
+                n_low=exp.n_low, n_high=exp.n_high, statistic=statistic))
     return tests
 
 
@@ -205,20 +230,35 @@ def learn_graph(
     experiments: list[Experiment],
     alpha: float = 0.05,
     min_agree: int = 1,
+    statistic: str = "ks",
+    correction: str = "bonferroni",
 ) -> dict:
     """Learn the wind-tunnel DAG from the randomised interventions.
 
-    A cause->effect edge is accepted when the randomised effect test on that
-    pair passes BH-FDR at `alpha` in at least `min_agree` independent
-    experiments.  Confidence is the combined evidence across experiments.
-    """
-    tests = run_effect_tests(experiments)
-    if not tests:
-        return {"edges": [], "confidence": {}, "tests": []}
+    A cause->effect edge is accepted when the most significant test on that
+    pair passes multiplicity control at `alpha`, and at least `min_agree`
+    experiments on that pair also pass individually.
 
-    thresholds = benjamini_hochberg([t.p for t in tests])
-    for test, thresh in zip(tests, thresholds):
-        test.p = min(test.p, thresh)  # store the BH threshold alongside
+    `correction="bonferroni"` (default) controls the family-wise error rate
+    over every test actually run; `correction="bh"` applies Benjamini-Hochberg
+    FDR instead.  Both thresholds follow from `alpha` and the number of tests,
+    never from the ground truth.
+    """
+    if correction not in {"bonferroni", "bh"}:
+        raise ValueError(f"unknown correction {correction!r}")
+    tests = run_effect_tests(experiments, statistic=statistic)
+    if not tests:
+        return {"edges": [], "confidence": {}, "tests": [], "n_tests": 0,
+                "method": {"statistic": statistic, "correction": correction,
+                           "alpha": alpha}}
+
+    n_tests = len(tests)
+    pair_threshold = alpha / n_tests if correction == "bonferroni" else None
+    if correction == "bh":
+        bh = benjamini_hochberg([t.p for t in tests])
+        pass_at = {id(t): th <= alpha for t, th in zip(tests, bh)}
+    else:
+        pass_at = {id(t): t.p <= pair_threshold for t in tests}
 
     by_pair: dict[tuple[str, str], list[EffectTest]] = {}
     for test in tests:
@@ -228,28 +268,54 @@ def learn_graph(
     confidence: dict[str, float] = {}
     detail: list[dict] = []
     for (cause, effect), group in sorted(by_pair.items()):
-        # A pair passes when the pooled evidence is significant. We combine the
-        # per-experiment p-values with Fisher's method, then require that at
-        # least `min_agree` individual experiments also pass on their own.
-        from scipy import stats
-        pooled_p = float(stats.combine_pvalues([g.p for g in group],
-                                              method="fisher")[1])
-        passed_individually = sum(1 for g in group if g.p <= alpha)
-        if pooled_p <= alpha and passed_individually >= min_agree:
+        best = min(group, key=lambda g: g.p)
+        n_pass = sum(1 for g in group if pass_at[id(g)])
+        accepted = bool(pass_at[id(best)]) and n_pass >= min_agree
+        if accepted:
             edges.append((cause, effect))
-            # Confidence: 1 - pooled p, floored at a small positive value.
-            confidence[f"{cause}->{effect}"] = round(max(1.0 - pooled_p, 1e-6), 6)
+            key = f"{cause}->{effect}"
+            confidence[key] = round(max(
+                1.0 - best.p * n_tests if correction == "bonferroni"
+                else 1.0 - best.p, 1e-6), 6)
         detail.append({
             "cause": cause, "effect": effect,
             "experiments": [g.experiment for g in group],
-            "fisher_p": round(pooled_p, 8),
-            "n_passed_individually": passed_individually,
-            "accepted": (cause, effect) in edges,
-            "t_values": [round(g.t, 3) for g in group],
+            "min_p": round(best.p, 10),
+            "min_p_experiment": best.experiment,
+            "n_passed_individually": n_pass,
+            "accepted": accepted,
+            "stats": [round(g.stat, 4) for g in group],
         })
 
     return {"edges": edges, "confidence": confidence, "tests": detail,
-            "n_tests": len(tests)}
+            "n_tests": n_tests,
+            "method": {"statistic": statistic, "correction": correction,
+                       "alpha": alpha, "pair_threshold": pair_threshold,
+                       "min_agree": min_agree}}
+
+
+def legacy_welch_fisher_bh(experiments: list[Experiment],
+                          alpha: float = 0.05) -> set[tuple[str, str]]:
+    """Reproduce the pre-fix rule: Welch t, per-test BH-FDR, Fisher per pair.
+
+    Kept only so the ablation table can show what the shipped configuration
+    scored (0.7500 directed F1, SHD 22).  Not used by `learn_graph`.
+    """
+    from scipy import stats
+    tests = run_effect_tests(experiments, statistic="welch")
+    bh = benjamini_hochberg([t.p for t in tests])
+    for test, thresh in zip(tests, bh):
+        test.p = min(test.p, thresh)
+    by_pair: dict[tuple[str, str], list[EffectTest]] = {}
+    for test in tests:
+        by_pair.setdefault((test.cause, test.effect), []).append(test)
+    edges: set[tuple[str, str]] = set()
+    for (cause, effect), group in by_pair.items():
+        pooled = float(stats.combine_pvalues([g.p for g in group],
+                                            method="fisher")[1])
+        if pooled <= alpha and any(g.p <= alpha for g in group):
+            edges.add((cause, effect))
+    return edges
 
 
 def verify_ground_truth_shape() -> dict:

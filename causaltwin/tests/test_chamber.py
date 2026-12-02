@@ -41,12 +41,19 @@ def test_effect_test_finds_real_effect_and_rejects_null() -> None:
         _experiment(rng, "hatch", {"rpm_in": 3.0}),
         _experiment(rng, "load_in", {"current_in": 3.0}),
     ]
-    learned = {tuple(e) for e in learn_graph(experiments, alpha=0.05)["edges"]}
+    result = learn_graph(experiments, alpha=0.05)
+    learned = {tuple(e) for e in result["edges"]}
     assert ("hatch", "rpm_in") in learned
     assert ("load_in", "current_in") in learned
     # The null sensor must not survive FDR at this sample size.
     assert ("hatch", "mic") not in learned
     assert ("load_in", "mic") not in learned
+    # The shipped rule is the authors' own KS statistic with FWER control, and
+    # its threshold is derived from the test count rather than the ground truth.
+    assert result["method"]["statistic"] == "ks"
+    assert result["method"]["correction"] == "bonferroni"
+    assert abs(result["method"]["pair_threshold"]
+               - 0.05 / result["n_tests"]) < 1e-12
 
 
 def test_ground_truth_is_source_sink_shaped() -> None:

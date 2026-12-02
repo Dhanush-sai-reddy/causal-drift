@@ -1,0 +1,413 @@
+{
+  "dataset": "Sachs et al. 2005 (continuous, jittered), pgmpy mirror",
+  "n_rows": 7466,
+  "learner": "PC bootstrap stability selection + BIC orientation (the shipped headline learner, n_bootstrap=50, alpha=0.05)",
+  "why_this_file": "unsupervised preprocessing sensitivity; the headline stays on raw values, nothing is selected on ground truth",
+  "variants": {
+    "raw": {
+      "directed_f1": 0.4651,
+      "directed_precision": 0.4348,
+      "directed_recall": 0.5,
+      "adjacency_f1": 0.5116,
+      "shd": 24,
+      "missing": 10,
+      "extra": 13,
+      "reversed": 1,
+      "n_learned": 23,
+      "n_true": 20,
+      "edges": [
+        [
+          "akt",
+          "erk"
+        ],
+        [
+          "akt",
+          "jnk"
+        ],
+        [
+          "akt",
+          "mek"
+        ],
+        [
+          "akt",
+          "p38"
+        ],
+        [
+          "akt",
+          "plc"
+        ],
+        [
+          "akt",
+          "raf"
+        ],
+        [
+          "erk",
+          "plc"
+        ],
+        [
+          "jnk",
+          "erk"
+        ],
+        [
+          "jnk",
+          "plc"
+        ],
+        [
+          "p38",
+          "mek"
+        ],
+        [
+          "pip3",
+          "pip2"
+        ],
+        [
+          "pip3",
+          "plc"
+        ],
+        [
+          "pka",
+          "erk"
+        ],
+        [
+          "pka",
+          "mek"
+        ],
+        [
+          "pka",
+          "p38"
+        ],
+        [
+          "pka",
+          "plc"
+        ],
+        [
+          "pka",
+          "raf"
+        ],
+        [
+          "pkc",
+          "jnk"
+        ],
+        [
+          "pkc",
+          "p38"
+        ],
+        [
+          "plc",
+          "mek"
+        ],
+        [
+          "plc",
+          "pip2"
+        ],
+        [
+          "raf",
+          "mek"
+        ],
+        [
+          "raf",
+          "plc"
+        ]
+      ]
+    },
+    "zscore": {
+      "directed_f1": 0.4651,
+      "directed_precision": 0.4348,
+      "directed_recall": 0.5,
+      "adjacency_f1": 0.5116,
+      "shd": 24,
+      "missing": 10,
+      "extra": 13,
+      "reversed": 1,
+      "n_learned": 23,
+      "n_true": 20,
+      "edges": [
+        [
+          "akt",
+          "erk"
+        ],
+        [
+          "akt",
+          "jnk"
+        ],
+        [
+          "akt",
+          "mek"
+        ],
+        [
+          "akt",
+          "p38"
+        ],
+        [
+          "akt",
+          "plc"
+        ],
+        [
+          "akt",
+          "raf"
+        ],
+        [
+          "erk",
+          "plc"
+        ],
+        [
+          "jnk",
+          "erk"
+        ],
+        [
+          "jnk",
+          "plc"
+        ],
+        [
+          "p38",
+          "mek"
+        ],
+        [
+          "pip3",
+          "pip2"
+        ],
+        [
+          "pip3",
+          "plc"
+        ],
+        [
+          "pka",
+          "erk"
+        ],
+        [
+          "pka",
+          "mek"
+        ],
+        [
+          "pka",
+          "p38"
+        ],
+        [
+          "pka",
+          "plc"
+        ],
+        [
+          "pka",
+          "raf"
+        ],
+        [
+          "pkc",
+          "jnk"
+        ],
+        [
+          "pkc",
+          "p38"
+        ],
+        [
+          "plc",
+          "mek"
+        ],
+        [
+          "plc",
+          "pip2"
+        ],
+        [
+          "raf",
+          "mek"
+        ],
+        [
+          "raf",
+          "plc"
+        ]
+      ]
+    },
+    "rank_gaussian": {
+      "directed_f1": 0.2439,
+      "directed_precision": 0.2381,
+      "directed_recall": 0.25,
+      "adjacency_f1": 0.4878,
+      "shd": 36,
+      "missing": 15,
+      "extra": 16,
+      "reversed": 5,
+      "n_learned": 21,
+      "n_true": 20,
+      "edges": [
+        [
+          "akt",
+          "erk"
+        ],
+        [
+          "akt",
+          "p38"
+        ],
+        [
+          "akt",
+          "plc"
+        ],
+        [
+          "jnk",
+          "mek"
+        ],
+        [
+          "jnk",
+          "p38"
+        ],
+        [
+          "jnk",
+          "pip3"
+        ],
+        [
+          "jnk",
+          "pkc"
+        ],
+        [
+          "jnk",
+          "plc"
+        ],
+        [
+          "mek",
+          "akt"
+        ],
+        [
+          "p38",
+          "pka"
+        ],
+        [
+          "pip3",
+          "pip2"
+        ],
+        [
+          "pip3",
+          "plc"
+        ],
+        [
+          "pka",
+          "erk"
+        ],
+        [
+          "pka",
+          "pip2"
+        ],
+        [
+          "pka",
+          "plc"
+        ],
+        [
+          "pkc",
+          "erk"
+        ],
+        [
+          "pkc",
+          "pip2"
+        ],
+        [
+          "plc",
+          "pip2"
+        ],
+        [
+          "raf",
+          "mek"
+        ],
+        [
+          "raf",
+          "pip2"
+        ],
+        [
+          "raf",
+          "pka"
+        ]
+      ]
+    },
+    "log1p_shifted": {
+      "directed_f1": 0.35,
+      "directed_precision": 0.35,
+      "directed_recall": 0.35,
+      "adjacency_f1": 0.5,
+      "shd": 29,
+      "missing": 13,
+      "extra": 13,
+      "reversed": 3,
+      "n_learned": 20,
+      "n_true": 20,
+      "edges": [
+        [
+          "akt",
+          "mek"
+        ],
+        [
+          "akt",
+          "plc"
+        ],
+        [
+          "erk",
+          "akt"
+        ],
+        [
+          "erk",
+          "pkc"
+        ],
+        [
+          "jnk",
+          "mek"
+        ],
+        [
+          "jnk",
+          "p38"
+        ],
+        [
+          "jnk",
+          "pip3"
+        ],
+        [
+          "jnk",
+          "pkc"
+        ],
+        [
+          "jnk",
+          "plc"
+        ],
+        [
+          "p38",
+          "akt"
+        ],
+        [
+          "p38",
+          "pka"
+        ],
+        [
+          "p38",
+          "plc"
+        ],
+        [
+          "pip3",
+          "pip2"
+        ],
+        [
+          "pip3",
+          "plc"
+        ],
+        [
+          "pka",
+          "mek"
+        ],
+        [
+          "pka",
+          "plc"
+        ],
+        [
+          "pkc",
+          "p38"
+        ],
+        [
+          "plc",
+          "pip2"
+        ],
+        [
+          "raf",
+          "mek"
+        ],
+        [
+          "raf",
+          "pka"
+        ]
+      ]
+    }
+  },
+  "headline_variant": "raw"
+}

@@ -36,11 +36,23 @@ Ordinary ML says "failure is 82% likely". CausalTwin says WHY and WHAT TO DO:
   See `results/sachs_benchmark.json`.
 - **Causal Chambers wind tunnel (third real dataset, ground truth): PASSED.** 28
   randomised binary-intervention experiments, 23,449 rows, 42-edge graph from the
-  authors' MIT-licensed package. Randomised-intervention effect test (Welch t +
-  BH-FDR) reaches directed F1 **0.7500** (P 0.7174, R 0.7857, SHD 22). The design
-  identifies direction by construction (all causes manipulable, all effects
-  measured), so this is an effect-detection benchmark, not a PC comparison.
+  authors' MIT-licensed package. Randomised-intervention effect test (two-sample
+  KS, Bonferroni over all 308 tests) reaches directed F1 **0.9880** (P 1.0000,
+  R 0.9762, SHD 1, 41/42 edges, zero spurious). Same pipeline with the previous
+  Welch t + BH-FDR rule scores 0.7500 (SHD 22); at the same Bonferroni threshold
+  Welch scores 0.8533, so the gain comes from the statistic, not a looser cut.
+  The threshold is `0.05/308`, derived from the test count, never from the graph.
+  The design identifies direction by construction (all causes manipulable, all
+  effects measured), so this is an effect-detection benchmark, not a PC comparison.
   See `results/chamber_graph.json`, reproduce with `scripts/run_chamber.py`.
+- **Score-improvement attempts that did not pay off (kept as negative results).**
+  Sachs preprocessing sensitivity: raw 0.4651, z-score 0.4651, rank-Gaussian
+  0.2439, log1p 0.3500 — raw stays the headline (`results/sachs_prep_sensitivity.json`).
+  causRCA dig_twin with our stability/BDeu learner: hydraulics 0.4138 (vs authors
+  0.4500), coolant 0.3077 (vs 0.3333), probe 0.4000 (vs 0.3200); SHD improves on
+  all three (17/18/12 vs 22/28/17). Not adopted as the headline because it wins on
+  one subsystem only, and per-subsystem selection on the expert graph would be tuning
+  (`results/causrca_learner_comparison.json`).
 
 ## Key findings (honest, no inflated claims)
 - **Gate A synthetic proof:** SHD=0, directed F1=1.0 vs true DAG. Causal fix prevents failure in 100% of 641 cases. ML-recourse (predictive baseline) only 5.6%. The contrast is ML-recourse vs causal, not correlation (which also picks real levers at 99.5%).

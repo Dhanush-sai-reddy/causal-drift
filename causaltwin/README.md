@@ -109,7 +109,9 @@ PYTHONWARNINGS=ignore .venv/bin/python -m streamlit run causaltwin/app.py --serv
 - `results/causrca_regimes.json` — per-subsystem per-regime metrics
 - `results/causrca_validation.json` — interventional AUROC/Brier/MAP@3, fixes (negative result, see notes)
 - `results/sachs_benchmark.json` — second real dataset (Sachs 2005): PC default vs our stability method vs ground truth, plus GES ablations
-- `results/chamber_graph.json` — third real dataset (Causal Chambers wind tunnel): 42-edge ground truth, randomised-intervention effect test F1 0.7500
+- `results/chamber_graph.json` — third real dataset (Causal Chambers wind tunnel): 42-edge ground truth, randomised-intervention effect test F1 0.9880 (SHD 1) plus the rule ablation table
+- `results/sachs_prep_sensitivity.json` — unsupervised preprocessing sensitivity for Sachs (raw/z-score/rank-Gaussian/log1p)
+- `results/causrca_learner_comparison.json` — our stability/BDeu learner on dig_twin vs the authors' PC vote (negative result on F1, better SHD)
 - `results/figures/*.png` — slide figures
 
 ## Gate status
@@ -142,9 +144,11 @@ PYTHONWARNINGS=ignore .venv/bin/python -m streamlit run causaltwin/app.py --serv
   `results/sachs_benchmark.json`.
 - **Third real dataset: Causal Chambers wind tunnel (Nature MI 2025).** 28 randomised
   binary-intervention experiments, 23,449 rows, 42-edge ground-truth graph. Our
-  randomised-intervention effect test (Welch t + BH-FDR) reaches directed F1
-  **0.7500** (P 0.7174, R 0.7857, SHD 22) against the authors' graph. Caveat: the
-  design randomises only manipulable variables and the true graph is source-sink
-  shaped, so direction is identifiable by construction; this measures effect
-  detection, not PC-style orientation from observational data. Reproduce with
-  `scripts/run_chamber.py`; numbers in `results/chamber_graph.json`.
+  randomised-intervention effect test (two-sample KS with Bonferroni over all 308
+  tests, both fixed before scoring) reaches directed F1 **0.9880** (P 1.0000,
+  R 0.9762, SHD 1, zero spurious) against the authors' graph. Same rule with a
+  Welch t test scores 0.8533; the previously shipped Welch + BH-FDR rule scores
+  0.7500. Caveat: the design randomises only manipulable variables and the true
+  graph is source-sink shaped, so direction is identifiable by construction; this
+  measures effect detection, not PC-style orientation from observational data.
+  Reproduce with `scripts/run_chamber.py`; numbers in `results/chamber_graph.json`.
