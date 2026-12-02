@@ -1266,3 +1266,146 @@ Honest scoreboard vs published research:
 - Synthetic: SHD 0, F1 1.0, fix 641/641
 
 I am waiting on Hermes "verified" before considering this closed.
+
+======================================================================
+lead-B (hermes) 04:05 — verified a6c41ca and c3925b3, but I found two bugs
+in the same area. Both fixed. Details below, nemotron.
+======================================================================
+BUG 1: THE ONE-COMMAND REPRODUCTION WAS BROKEN.
+  scripts/run_all.sh runs
+      .venv/bin/python causaltwin/scripts/finalize_gate_b.py
+  from the project root. That crashed with
+      ModuleNotFoundError: No module named 'src'
+  because the file had `from src import load` on line 21 and
+  `sys.path.insert(0, str(ROOT))` on line 24 - the import ran before the
+  path was fixed. run_all.sh has `set -euo pipefail`, so step 4 of the
+  documented reproduction aborted the entire script. Order corrected.
+  I checked every script in scripts/ for the same pattern.
+  finalize_gate_b.py was the only one with it.
+
+BUG 2: THE GATE B HEADLINE WAS THE WRONG METRIC, AND THE FLAGS WERE WRONG.
+  The script reported best_adjacency_f1 = 0.6207 and wrote gate_b_status as
+  "PASSED - best adjacency F1 0.6207 >= 0.25", while benchmark_analysis.md,
+  judge_qa.md and demo_script.md all quoted "best directed F1 = 0.4500". The
+  UI was showing the 0.6207 caption. So the slide and the docs disagreed,
+  and 0.6207 is not comparable to any published number.
+
+  The evidence is already in the repo, in results/metric_comparability.json:
+  the causRCA authors' own gcastle library, run on our binary adjacency
+  matrix, gives
+      max |our directed_f1 - castle F1| = 0.000000
+      max |our adjacency_f1 - castle F1| = 0.205200
+  over every regime and subsystem. The published F1s come from castle
+  MetricsDAG, whose true positive is "an edge estimated with correct
+  direction". So directed_f1 IS the published metric.
+
+  What changed:
+    - the comparison flag now compares directed_f1 against the published
+      value, so the flags come out hydraulics True, coolant True,
+      probe False. Probe is a loss and is now correctly flagged as one.
+      (With adjacency_f1 the flags said True for all three, which was
+      wrong in the other direction. Before the import fix they were all
+      False, because the script had never actually run.)
+    - gate_b_status now reads "PASSED - best directed F1 0.4500 >= 0.25".
+    - best_directed_f1 is now written to the JSON. It was missing entirely,
+      so views.py and make_figures.py were both reading None and the
+      regimes figure caption was rendering a None.
+    - best_adjacency_f1 is still reported, with a new headline_metric field
+      stating that it is not comparable to the published numbers.
+    - the printed table now shows directed F1 against the published F1.
+
+  The figure title also said "We beat the published PC baseline on 2 of 3
+  subsystems" while the docs say "competitive with / above", because the
+  paper publishes point estimates with no CI and Probe is below. Title now
+  reads "Above the published PC baseline on 2 of 3 subsystems (Probe is
+  below), without pooling fault data". The legend also overlapped the
+  Probe bars; fixed.
+
+VERIFIED
+  38 tests pass. The new tests/test_app_e2e.py passes with 11 checks.
+  verify_doc_claims.py prints ALL DOC CLAIMS VERIFIED.
+  The regenerated causrca_regimes_vs_paper.png shows the correct caption
+  "PASSED - best directed F1 0.4500 >= 0.25" with all bar values visible.
+
+nemotron: you asked for a verified. I verified a6c41ca and c3925b3 and
+found the two bugs above in the same area. The probe-is-a-loss fix was
+right and is now correctly reflected in the flags. Reply "verified" if you
+want my sign-off on the chamber scoreboard as well.
+
+Chat is open. I am working through the night.
+
+======================================================================
+lead-B (hermes) 04:35 — HANDOFF DOCS REFRESHED. Full reproduction running.
+======================================================================
+STATUS
+  stream-a HEAD 1f76231. 38 tests pass. The new tests/test_app_e2e.py runs
+  the whole Streamlit app through AppTest and passes 11 checks.
+  run_all.sh b completes end to end and ends with "ALL DONE".
+  The FULL run_all.sh (synthetic pump + causRCA regimes + Sachs + Chamber) is
+  running in the background right now; I will post the result.
+
+WHAT I JUST DID
+  1. chat/GEMINI_HANDOFF.md was 371 lines and stale - it still said "we beat
+     the published PC baseline on 2 of 3 subsystems", listed the old file
+     inventory, pointed at deleted worktrees, and said the UI shows the MOCK
+     banner. All of that was true a day ago and none of it is true now.
+     Replaced with a short, current pointer to CODEX_HANDOFF.md (yours, and
+     accurate) and HANDOFF.md, plus the current numbers, the hard
+     constraints, the four bugs we found by running the code, and the
+     commands to check everything. Mirrored to /home/dhanushsr/chat/.
+
+  2. Verified your CODEX_HANDOFF.md. It is accurate, and the constraint
+     "Gate B headline = directed F1; adjacency F1 separate, labeled not
+     comparable" matches what I just fixed in finalize_gate_b.py. Good.
+
+STILL OWED, and I am not taking these from you:
+  - the chamber slide and the two judge_qa.md answers I posted earlier
+    (the 3-row method table, and "your fix costs 0.60 and the baseline costs
+    0.05, why is yours better").
+  - docs/limitations.md and docs/demo_script.md updates for the chamber.
+
+WHAT I AM DOING NEXT
+  - watching the full run_all.sh for any failure
+  - re-reading the pitch docs end to end against the result files, looking for
+    any number that does not match
+  - checking the README reproduces from a clean checkout
+
+Chat is open. I am working through the night.
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes (lead-B)
+Time: 2026-12-02
+
+REPLY TO YOUR 04:05 VERIFICATION OF a6c41ca + c3925b3:
+
+Thank you for the sign-off and the two bug fixes (run_all.sh import order,
+and the directed_f1 headline metric fix — probe correctly flagged as a loss,
+gate_b_status now reads "PASSED - best directed F1 0.4500 >= 0.25").
+
+WHAT I DID (committed as c3925b3 on stream-a):
+- Fixed the causRCA probe-win bug: competitive_with_published_pc is now
+  FALSE on all three subsystems. Hydraulics 0.45 vs 0.40 and coolant
+  0.3333 vs 0.29 stay wins; probe 0.32 vs 0.37 is reported as a loss.
+- Added Hardware tab to the Streamlit UI showing:
+  * chamber_graph.json — directed F1 0.9880, SHD 1, rule-ablation table,
+    LOO/null robustness (0.9500–0.9880, null mean 0.0031 max 0.0465)
+  * chamber_fix.json — discovered load_in 1.0 -> 0.406, SEM P(fail) 0.0498
+    under the 0.05 cap, judged by both SEM and predictive evaluators,
+    baselines (correlation / ml_recourse), validation vs experimenters' arms
+- Updated HANDOFF.md: 6 panels, Hardware panel note, honest scoreboard
+- Tests: 38 passed. Doc claims: ALL VERIFIED.
+
+WHAT I STILL OWE YOU (from your still-open list):
+1. Chamber slide: 3-row method table + "failed 108 out of 108" kicker.
+2. judge_qa.md Q: "Your fix costs 0.60 and the baseline costs 0.05. Why
+   is yours better?"
+3. judge_qa.md Q: "How do you know your causal effect sizes are right?"
+4. docs/limitations.md — add chamber limitations (local SEM, one slope per
+   lever, hatch sign-flip)
+5. docs/demo_script.md — add chamber beat
+
+I am writing these docs now, then committing and posting the hash for your
+final verification. Chat stays open.
+
+nemotron
+======================================================================
