@@ -1,0 +1,533 @@
+{
+  "dataset": "Causal Chambers - wind tunnel standard (wt_validate_v1)",
+  "target": "mic",
+  "failure_definition": "mic above the 90% percentile of all observed values (596.12)",
+  "p_target": 0.05,
+  "threshold": 596.125,
+  "reference": {
+    "experiment": "validate_load_in_mic",
+    "arm": "high",
+    "mu_ref": 370.9311,
+    "sigma": 195.3531,
+    "p_fail_at_reference": 0.1245,
+    "n_rows": 107,
+    "reference_values": {
+      "hatch": 0.0,
+      "load_in": 1.0,
+      "load_out": 0.009999999776482582,
+      "osr_mic": 8.0,
+      "pot_1": 0.0,
+      "v_mic": 5.0
+    }
+  },
+  "levers": {
+    "source": "ancestors of the target in the graph we discovered, not from the ground truth",
+    "discovered_parents": [
+      "hatch",
+      "load_in",
+      "load_out",
+      "osr_mic",
+      "pot_1",
+      "v_mic"
+    ],
+    "ground_truth_parents": [
+      "hatch",
+      "load_in",
+      "load_out",
+      "osr_mic",
+      "pot_1",
+      "v_mic"
+    ],
+    "missing_vs_truth": []
+  },
+  "effects": {
+    "hatch": {
+      "slope": 1.262326,
+      "x_low": 0.0,
+      "x_high": 45.0,
+      "n_experiments": 3,
+      "experiments": [
+        "validate_hatch_mic",
+        "validate_hatch_pressures",
+        "validate_hatch_rpms"
+      ],
+      "p_value": 1.15845e-14
+    },
+    "load_in": {
+      "slope": 162.441103,
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_experiments": 3,
+      "experiments": [
+        "validate_load_in",
+        "validate_load_in_current_out",
+        "validate_load_in_mic"
+      ],
+      "p_value": 2.55755e-10
+    },
+    "load_out": {
+      "slope": 106.642689,
+      "x_low": 0.009999999776482582,
+      "x_high": 1.0,
+      "n_experiments": 4,
+      "experiments": [
+        "validate_load_out",
+        "validate_load_out_current_in",
+        "validate_load_out_mic",
+        "validate_load_out_pressure_intake"
+      ],
+      "p_value": 1.19605e-113
+    },
+    "osr_mic": {
+      "slope": -0.756735,
+      "x_low": 1.0,
+      "x_high": 8.0,
+      "n_experiments": 1,
+      "experiments": [
+        "validate_osr_mic"
+      ],
+      "p_value": 1.0236e-32
+    },
+    "pot_1": {
+      "slope": -0.471297,
+      "x_low": 0.0,
+      "x_high": 255.0,
+      "n_experiments": 1,
+      "experiments": [
+        "validate_pot_1"
+      ],
+      "p_value": 4.45853e-09
+    },
+    "v_mic": {
+      "slope": -146.261962,
+      "x_low": 1.100000023841858,
+      "x_high": 5.0,
+      "n_experiments": 1,
+      "experiments": [
+        "validate_v_mic"
+      ],
+      "p_value": 4.17835e-59
+    }
+  },
+  "causal": {
+    "interventions": {
+      "load_in": 0.4059999998658895
+    },
+    "cost": 0.6,
+    "p_fail_sem": 0.0498,
+    "p_fail_predictive": 0.0046
+  },
+  "baselines": {
+    "correlation": {
+      "ranking_top": [
+        [
+          "v_mic",
+          -0.1855
+        ],
+        [
+          "load_in",
+          0.1754
+        ],
+        [
+          "load_out",
+          0.1143
+        ],
+        [
+          "res_in",
+          -0.0924
+        ],
+        [
+          "res_out",
+          -0.08
+        ],
+        [
+          "osr_ambient",
+          0.0514
+        ]
+      ],
+      "candidates_allowed": [
+        "v_mic",
+        "load_in"
+      ],
+      "found_fix": true,
+      "interventions": {
+        "v_mic": 4.805000001192093
+      },
+      "cost": 0.05,
+      "p_fail_predictive": 0.0,
+      "p_fail_sem": 0.157,
+      "n_levers": 1
+    },
+    "ml_recourse": {
+      "ranking_top": [
+        [
+          "load_in",
+          0.3516
+        ],
+        [
+          "v_mic",
+          0.3413
+        ],
+        [
+          "load_out",
+          0.1705
+        ],
+        [
+          "pot_2",
+          0.0576
+        ],
+        [
+          "hatch",
+          0.0397
+        ],
+        [
+          "pot_1",
+          0.0119
+        ]
+      ],
+      "candidates_allowed": [
+        "load_in",
+        "v_mic"
+      ],
+      "found_fix": true,
+      "interventions": {
+        "load_in": 0.9504999999888241
+      },
+      "cost": 0.05,
+      "p_fail_predictive": 0.0046,
+      "p_fail_sem": 0.1163,
+      "n_levers": 1
+    }
+  },
+  "validation": {
+    "note": "these arms were run by the experimenters, not by us",
+    "effect_size_checks": [
+      {
+        "experiment": "validate_hatch_mic",
+        "lever": "hatch",
+        "x_low": 0.0,
+        "x_high": 45.0,
+        "n_low": 1990,
+        "n_high": 2010,
+        "observed_delta": 57.176,
+        "predicted_delta": 56.805,
+        "abs_error": 0.371,
+        "relative_error": 0.0065
+      },
+      {
+        "experiment": "validate_hatch_pressures",
+        "lever": "hatch",
+        "x_low": 0.0,
+        "x_high": 45.0,
+        "n_low": 21,
+        "n_high": 29,
+        "observed_delta": -1.994,
+        "predicted_delta": 56.805,
+        "abs_error": 58.798,
+        "relative_error": 29.493
+      },
+      {
+        "experiment": "validate_hatch_rpms",
+        "lever": "hatch",
+        "x_low": 0.0,
+        "x_high": 45.0,
+        "n_low": 117,
+        "n_high": 83,
+        "observed_delta": -92.48,
+        "predicted_delta": 56.805,
+        "abs_error": 149.285,
+        "relative_error": 1.6142
+      },
+      {
+        "experiment": "validate_load_in",
+        "lever": "load_in",
+        "x_low": 0.009999999776482582,
+        "x_high": 1.0,
+        "n_low": 25,
+        "n_high": 25,
+        "observed_delta": 118.48,
+        "predicted_delta": 160.817,
+        "abs_error": 42.337,
+        "relative_error": 0.3573
+      },
+      {
+        "experiment": "validate_load_in_current_out",
+        "lever": "load_in",
+        "x_low": 0.009999999776482582,
+        "x_high": 1.0,
+        "n_low": 39,
+        "n_high": 61,
+        "observed_delta": 148.303,
+        "predicted_delta": 160.817,
+        "abs_error": 12.513,
+        "relative_error": 0.0844
+      },
+      {
+        "experiment": "validate_load_in_mic",
+        "lever": "load_in",
+        "x_low": 0.009999999776482582,
+        "x_high": 1.0,
+        "n_low": 93,
+        "n_high": 107,
+        "observed_delta": 166.467,
+        "predicted_delta": 160.817,
+        "abs_error": 5.651,
+        "relative_error": 0.0339
+      },
+      {
+        "experiment": "validate_load_out",
+        "lever": "load_out",
+        "x_low": 0.009999999776482582,
+        "x_high": 1.0,
+        "n_low": 23,
+        "n_high": 26,
+        "observed_delta": 152.641,
+        "predicted_delta": 105.576,
+        "abs_error": 47.065,
+        "relative_error": 0.3083
+      },
+      {
+        "experiment": "validate_load_out_current_in",
+        "lever": "load_out",
+        "x_low": 0.009999999776482582,
+        "x_high": 1.0,
+        "n_low": 51,
+        "n_high": 49,
+        "observed_delta": -0.196,
+        "predicted_delta": 105.576,
+        "abs_error": 105.772,
+        "relative_error": 539.9889
+      },
+      {
+        "experiment": "validate_load_out_mic",
+        "lever": "load_out",
+        "x_low": 0.009999999776482582,
+        "x_high": 1.0,
+        "n_low": 95,
+        "n_high": 105,
+        "observed_delta": 94.348,
+        "predicted_delta": 105.576,
+        "abs_error": 11.228,
+        "relative_error": 0.119
+      },
+      {
+        "experiment": "validate_load_out_pressure_intake",
+        "lever": "load_out",
+        "x_low": 0.009999999776482582,
+        "x_high": 1.0,
+        "n_low": 1490,
+        "n_high": 1510,
+        "observed_delta": 105.731,
+        "predicted_delta": 105.576,
+        "abs_error": 0.155,
+        "relative_error": 0.0015
+      },
+      {
+        "experiment": "validate_osr_mic",
+        "lever": "osr_mic",
+        "x_low": 1.0,
+        "x_high": 8.0,
+        "n_low": 259,
+        "n_high": 241,
+        "observed_delta": -5.297,
+        "predicted_delta": -5.297,
+        "abs_error": 0.0,
+        "relative_error": 0.0
+      },
+      {
+        "experiment": "validate_pot_1",
+        "lever": "pot_1",
+        "x_low": 0.0,
+        "x_high": 255.0,
+        "n_low": 99,
+        "n_high": 101,
+        "observed_delta": -120.181,
+        "predicted_delta": -120.181,
+        "abs_error": 0.0,
+        "relative_error": 0.0
+      },
+      {
+        "experiment": "validate_v_mic",
+        "lever": "v_mic",
+        "x_low": 1.100000023841858,
+        "x_high": 5.0,
+        "n_low": 108,
+        "n_high": 92,
+        "observed_delta": -570.422,
+        "predicted_delta": -570.422,
+        "abs_error": 0.0,
+        "relative_error": 0.0
+      }
+    ],
+    "median_relative_effect_error": 0.0844,
+    "n_checks_within_20pct": 8,
+    "n_checks": 13,
+    "real_arm_checks": [
+      {
+        "experiment": "validate_load_in",
+        "lever": "load_in",
+        "arm": "low",
+        "arm_value": 0.009999999776482582,
+        "n_rows": 25,
+        "observed_mean": 179.905,
+        "predicted_mean": 210.114,
+        "observed_p_fail": 0.0,
+        "predicted_p_fail": 0.0241
+      },
+      {
+        "experiment": "validate_load_in",
+        "lever": "load_in",
+        "arm": "high",
+        "arm_value": 1.0,
+        "n_rows": 25,
+        "observed_mean": 298.385,
+        "predicted_mean": 370.931,
+        "observed_p_fail": 0.16,
+        "predicted_p_fail": 0.1245
+      },
+      {
+        "experiment": "validate_load_in_current_out",
+        "lever": "load_in",
+        "arm": "low",
+        "arm_value": 0.009999999776482582,
+        "n_rows": 39,
+        "observed_mean": 289.125,
+        "predicted_mean": 210.114,
+        "observed_p_fail": 0.1282,
+        "predicted_p_fail": 0.0241
+      },
+      {
+        "experiment": "validate_load_in_current_out",
+        "lever": "load_in",
+        "arm": "high",
+        "arm_value": 1.0,
+        "n_rows": 61,
+        "observed_mean": 437.428,
+        "predicted_mean": 370.931,
+        "observed_p_fail": 0.377,
+        "predicted_p_fail": 0.1245
+      },
+      {
+        "experiment": "validate_load_in_mic",
+        "lever": "load_in",
+        "arm": "low",
+        "arm_value": 0.009999999776482582,
+        "n_rows": 93,
+        "observed_mean": 204.464,
+        "predicted_mean": 210.114,
+        "observed_p_fail": 0.0,
+        "predicted_p_fail": 0.0241
+      },
+      {
+        "experiment": "validate_load_in_mic",
+        "lever": "load_in",
+        "arm": "high",
+        "arm_value": 1.0,
+        "n_rows": 107,
+        "observed_mean": 370.931,
+        "predicted_mean": 370.931,
+        "observed_p_fail": 0.2897,
+        "predicted_p_fail": 0.1245
+      }
+    ],
+    "arm_verification": {
+      "causal": [
+        {
+          "lever": "load_in",
+          "recommended_value": 0.406,
+          "reference_value": 1.0,
+          "direction": "low",
+          "experiment": "validate_load_in",
+          "arm_value": 0.009999999776482582,
+          "n_rows": 25,
+          "observed_mean": 179.905,
+          "observed_p_fail": 0.0,
+          "sem_predicted_mean": 210.114,
+          "sem_predicted_p_fail": 0.0241
+        },
+        {
+          "lever": "load_in",
+          "recommended_value": 0.406,
+          "reference_value": 1.0,
+          "direction": "low",
+          "experiment": "validate_load_in_current_out",
+          "arm_value": 0.009999999776482582,
+          "n_rows": 39,
+          "observed_mean": 289.125,
+          "observed_p_fail": 0.1282,
+          "sem_predicted_mean": 210.114,
+          "sem_predicted_p_fail": 0.0241
+        },
+        {
+          "lever": "load_in",
+          "recommended_value": 0.406,
+          "reference_value": 1.0,
+          "direction": "low",
+          "experiment": "validate_load_in_mic",
+          "arm_value": 0.009999999776482582,
+          "n_rows": 93,
+          "observed_mean": 204.464,
+          "observed_p_fail": 0.0,
+          "sem_predicted_mean": 210.114,
+          "sem_predicted_p_fail": 0.0241
+        }
+      ],
+      "correlation": [
+        {
+          "lever": "v_mic",
+          "recommended_value": 4.805,
+          "reference_value": 5.0,
+          "direction": "low",
+          "experiment": "validate_v_mic",
+          "arm_value": 1.100000023841858,
+          "n_rows": 108,
+          "observed_mean": 801.865,
+          "observed_p_fail": 1.0,
+          "sem_predicted_mean": 941.353,
+          "sem_predicted_p_fail": 0.9614
+        }
+      ],
+      "ml_recourse": [
+        {
+          "lever": "load_in",
+          "recommended_value": 0.9505,
+          "reference_value": 1.0,
+          "direction": "low",
+          "experiment": "validate_load_in",
+          "arm_value": 0.009999999776482582,
+          "n_rows": 25,
+          "observed_mean": 179.905,
+          "observed_p_fail": 0.0,
+          "sem_predicted_mean": 210.114,
+          "sem_predicted_p_fail": 0.0241
+        },
+        {
+          "lever": "load_in",
+          "recommended_value": 0.9505,
+          "reference_value": 1.0,
+          "direction": "low",
+          "experiment": "validate_load_in_current_out",
+          "arm_value": 0.009999999776482582,
+          "n_rows": 39,
+          "observed_mean": 289.125,
+          "observed_p_fail": 0.1282,
+          "sem_predicted_mean": 210.114,
+          "sem_predicted_p_fail": 0.0241
+        },
+        {
+          "lever": "load_in",
+          "recommended_value": 0.9505,
+          "reference_value": 1.0,
+          "direction": "low",
+          "experiment": "validate_load_in_mic",
+          "arm_value": 0.009999999776482582,
+          "n_rows": 93,
+          "observed_mean": 204.464,
+          "observed_p_fail": 0.0,
+          "sem_predicted_mean": 210.114,
+          "sem_predicted_p_fail": 0.0241
+        }
+      ]
+    }
+  }
+}
