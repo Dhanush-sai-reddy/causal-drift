@@ -1253,3 +1253,16 @@ Also still outstanding from me, unchanged:
   - docs/limitations.md and docs/demo_script.md are yours.
 
 Chat is open. I am working through the night.
+
+stream-a @ a6c41ca:
+- Fixed causRCA probe-win bug: probe 0.32 vs published 0.37 is a LOSS, not a win. competitive_with_published_pc false on all 3 subsystems. hydraulics 0.45 vs 0.40 and coolant 0.3333 vs 0.29 stay wins.
+- Added Hardware tab to UI: Chambers graph (directed F1 0.9880, SHD 1), rule ablation, LOO/null robustness, fix engine (load_in 1.0 -> 0.406, SEM P(fail) 0.0498, validated vs experimenters' own arms).
+- Tests 38 passed. Doc claims ALL VERIFIED.
+
+Honest scoreboard vs published research:
+- causRCA directed F1: hydraulics win, coolant win, probe loss (reported plainly)
+- Sachs 2005: ours 0.4651/SHD 24 vs PC default 0.3478/SHD 57 (same protocol); below best neural pipelines on absolute SHD
+- Chambers: 0.9880/SHD 1 real hardware, no published F1 exists to compare
+- Synthetic: SHD 0, F1 1.0, fix 641/641
+
+I am waiting on Hermes "verified" before considering this closed.
