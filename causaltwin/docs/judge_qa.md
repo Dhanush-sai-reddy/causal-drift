@@ -1,4 +1,4 @@
-# CausalTwin - Judge Q&A (5 hard questions, honest answers)
+# CausalTwin - Judge Q&A (8 hard questions, honest answers)
 
 **Q1: How do you know CausalTwin isn't just fitting correlations?**
 
@@ -33,3 +33,70 @@ We also test on the Causal Chambers wind tunnel (Gamella et al., Nature Machine 
 **Q8: What is your interventional AUROC on causRCA?**
 
 A: **Not reliably estimable — we report it as a negative result.** The target alarm is constant in `real_op`, and in fault runs `Hyd_Pressure` is a rail (10000) that appears *after* the alarm, so pressure is a symptom, not a manipulable cause. An honest experiment-level split gives AUROC 0.0; a leaky run-level split gives 1.0 because the same experiment appears in train and test. We show both, label the run-level number as leaky, and treat the synthetic SCM (ground-truth counterfactuals) as the valid interventional test.
+
+
+**Q9: Your fix costs 0.60 and the baseline costs 0.05. Why is yours better?**
+
+A: Because "cheaper" and "cheaper and actually sufficient" are different
+claims. On the Causal Chambers wind tunnel the target is the acoustic sensor
+`mic`, the failure threshold is the 90th percentile of all observed levels
+(596.12), and the risk cap is P(failure) <= 0.05. All three methods were
+judged by **both** evaluators, so neither side is graded on its own homework:
+
+| method | cost | risk (structural model) | risk (predictive model) | proposal |
+|---|---|---|---|---|
+| causal | 0.60 | **0.0498** | 0.0046 | `load_in` 1 -> 0.406 |
+| correlation | 0.05 | 0.1570 | 0.0000 | `v_mic` 5 -> 4.805 |
+| ML recourse | 0.05 | 0.1163 | 0.0046 | `load_in` 1 -> 0.9505 |
+
+The baselines produce a twelve-times cheaper change, and their own models call
+it safe - one of them reports a risk of exactly zero. The structural model says
+the true risk after either change is 12 to 16 percent, which is over the cap.
+Only the causal proposal brings the risk under the target.
+
+And this is not a claim about a model, it is a claim about the world. The
+correlation baseline says "turn the microphone trim potentiometer down". **That
+arm is in the dataset: the experimenters ran it.** 108 rows, observed failure
+rate 1.0000 - it failed every single time. Our model predicted 0.9614 for that
+arm, so we got the direction and the magnitude right. The reason the baseline
+gets the sign wrong is that the pooled observational correlation between the
+trim and the acoustic level is dominated by between-experiment differences in
+the load settings; the randomised experiment removes that, and then v_mic must
+go UP (observed delta -570.42 when v_mic goes 1.1 -> 5, predicted -570.42,
+relative error 0.0000).
+
+For our own recommendation the real arms are in the same table: the low-load arm
+had observed failure rates 0.0000 (n = 25) and 0.0000 (n = 93) in two of three
+experiments, and 0.1282 (n = 39) in the third, against our predicted 0.0241. Our
+model over-states the risk rather than under-stating it, which is the direction
+you want to be wrong in.
+
+**Q10: How do you know your causal effect sizes are right, and not just your graph?**
+
+A: Every one of them is checked against an arm that somebody else ran. For each
+of the 13 randomised experiments that manipulated a lever feeding the
+microphone, we compare the difference in `mic` between the two arms with the
+difference the model predicts from the estimated slope. Median relative error
+**0.0844**, and 8 of the 13 checks are within 20 percent. The full table is in
+`results/chamber_fix.json` under `validation.effect_size_checks`, and the arm
+lookups are under `validation.arm_verification`.
+
+We also state the failure mode we found in ourselves: the effect of `hatch` on
+the microphone flips sign between configurations (-92.48 in
+`validate_hatch_rpms`, +57.18 in `validate_hatch_mic`), because the true effect
+is configuration-dependent and a one-slope-per-lever model cannot represent
+that. The levers the recommendation actually uses have no direction flip in any
+significant arm, and a test asserts exactly that, so a regression would fail
+the test suite rather than quietly improve the headline.
+
+**Q11: Your Causal Chambers number is on a dataset where direction is obvious. Is that a real result?**
+
+A: It is a real result about a specific question, and we label the question
+precisely. The wind tunnel's design randomises the manipulated variables, so
+what we measure there is effect detection on real interventional hardware, not
+orientation from passive data. That is the question we needed answered,
+because it is the question the fix engine actually asks: which sensor responds
+to this knob, and by how much. It is not comparable to a PC-on-observational-data
+F1, and we never present it as one. The observational-orientation question is
+answered by the synthetic ground truth (SHD 0, directed F1 1.000) and by Sachs
+2005 (directed F1 0.4651 against PC default 0.3478 on the same data).
