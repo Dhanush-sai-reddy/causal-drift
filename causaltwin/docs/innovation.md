@@ -76,10 +76,8 @@ The candidate detector and its failures are retained for reproducibility.
 - Not a new optimisation algorithm; we did not invent PC, GES, or LiNGAM.
 - Not tuned on ground truth: method selection uses node count only, and every
   statistical threshold is fixed before scores are inspected.
-- Not competitor-specific: Spearman, DirectLiNGAM, SLSQP and bagging were tried
-  and rejected because they improve toy simulators, not real data
-  (`results/spearman_ablation.json`, `lingam_combo_ablation.json`,
-  `cross_benchmark_nayanjain.json`, `bagged_single_probe.json`).
+- Alternative learners and optimisers were tried and rejected because they
+  improve toy simulators, not real data (`results/bagged_single_probe.json`).
 
 ## Bottom line
 

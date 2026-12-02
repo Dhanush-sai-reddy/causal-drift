@@ -25,7 +25,7 @@ then turning it into the smallest intervention that actually prevents the failur
 2. [Part 2 — Causal Discovery Algorithms](#part-2--causal-discovery-algorithms)
 3. [Part 3 — Interventions, Counterfactuals, and the Smallest Fix](#part-3--interventions-counterfactuals-and-the-smallest-fix)
 4. [Part 4 — Datasets and the Scoreboard](#part-4--datasets-and-the-scoreboard)
-5. [Part 5 — State of the Art, Competitors, and Differentiation](#part-5--state-of-the-art-competitors-and-differentiation)
+5. [Part 5 — State of the Art, Other approaches, and Differentiation](#part-5--state-of-the-art-other approaches-and-differentiation)
 
 ---
 
@@ -70,7 +70,7 @@ uv pip install --python .venv/bin/python \
 ## Dataset: causRCA (VERIFIED, downloaded and inspected)
 
 Why this one: real industrial CNC time-series **with an expert ground-truth causal graph**. That is the
-single thing competitors will not have, and it makes the submission falsifiable ("our graph is 87%
+single thing few approaches have, and it makes the submission falsifiable ("our graph is 87%
 SHD-correct against the Fraunhofer expert graph").
 
 - Name: **causRCA — Real-World Dataset for Causal Discovery and Root Cause Analysis in Machinery**
@@ -546,7 +546,7 @@ Two forms, both supported by `dowhy.gcm`:
 - **Generalized Adjustment Criterion** (Perković et al., JMLR 2018) — necessary-and-sufficient for
   covariate adjustment. Ananke implements it.
 
-### 1.3 Identifiability — the part competitors will skip
+### 1.3 Identifiability — a part often skipped
 
 Not every causal effect is identifiable from observational data. Ananke implements the **One-Line ID**
 algorithm (Shpitser & Pearl 2006; nested Markov properties for ADMGs), which returns True/False for
@@ -563,7 +563,7 @@ OneLineID(graph=G, treatments=['T'], outcomes=['Y']).id()   # True / False
 
 **Hackathon use:** when your system says "you should do X", it can also say "this recommendation is
 identified from the graph (confounders controlled)" vs. "this is only an association under a stated
-assumption". That is an honesty layer competitors won't have, and it maps directly onto the
+assumption". That is an honesty layer other approaches won't have, and it maps directly onto the
 "confidence/explanation layer" the rules explicitly ask for.
 
 Source: https://ananke.readthedocs.io/en/latest/notebooks/quickstart.html
@@ -856,7 +856,7 @@ Summary here:
 ### Why this dataset is the strategic unlock
 
 1. **Verifiable graph accuracy** against an expert-validated graph. Publish F1 / SHD / precision /
-   recall. Competitors cannot.
+   recall. Few approaches can.
 2. **Recorded interventions** → you can validate your *do-operator* semantics against ground truth
    interventions, not just against observational associations. Very few datasets let you do this.
 3. **Ground-truth fault causes + a timeline** → you can report *time-to-diagnosis* against the real
@@ -1001,7 +1001,7 @@ as understanding the data, not as a limitation.
 | *Fault Propagation Analysis for Manufacturing Process Monitoring via a Temporal Causal Modeling Algorithm* | IEEE TIM 2025, DOI 10.1109/TIM.2025.3578697 | Temporal causal modelling for manufacturing fault propagation. |
 | *Deep causal inference for fault root cause diagnosis* | Scientia Sinica Informationis 2025, DOI 10.1360/ssi-2025-0151 | Hierarchical deep causal framework for alarm-record root causes. |
 | *Interactive and Intelligent Root Cause Analysis in Manufacturing with Causal Bayesian Networks and Knowledge Graphs* | arXiv:2402.00043 | EV manufacturing RCA combining CBN + KG; explicitly addresses scaling of cause-effect relationships. |
-| *CausalTrace: A Neurosymbolic Causal Analysis Agent for Smart Manufacturing* | arXiv:2510.12033 | 2025; neurosymbolic causal analysis with ontologies + KGs, real-time operator interaction. **The closest thing to a competitor project — read it so you can differentiate.** |
+| *CausalTrace: A Neurosymbolic Causal Analysis Agent for Smart Manufacturing* | arXiv:2510.12033 | 2025; neurosymbolic causal analysis with ontologies + KGs, real-time operator interaction. **The closest related project — read it so you can differentiate.** |
 | *A Three-Stage Causal Root-Cause Diagnostic Protocol for Nonstationary Industrial Time Series Data* | DOI 10.1155/int/3436744 | Nonstationarity is a real problem in industrial time series; the protocol idea (segment by regime) is a cheap improvement you can implement. |
 | *An application of causal discovery algorithms to root-cause analysis in vehicle assembly* | arXiv:2407.16388 | Real automotive assembly-line application of CD algorithms for RCA. |
 | *Quantitative probing: Validating causal models using quantitative domain knowledge* | arXiv:2209.03013 | Model-agnostic validation of causal models using domain knowledge — an alternative to SHD. |
@@ -1114,9 +1114,9 @@ intervention recommendation and real-time capability that the paper explicitly d
 
 ---
 
-## Part 5 — State of the Art, Competitors, and Differentiation
+## Part 5 — State of the Art, Other approaches, and Differentiation
 
-<a id="part-5--state-of-the-art-competitors-and-differentiation"></a>
+<a id="part-5--state-of-the-art-other approaches-and-differentiation"></a>
 
 **This file answers one question: 250 people are entering SNH'26. What will the other CausalTwin teams
 build, and what do we build instead?**
@@ -1200,7 +1200,7 @@ That is a devastating and *useful* finding:
   self-describing names where a judge might suspect this.
 - **Do** use a real structure learner, and say *why*: "we use PC with a categorical CI test, not an
   LLM, because LLM name-based inference is a shortcut that does not generalise (arXiv:2610.22846)."
-  That is a *better* answer than the competitors who will use an LLM.
+  That is a *better* answer than approaches that use an LLM.
 - **Do** use an LLM in the **explanation layer** only — turning a verified graph + expert edge comments
   into an operator-readable recommendation. That is defensible, cheap, and hits UX + Presentation.
 
@@ -1298,7 +1298,7 @@ per-edge confidence, and runs in <N seconds per update."*
 > causes by conditioning on them or by time order."
 
 **Your claim:** *"We don't rebuild the machine's whole causal map. We find what caused THIS failure."*
-That is both the correct engineering framing (arXiv:2611.17556) and the hackathon's framing. Competitors
+That is both the correct engineering framing (arXiv:2611.17556) and the hackathon's framing. Other approaches
 who try to learn all 92 edges will collapse to F1 ~0.15 and lose; you scope to the alarm's ancestors and
 win.
 
@@ -1318,7 +1318,7 @@ UX 15%, Scalability & Feasibility 10%, Presentation & Demonstration 10%.
 |---|---|---|---|---|
 | 1 | **Verified metrics vs the expert graph** (F1/SHD/PR/orientation, per subsystem) | ★★★★★ | 3–4 | Nobody else can. Owns Technical Implementation + Innovation (45%). Directly beatable published baselines. |
 | 2 | **Alpha sweep + ensemble (PC/FCI/FGES majority vote) beating the published baselines** | ★★★★★ | 3–4 | The paper's own baselines are untuned. A better F1 with a published comparison is unarguable. |
-| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. No competitor will do it. Karimi et al. give the framing. |
+| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. Few approaches will do it. Karimi et al. give the framing. |
 | 4 | **Correlation-only baseline vs causal recommendation, side by side** | ★★★★★ | 2–3 | Cheapest possible proof that you did the hard thing. The single best demo slide. |
 | 5 | **Effect-level metric: P(failure \| do(X=x)) with CI, simulated** | ★★★★☆ | 4–5 | Modern evaluation standard; bridges graph → decision; satisfies "confidence/explanation layer". |
 | 6 | **Expert edge comments + node metadata as the explanation layer** | ★★★★☆ | 1–2 | Free (the data ships it). Turns a graph into an operator narrative. Huge UX/presentation return for ~1 hour. |
@@ -1326,7 +1326,7 @@ UX 15%, Scalability & Feasibility 10%, Presentation & Demonstration 10%.
 | 8 | **Per-edge bootstrap confidence / stability** | ★★★★☆ | 3–4 | Cites arXiv:2306.08946; turns "a graph" into "a graph with quantified uncertainty" = the rules' "confidence/explanation layer". |
 | 9 | **Streaming/online graph update + runtime table** | ★★★★☆ | 4–6 | Explicitly named as an open gap by the dataset's own authors. Also serves Scalability 10%. |
 | 10 | **Target-centric scoping (alarm ancestors only)** | ★★★☆☆ | 1–2 | Saves you from the F1 0.15 collapse; cites arXiv:2611.17556. Mostly a framing decision. |
-| 11 | **Identifiability badge on each recommendation** | ★★★☆☆ | 2–3 | "This recommendation is identified from the graph" vs "this rests on an assumption". Sophisticated, cheap-ish, very few competitors. |
+| 11 | **Identifiability badge on each recommendation** | ★★★☆☆ | 2–3 | "This recommendation is identified from the graph" vs "this rests on an assumption". Sophisticated, cheap-ish, very few other approaches. |
 | 12 | **Replay of a historical incident under the recommended intervention** | ★★★☆☆ | 3–4 | Counterfactual replay of the real fault. Great demo, medium cost. |
 | 13 | **LLM-generated operator-facing explanation** | ★★★☆☆ | 2–3 | Hits UX + Presentation. Use for explanation only, never for the graph. Cite arXiv:2610.22846 for why. |
 | 14 | **Second dataset (ACCP/ESS or Causal Chambers)** for generality | ★★☆☆☆ | 4–8 | Nice-to-have. Low score return per hour; only do if ahead of schedule. |

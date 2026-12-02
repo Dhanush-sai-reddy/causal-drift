@@ -15,3 +15,8 @@ causaltwin/data/cache/
 # causRCA raw data (re-downloadable)
 data/causrca/
 data/cache/
+
+# multi-agent coordination and harness state — internal, never ship
+chat/
+.opencode/
+

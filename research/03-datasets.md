@@ -57,7 +57,7 @@ Summary here:
 ### Why this dataset is the strategic unlock
 
 1. **Verifiable graph accuracy** against an expert-validated graph. Publish F1 / SHD / precision /
-   recall. Competitors cannot.
+   recall. Few approaches can.
 2. **Recorded interventions** → you can validate your *do-operator* semantics against ground truth
    interventions, not just against observational associations. Very few datasets let you do this.
 3. **Ground-truth fault causes + a timeline** → you can report *time-to-diagnosis* against the real
@@ -202,7 +202,7 @@ as understanding the data, not as a limitation.
 | *Fault Propagation Analysis for Manufacturing Process Monitoring via a Temporal Causal Modeling Algorithm* | IEEE TIM 2025, DOI 10.1109/TIM.2025.3578697 | Temporal causal modelling for manufacturing fault propagation. |
 | *Deep causal inference for fault root cause diagnosis* | Scientia Sinica Informationis 2025, DOI 10.1360/ssi-2025-0151 | Hierarchical deep causal framework for alarm-record root causes. |
 | *Interactive and Intelligent Root Cause Analysis in Manufacturing with Causal Bayesian Networks and Knowledge Graphs* | arXiv:2402.00043 | EV manufacturing RCA combining CBN + KG; explicitly addresses scaling of cause-effect relationships. |
-| *CausalTrace: A Neurosymbolic Causal Analysis Agent for Smart Manufacturing* | arXiv:2510.12033 | 2025; neurosymbolic causal analysis with ontologies + KGs, real-time operator interaction. **The closest thing to a competitor project — read it so you can differentiate.** |
+| *CausalTrace: A Neurosymbolic Causal Analysis Agent for Smart Manufacturing* | arXiv:2510.12033 | 2025; neurosymbolic causal analysis with ontologies + KGs, real-time operator interaction. **The closest related project — read it so you can differentiate.** |
 | *A Three-Stage Causal Root-Cause Diagnostic Protocol for Nonstationary Industrial Time Series Data* | DOI 10.1155/int/3436744 | Nonstationarity is a real problem in industrial time series; the protocol idea (segment by regime) is a cheap improvement you can implement. |
 | *An application of causal discovery algorithms to root-cause analysis in vehicle assembly* | arXiv:2407.16388 | Real automotive assembly-line application of CD algorithms for RCA. |
 | *Quantitative probing: Validating causal models using quantitative domain knowledge* | arXiv:2209.03013 | Model-agnostic validation of causal models using domain knowledge — an alternative to SHD. |

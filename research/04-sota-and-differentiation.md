@@ -85,7 +85,7 @@ That is a devastating and *useful* finding:
   self-describing names where a judge might suspect this.
 - **Do** use a real structure learner, and say *why*: "we use PC with a categorical CI test, not an
   LLM, because LLM name-based inference is a shortcut that does not generalise (arXiv:2610.22846)."
-  That is a *better* answer than the competitors who will use an LLM.
+  That is a *better* answer than approaches that use an LLM.
 - **Do** use an LLM in the **explanation layer** only — turning a verified graph + expert edge comments
   into an operator-readable recommendation. That is defensible, cheap, and hits UX + Presentation.
 
@@ -183,7 +183,7 @@ per-edge confidence, and runs in <N seconds per update."*
 > causes by conditioning on them or by time order."
 
 **Your claim:** *"We don't rebuild the machine's whole causal map. We find what caused THIS failure."*
-That is both the correct engineering framing (arXiv:2611.17556) and the hackathon's framing. Competitors
+That is both the correct engineering framing (arXiv:2611.17556) and the hackathon's framing. Other approaches
 who try to learn all 92 edges will collapse to F1 ~0.15 and lose; you scope to the alarm's ancestors and
 win.
 
@@ -203,7 +203,7 @@ UX 15%, Scalability & Feasibility 10%, Presentation & Demonstration 10%.
 |---|---|---|---|---|
 | 1 | **Verified metrics vs the expert graph** (F1/SHD/PR/orientation, per subsystem) | ★★★★★ | 3–4 | Nobody else can. Owns Technical Implementation + Innovation (45%). Directly beatable published baselines. |
 | 2 | **Alpha sweep + ensemble (PC/FCI/FGES majority vote) beating the published baselines** | ★★★★★ | 3–4 | The paper's own baselines are untuned. A better F1 with a published comparison is unarguable. |
-| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. No competitor will do it. Karimi et al. give the framing. |
+| 3 | **Smallest-intervention search with a cost model + proof of minimality** | ★★★★★ | 6–8 | The problem statement's literal ask. Few approaches will do it. Karimi et al. give the framing. |
 | 4 | **Correlation-only baseline vs causal recommendation, side by side** | ★★★★★ | 2–3 | Cheapest possible proof that you did the hard thing. The single best demo slide. |
 | 5 | **Effect-level metric: P(failure \| do(X=x)) with CI, simulated** | ★★★★☆ | 4–5 | Modern evaluation standard; bridges graph → decision; satisfies "confidence/explanation layer". |
 | 6 | **Expert edge comments + node metadata as the explanation layer** | ★★★★☆ | 1–2 | Free (the data ships it). Turns a graph into an operator narrative. Huge UX/presentation return for ~1 hour. |
@@ -211,7 +211,7 @@ UX 15%, Scalability & Feasibility 10%, Presentation & Demonstration 10%.
 | 8 | **Per-edge bootstrap confidence / stability** | ★★★★☆ | 3–4 | Cites arXiv:2306.08946; turns "a graph" into "a graph with quantified uncertainty" = the rules' "confidence/explanation layer". |
 | 9 | **Streaming/online graph update + runtime table** | ★★★★☆ | 4–6 | Explicitly named as an open gap by the dataset's own authors. Also serves Scalability 10%. |
 | 10 | **Target-centric scoping (alarm ancestors only)** | ★★★☆☆ | 1–2 | Saves you from the F1 0.15 collapse; cites arXiv:2611.17556. Mostly a framing decision. |
-| 11 | **Identifiability badge on each recommendation** | ★★★☆☆ | 2–3 | "This recommendation is identified from the graph" vs "this rests on an assumption". Sophisticated, cheap-ish, very few competitors. |
+| 11 | **Identifiability badge on each recommendation** | ★★★☆☆ | 2–3 | "This recommendation is identified from the graph" vs "this rests on an assumption". Sophisticated, cheap-ish, very few other approaches. |
 | 12 | **Replay of a historical incident under the recommended intervention** | ★★★☆☆ | 3–4 | Counterfactual replay of the real fault. Great demo, medium cost. |
 | 13 | **LLM-generated operator-facing explanation** | ★★★☆☆ | 2–3 | Hits UX + Presentation. Use for explanation only, never for the graph. Cite arXiv:2610.22846 for why. |
 | 14 | **Second dataset (ACCP/ESS or Causal Chambers)** for generality | ★★☆☆☆ | 4–8 | Nice-to-have. Low score return per hour; only do if ahead of schedule. |

@@ -39,7 +39,7 @@ Two forms, both supported by `dowhy.gcm`:
 - **Generalized Adjustment Criterion** (Perković et al., JMLR 2018) — necessary-and-sufficient for
   covariate adjustment. Ananke implements it.
 
-### 1.3 Identifiability — the part competitors will skip
+### 1.3 Identifiability — a part often skipped
 
 Not every causal effect is identifiable from observational data. Ananke implements the **One-Line ID**
 algorithm (Shpitser & Pearl 2006; nested Markov properties for ADMGs), which returns True/False for
@@ -56,7 +56,7 @@ OneLineID(graph=G, treatments=['T'], outcomes=['Y']).id()   # True / False
 
 **Hackathon use:** when your system says "you should do X", it can also say "this recommendation is
 identified from the graph (confounders controlled)" vs. "this is only an association under a stated
-assumption". That is an honesty layer competitors won't have, and it maps directly onto the
+assumption". That is an honesty layer other approaches won't have, and it maps directly onto the
 "confidence/explanation layer" the rules explicitly ask for.
 
 Source: https://ananke.readthedocs.io/en/latest/notebooks/quickstart.html

@@ -422,7 +422,7 @@
           "text_color": "1F2933"
         }
       ],
-      "notes": "This slide is the credibility slide. We are showing the weakness ourselves. No competitor in this track can run this experiment at all, because their ground truth is their own simulator."
+      "notes": "This slide is the credibility slide. We are showing the weakness ourselves. No other demo can run this experiment, because the ground truth is their own simulator."
     },
     {
       "layout": "title_content",

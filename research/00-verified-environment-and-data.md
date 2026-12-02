@@ -38,7 +38,7 @@ uv pip install --python .venv/bin/python \
 ## Dataset: causRCA (VERIFIED, downloaded and inspected)
 
 Why this one: real industrial CNC time-series **with an expert ground-truth causal graph**. That is the
-single thing competitors will not have, and it makes the submission falsifiable ("our graph is 87%
+single thing few approaches have, and it makes the submission falsifiable ("our graph is 87%
 SHD-correct against the Fraunhofer expert graph").
 
 - Name: **causRCA — Real-World Dataset for Causal Discovery and Root Cause Analysis in Machinery**
