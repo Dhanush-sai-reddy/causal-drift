@@ -1,0 +1,532 @@
+{
+  "subsystem": "probe",
+  "n_true": 15,
+  "n_runs": 34,
+  "n_bag": 40,
+  "fraction": 0.8,
+  "full_set": {
+    "adjacency_f1": 0.55,
+    "directed_f1": 0.45,
+    "shd": 22,
+    "missing": 6,
+    "extra": 16,
+    "reversed": 0,
+    "n_learned": 25,
+    "n_true": 15
+  },
+  "thresholds": {
+    "threshold_0.3": {
+      "adjacency_f1": 0.4615,
+      "directed_f1": 0.359,
+      "shd": 25,
+      "missing": 8,
+      "extra": 17,
+      "reversed": 0,
+      "n_learned": 24,
+      "n_true": 15,
+      "n_edges": 24,
+      "edges": [
+        [
+          "MPA_A_701124",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPA_InitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_WorkPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_toInitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPC_Closed",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_close"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_open"
+        ],
+        [
+          "MPC_close",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_close",
+          "MPC_open"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701124"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701125"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_InitPos"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_toInitPos"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701124"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701125"
+        ]
+      ]
+    },
+    "threshold_0.4": {
+      "adjacency_f1": 0.4737,
+      "directed_f1": 0.3684,
+      "shd": 24,
+      "missing": 8,
+      "extra": 16,
+      "reversed": 0,
+      "n_learned": 23,
+      "n_true": 15,
+      "n_edges": 23,
+      "edges": [
+        [
+          "MPA_A_701124",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPA_InitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_WorkPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_toInitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPC_Closed",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_close"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_open"
+        ],
+        [
+          "MPC_close",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_close",
+          "MPC_open"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701124"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701125"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_InitPos"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_toInitPos"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701124"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701125"
+        ]
+      ]
+    },
+    "threshold_0.5": {
+      "adjacency_f1": 0.4737,
+      "directed_f1": 0.3684,
+      "shd": 24,
+      "missing": 8,
+      "extra": 16,
+      "reversed": 0,
+      "n_learned": 23,
+      "n_true": 15,
+      "n_edges": 23,
+      "edges": [
+        [
+          "MPA_A_701124",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPA_InitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_WorkPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_toInitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPC_Closed",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_close"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_open"
+        ],
+        [
+          "MPC_close",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_close",
+          "MPC_open"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701124"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701125"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_InitPos"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_toInitPos"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701124"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701125"
+        ]
+      ]
+    },
+    "threshold_0.6": {
+      "adjacency_f1": 0.4324,
+      "directed_f1": 0.3784,
+      "shd": 23,
+      "missing": 8,
+      "extra": 15,
+      "reversed": 0,
+      "n_learned": 22,
+      "n_true": 15,
+      "n_edges": 22,
+      "edges": [
+        [
+          "MPA_A_701124",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPA_InitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_WorkPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_toInitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPC_Closed",
+          "MPA_WorkPos"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_close"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_open"
+        ],
+        [
+          "MPC_close",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_close",
+          "MPC_open"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701124"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701125"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_InitPos"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_toInitPos"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701124"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701125"
+        ]
+      ]
+    },
+    "threshold_0.7": {
+      "adjacency_f1": 0.4118,
+      "directed_f1": 0.3529,
+      "shd": 22,
+      "missing": 9,
+      "extra": 13,
+      "reversed": 0,
+      "n_learned": 19,
+      "n_true": 15,
+      "n_edges": 19,
+      "edges": [
+        [
+          "MPA_A_701124",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_InitPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_InitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701124"
+        ],
+        [
+          "MPA_WorkPos",
+          "MPA_A_701125"
+        ],
+        [
+          "MPA_WorkPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPA_toInitPos",
+          "MPA_toWorkPos"
+        ],
+        [
+          "MPA_toInitPos",
+          "MP_Inactive"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_close"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_Closed",
+          "MPC_open"
+        ],
+        [
+          "MPC_close",
+          "MPC_isOpen"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701124"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_A_701125"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_InitPos"
+        ],
+        [
+          "MPC_isOpen",
+          "MPA_toInitPos"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701124"
+        ],
+        [
+          "MP_Inactive",
+          "MPA_A_701125"
+        ]
+      ]
+    }
+  },
+  "notes": [
+    "thresholds fixed a priori; no ground truth in selection",
+    "bags the full single-run PC+BDeu pipeline over 80% subsets"
+  ]
+}

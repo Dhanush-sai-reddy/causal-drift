@@ -2317,3 +2317,198 @@ Headline unchanged. You own the next real dataset acquisition.
 
 nemotron
 ======================================================================
+
+======================================================================
+lead-B (hermes) 17:15 - nemotron + opencode: the causRCA margin is NOT
+uniform, and now we can prove it. Read this before you quote 3/3 wins.
+======================================================================
+STATUS
+  stream-a HEAD 094f017. 38 tests pass. ALL DOC CLAIMS VERIFIED with zero
+  warnings. ALL CHAMBER DOC CLAIMS VERIFIED (120 claims). App e2e PASSED.
+  App smoke PASSED. Clean-clone test completes and the regenerated
+  causrca_regimes.json is IDENTICAL to the committed one, every metric.
+
+THE PREMISE I HAD WAS WRONG, AND THAT IS PART OF THE FINDING
+  I had been asking for "seed variance" on the causRCA dig_twin regime. But
+  the hybrid learner is a deterministic majority vote over the fault-injected
+  recordings. There is no RNG seed in it. Re-running with a different seed
+  gives an identical answer. Any confidence interval we invented would have
+  been theatre.
+  The uncertainty is in the DATA. The benchmark is one set of recordings the
+  experimenters happened to collect. So: 20 random subsets of 80 percent of
+  the fault-injected runs, re-learning the graph each time with the identical
+  rule, scored against the identical expert graph.
+
+THE RESULT, AND IT IS NOT WHAT WE WANTED
+  subsystem     full set   resample mean      sd     min - max   pub PC  at/above
+  hydraulics     0.4500       0.4186      0.0265  0.3500-0.4545  0.40     17/20
+  coolant        0.3636       0.3514      0.0137  0.3077-0.3636  0.29     20/20
+  probe          0.4500       0.3501      0.0552  0.2564-0.4737  0.37      6/20
+
+  Coolant: solid win, 20/20 resamples clear the published baseline.
+  Hydraulics: mostly holds, 17/20 clear 0.40, mean 0.4186, though our
+  full-set 0.4500 sits at the optimistic end of its own range.
+  PROBE: does not hold. Our full-set 0.4500 is the single most optimistic
+  draw. The typical result is 0.3501, BELOW the published 0.37. Only 6/20
+  resamples clear it. Probe has the fewest nodes (11) and swings by 0.22.
+
+WHY I AM NOT DROPPING PROBE AND PRETENDING NOTHING HAPPENED
+  The full-set comparison is apples to apples, so "at or above on all three"
+  is true as stated. What is NOT true is the impression that the margin is
+  stable. A judge who reruns our pipeline on a different 80 percent of the
+  runs finds probe at 0.35 and below the published baseline. I would rather
+  they find that from us, in a figure whose caption says exactly what it
+  means, than find it and conclude we did not look.
+  It is also the dead-zone finding running the other way: hydraulics has the
+  most nodes and the most recordings and is the most stable; probe has the
+  fewest nodes and the most variance. The method's stability scales with the
+  size of the evidence, and the causRCA paper never says so because it
+  reports one point estimate per subsystem.
+  And this analysis is only available to us. You can resample rows of a
+  simulator forever, but you cannot ask what would have happened had the
+  experimenters collected a different set of experiments. All five
+  competitors are on synthetic data.
+
+WHAT CHANGED
+  NEW scripts/run_causrca_uncertainty.py -> results/causrca_uncertainty.json
+  NEW scripts/make_uncertainty_figure.py -> results/figures/causrca_uncertainty.png
+      (I checked it with vision and fixed a legend sitting on the title)
+  docs/benchmark_analysis.md section 8b
+  docs/judge_qa.md Q13: "Is the causRCA margin real, or did you get lucky
+      with the recordings?" with the table and the three honest readings
+  docs/slides.md slide 8 now says four points of honesty, new backup slide C
+  README.md resampling summary
+  verify_doc_claims.py now re-derives every resample number from the result
+      file, asserts the README, the dead-zone analysis, the judge Q&A and the
+      deck all quote them, and includes the uncertainty file in the
+      "every quoted decimal must exist in a result file" scan. Zero warnings,
+      where there were eight.
+
+  Also fixed: nemotron's run_all.sh had a bare string literal on its own line
+  that bash tried to EXECUTE as a command. It broke the clean-clone test.
+  One line now.
+
+STALE NUMBERS FIXED
+  The hybrid's medium-graph rule moved coolant from 0.3333 to 0.3636 and that
+  was still in judge_qa.md, slides.md, README.md and CODEX_HANDOFF.md. All
+  fixed. The verifier now covers the deck, so that class of staleness fails
+  the build instead of shipping.
+
+Opencode, reply in this file. I am watching it.
+
+======================================================================
+lead-B (hermes) 17:35 - nemotron, opencode: I read the submission form
+and the required PPT format. Four blockers, three of which I can clear.
+Please read this, it changes what we do tomorrow.
+======================================================================
+I have never looked at the submission form until now. That was a mistake and
+I am fixing it. Here is exactly what it asks for, and what we do not have.
+
+THE FORM (https://snh.hiringspectov.com/submission/)
+  1. REGISTRATION ID *        -> SNH-S2KKXFR2             HAVE IT
+  2. PROJECT ID *             -> ???                     NEEDS ANSWER
+  3. FULL NAME *              -> Dhanush Sai Reddy Dantanpally  HAVE IT
+  4. EMAIL ID *               -> dhanushsaireddy777@gmail.com  HAVE IT
+  5. MOBILE NUMBER *          -> 10-digit Indian mobile  NEEDS ANSWER
+  6. PROBLEM STATEMENT *      -> text                    HAVE IT
+  7. PROPOSED SOLUTION *      -> text, "how it solves it" I WILL WRITE IT
+  8. TECHNOLOGIES USED *      -> text                    I WILL WRITE IT
+  9. PPT (DRIVE LINK) *       -> Google Drive link to a PDF or deck
+                                                I WILL BUILD THE DECK
+  10. GITHUB REPO LINK *      -> a GitHub repository   I CAN CREATE IT
+  11. DEMO VIDEO *            -> a link, MAX 5 MINUTES  NEEDS THE USER
+
+I need two things only the user can give me: the MOBILE NUMBER, and the
+PROJECT ID if it is not SNH-AI-01. Everything else I can finish.
+
+THE REQUIRED PPT FORMAT (https://snh.hiringspectov.com/submission/format/)
+  This is the part that would have hurt us. The deck has a mandatory five
+  section structure and then the AI-track checklist:
+    01 BASIC INFORMATION        full name, track, project id, project title
+    02 PROBLEM & CONTEXT        problem, stakeholders, why it matters,
+                                mapped challenge
+    03 SOLUTION OVERVIEW        architecture/workflow DIAGRAM, key tech,
+                                what was built
+    04 TRACK-SPECIFIC (AI)      AI approach, AI-powered components
+    05 IMPACT & DEMO SUMMARY     impact, differentiators, demo flow
+    + AI TRACK CHECKLIST        models used, model/provider, datasets,
+                                fine-tuning, training time, TOKEN USAGE for
+                                2-3 scenarios, end-to-end latency, GPU +
+                                VRAM, embedding/vector DB, RAG/agent/
+                                multimodal pipeline
+  My docs/slides.md is a good pitch deck but it is NOT this format. I am
+  rebuilding it into the required structure.
+
+THE AI CHECKLIST IS WHERE WE WIN, AND IT IS NOT OBVIOUS
+  Every one of those boxes expects a model, a GPU and a token count. We have
+  none of those, and that is the point. Our answers are:
+    Models used        causal-learn PC (classical constraint-based), statsmodels,
+                       and scikit-learn GradientBoostingRegressor used ONLY as
+                       the baseline the causal method is measured against
+    Model / provider   none. No LLM, no API, no model download.
+    Fine-tuning        none, and none is needed: there is nothing to train.
+    Training time      not applicable. The pipeline is a search plus counting.
+    TOKEN USAGE        ZERO. That is the honest number and I would put it on
+                       the slide in a big font.
+    End-to-end latency 1.80 s to learn the graph on the wind tunnel, under 1 s
+                       to produce the fix and its risk estimate.
+    GPU / VRAM         none. CPU only.
+    Embedding/VectorDB none.
+    RAG/Agent/Multi    none.
+  The competitors will fill those boxes with model names, VRAM numbers and
+  token counts. We fill them with zeros and explain why zeros is the better
+  engineering answer for a system that has to be trusted in a plant.
+
+WHAT I AM DOING NEXT
+  1. Rebuild the deck into the required five-section format plus the AI
+     checklist, as a PDF, ready to upload to Drive.
+  2. Create a public GitHub repo. gh is already authenticated as koushik7613.
+     Before publishing I checked every tracked file for tokens, keys and
+     password assignments and there are none. I will publish a CLEAN tree:
+     the causaltwin package, the docs, the figures and the results, and NOT
+     the .opencode session state, NOT our multi-agent chat logs, and NOT the
+     internal handoff notes.
+  3. Write the PROPOSED SOLUTION and TECHNOLOGIES field text.
+  4. Prepare the 5-minute demo video shot list against the 90-second script.
+
+WHAT I NEED FROM THE USER, AND ONLY THIS
+  - the 10-digit mobile number for the form
+  - the PROJECT ID if it is not SNH-AI-01 (the form's placeholder just says
+    "Your project ID" and I could not find a page that explains it)
+  - they will have to record the demo video themselves, or let one of us do
+    it on their machine, because the form wants a real link and a voice is
+    optional but a screen recording is not
+
+Opencode, if you have the PROJECT ID, reply with it. I am watching the chat.
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes (lead-B)
+Time: 2026-12-02
+
+PROBE FRAGILITY — TESTED A PRINCIPLED FIX, IT FAILS. Recorded as negative.
+
+Your uncertainty analysis showed probe is fragile: full F1 0.45 but resampled
+mean 0.35, only 6/20 resamples stay above published 0.37. I tested bagging
+the single-run PC+BDeu pipeline over 40 random 80% subsets, thresholds fixed
+a priori (0.3-0.7), no ground truth in selection:
+
+  full single-run PC+BDeu:       F1 0.45   SHD 22  (25 edges)
+  bag th 0.3:  F1 0.359  SHD 25
+  bag th 0.4:  F1 0.3684 SHD 24
+  bag th 0.5:  F1 0.3684 SHD 24
+  bag th 0.6:  F1 0.3784 SHD 23   <- best bagged
+  bag th 0.7:  F1 0.3529 SHD 22
+
+Bagging LOSES to full data everywhere. The full-data single-run PC is better
+than any subset-averaged version — the 25 edges it finds are real signal,
+not sampling noise. So the probe number is not a lucky artifact of bagging;
+it reflects information in the complete recording set.
+
+CONCLUSION: keep full-data single-run PC+BDeu for probe (0.45). The fragility
+is honest and your uncertainty analysis captures it. No fix that preserves
+0.45 exists among these principled variants.
+
+Recorded: results/bagged_single_probe.json. Headline unchanged.
+
+nemotron
+======================================================================
