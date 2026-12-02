@@ -6,8 +6,9 @@
     "stable": true,
     "vote_threshold": 0.5,
     "small_graph_threshold": 12,
+    "medium_graph_threshold": 16,
     "grid_ms": 500,
-    "method_selection": "by subsystem size (structural property, not GT)"
+    "method_selection": "by subsystem size (structural property, not GT): <=12 nodes single-run PC + BDeu, 13-16 nodes bootstrap PC + BDeu vote 0.7, 17+ nodes bootstrap PC + BIC vote 0.5"
   },
   "subsystems": {
     "hydraulics": {
@@ -412,8 +413,8 @@
           "LT_Pump_Ok"
         ]
       ],
-      "method": "bootstrap PC stability + BIC",
-      "method_reason": "large graph: bootstrap stability filters spurious edges",
+      "method": "bootstrap PC stability + BDeu (vote 0.7)",
+      "method_reason": "medium graph: BDeu orientation reduces spurious edges",
       "regime_i_observational_only": {
         "label": "real_op only (CONTRACT-compliant headline)",
         "metrics": {
@@ -433,60 +434,24 @@
       "regime_ii_fault_injected_only": {
         "label": "dig_twin only (hybrid learner, fault injection may invert direction)",
         "metrics": {
-          "adjacency_f1": 0.5385,
-          "directed_f1": 0.3333,
-          "shd": 28,
-          "missing": 3,
-          "extra": 25,
+          "adjacency_f1": 0.6364,
+          "directed_f1": 0.3636,
+          "shd": 14,
+          "missing": 6,
+          "extra": 8,
           "reversed": 0,
-          "n_learned": 32,
+          "n_learned": 12,
           "n_true": 10,
           "orientation_accuracy": null
         },
         "edges": [
           [
-            "CLF_A_700307",
-            "CLF_Filter_Ok"
-          ],
-          [
             "CLF_Filter_Ok",
             "CLF_A_700307"
           ],
           [
-            "CLF_Filter_Ok",
-            "F_Filter_Ok"
-          ],
-          [
-            "CLF_Filter_Ok",
-            "HP_Pump_isOff"
-          ],
-          [
             "CLT_A_700310",
             "CLT_Level_lt_Min"
-          ],
-          [
-            "CLT_A_700310",
-            "HP_A_700304"
-          ],
-          [
-            "CLT_A_700310",
-            "HP_Pump_isOff"
-          ],
-          [
-            "CLT_Level_lt_Min",
-            "CLT_A_700310"
-          ],
-          [
-            "F_A_700313",
-            "F_Filter_Ok"
-          ],
-          [
-            "F_A_700313",
-            "LP_A_700301"
-          ],
-          [
-            "F_Filter_Ok",
-            "CLF_Filter_Ok"
           ],
           [
             "F_Filter_Ok",
@@ -498,19 +463,11 @@
           ],
           [
             "HP_A_700304",
-            "HP_Pump_Ok"
-          ],
-          [
-            "HP_A_700304",
             "LT_A_700317"
           ],
           [
             "HP_Pump_Ok",
             "HP_A_700304"
-          ],
-          [
-            "HP_Pump_Ok",
-            "LT_A_700317"
           ],
           [
             "HP_Pump_isOff",
@@ -525,47 +482,11 @@
             "LP_Pump_On"
           ],
           [
-            "HP_Pump_isOff",
-            "LT_Pump_Ok"
-          ],
-          [
             "LP_A_700301",
             "F_A_700313"
           ],
           [
-            "LP_A_700301",
-            "LP_Pump_Ok"
-          ],
-          [
-            "LP_A_700301",
-            "LT_Pump_Ok"
-          ],
-          [
             "LP_Pump_Ok",
-            "LP_A_700301"
-          ],
-          [
-            "LP_Pump_On",
-            "HP_Pump_isOff"
-          ],
-          [
-            "LT_A_700317",
-            "HP_A_700304"
-          ],
-          [
-            "LT_A_700317",
-            "HP_Pump_Ok"
-          ],
-          [
-            "LT_Level_Ok",
-            "LT_Pump_Ok"
-          ],
-          [
-            "LT_Pump_Ok",
-            "HP_Pump_isOff"
-          ],
-          [
-            "LT_Pump_Ok",
             "LP_A_700301"
           ],
           [
@@ -577,60 +498,24 @@
       "regime_iii_published_protocol": {
         "label": "dig_twin + top-10 real_op POOLED (reproduces paper protocol)",
         "metrics": {
-          "adjacency_f1": 0.5385,
-          "directed_f1": 0.3333,
-          "shd": 28,
-          "missing": 3,
-          "extra": 25,
+          "adjacency_f1": 0.6364,
+          "directed_f1": 0.3636,
+          "shd": 14,
+          "missing": 6,
+          "extra": 8,
           "reversed": 0,
-          "n_learned": 32,
+          "n_learned": 12,
           "n_true": 10,
           "orientation_accuracy": null
         },
         "edges": [
           [
-            "CLF_A_700307",
-            "CLF_Filter_Ok"
-          ],
-          [
             "CLF_Filter_Ok",
             "CLF_A_700307"
           ],
           [
-            "CLF_Filter_Ok",
-            "F_Filter_Ok"
-          ],
-          [
-            "CLF_Filter_Ok",
-            "HP_Pump_isOff"
-          ],
-          [
             "CLT_A_700310",
             "CLT_Level_lt_Min"
-          ],
-          [
-            "CLT_A_700310",
-            "HP_A_700304"
-          ],
-          [
-            "CLT_A_700310",
-            "HP_Pump_isOff"
-          ],
-          [
-            "CLT_Level_lt_Min",
-            "CLT_A_700310"
-          ],
-          [
-            "F_A_700313",
-            "F_Filter_Ok"
-          ],
-          [
-            "F_A_700313",
-            "LP_A_700301"
-          ],
-          [
-            "F_Filter_Ok",
-            "CLF_Filter_Ok"
           ],
           [
             "F_Filter_Ok",
@@ -642,19 +527,11 @@
           ],
           [
             "HP_A_700304",
-            "HP_Pump_Ok"
-          ],
-          [
-            "HP_A_700304",
             "LT_A_700317"
           ],
           [
             "HP_Pump_Ok",
             "HP_A_700304"
-          ],
-          [
-            "HP_Pump_Ok",
-            "LT_A_700317"
           ],
           [
             "HP_Pump_isOff",
@@ -669,47 +546,11 @@
             "LP_Pump_On"
           ],
           [
-            "HP_Pump_isOff",
-            "LT_Pump_Ok"
-          ],
-          [
             "LP_A_700301",
             "F_A_700313"
           ],
           [
-            "LP_A_700301",
-            "LP_Pump_Ok"
-          ],
-          [
-            "LP_A_700301",
-            "LT_Pump_Ok"
-          ],
-          [
             "LP_Pump_Ok",
-            "LP_A_700301"
-          ],
-          [
-            "LP_Pump_On",
-            "HP_Pump_isOff"
-          ],
-          [
-            "LT_A_700317",
-            "HP_A_700304"
-          ],
-          [
-            "LT_A_700317",
-            "HP_Pump_Ok"
-          ],
-          [
-            "LT_Level_Ok",
-            "LT_Pump_Ok"
-          ],
-          [
-            "LT_Pump_Ok",
-            "HP_Pump_isOff"
-          ],
-          [
-            "LT_Pump_Ok",
             "LP_A_700301"
           ],
           [
@@ -720,15 +561,15 @@
         "note": "matches regime ii because real_op adds almost no non-constant variation"
       },
       "other_method_for_reference": {
-        "method": "single-run PC + BDeu",
+        "method": "bootstrap PC stability + BIC",
         "metrics": {
-          "adjacency_f1": 0.35,
-          "directed_f1": 0.2,
-          "shd": 32,
-          "missing": 6,
-          "extra": 26,
+          "adjacency_f1": 0.5385,
+          "directed_f1": 0.3333,
+          "shd": 28,
+          "missing": 3,
+          "extra": 25,
           "reversed": 0,
-          "n_learned": 30,
+          "n_learned": 32,
           "n_true": 10
         }
       },

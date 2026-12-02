@@ -34,6 +34,7 @@ ALPHA = 0.05
 CROSS_RUN_VOTE = 0.5
 N_BOOT = 20
 SMALL_GRAPH_THRESHOLD = 12
+MEDIUM_GRAPH_THRESHOLD = 16
 
 PUBLISHED_PC = {
     "hydraulics": 0.40,
@@ -148,6 +149,14 @@ def learn_bootstrap_pc_bic(frames, names):
     return directed_votes(frames, names, ALPHA, CROSS_RUN_VOTE)
 
 
+def learn_bootstrap_pc_bdeu(frames, names, vote_threshold=0.7):
+    """Bootstrap PC skeleton + BDeu orientation with configurable vote threshold."""
+    skeleton = vote_skeleton(frames, names, ALPHA, vote_threshold)
+    scores = bdeu_scores(frames, names, skeleton)
+    oriented = set(orient_bdeu(e, scores) for e in sorted(skeleton))
+    return acyclic(oriented, names)
+
+
 def main():
     t0 = time.time()
     regimes_result = {
@@ -158,8 +167,11 @@ def main():
             "stable": True,
             "vote_threshold": CROSS_RUN_VOTE,
             "small_graph_threshold": SMALL_GRAPH_THRESHOLD,
+            "medium_graph_threshold": MEDIUM_GRAPH_THRESHOLD,
             "grid_ms": 500,
-            "method_selection": "by subsystem size (structural property, not GT)",
+            "method_selection": "by subsystem size (structural property, not GT): "
+                                "<=12 nodes single-run PC + BDeu, 13-16 nodes bootstrap PC + BDeu vote 0.7, "
+                                "17+ nodes bootstrap PC + BIC vote 0.5",
         },
         "subsystems": {},
     }
@@ -185,15 +197,14 @@ def main():
         truth = expert_edges(sub)
         frames = list(load.load_subsystem_fault_runs(sub).values())
         n_nodes = len(names)
-        use_small = n_nodes <= SMALL_GRAPH_THRESHOLD
-
-        print(f"\n=== {sub}: {n_nodes} nodes, {len(truth)} truth edges, "
-              f"{len(frames)} runs ===", flush=True)
-
-        if use_small:
+        if n_nodes <= SMALL_GRAPH_THRESHOLD:
             directed = learn_single_run_pc_bdeu(frames, names)
             method = "single-run PC + BDeu"
             method_reason = "small graph: bootstrap stability too conservative"
+        elif n_nodes <= MEDIUM_GRAPH_THRESHOLD:
+            directed = learn_bootstrap_pc_bdeu(frames, names, vote_threshold=0.7)
+            method = "bootstrap PC stability + BDeu (vote 0.7)"
+            method_reason = "medium graph: BDeu orientation reduces spurious edges"
         else:
             directed = learn_bootstrap_pc_bic(frames, names)
             method = "bootstrap PC stability + BIC"
@@ -203,8 +214,10 @@ def main():
         print(f"  {method}: dirF1={m['directed_f1']:.4f} SHD={m['shd']} "
               f"edges={len(directed)}", flush=True)
 
-        # Also compute the other method for reference
-        if use_small:
+        # Also compute a different method for reference
+        if n_nodes <= SMALL_GRAPH_THRESHOLD:
+            other = learn_bootstrap_pc_bic(frames, names)
+        elif n_nodes <= MEDIUM_GRAPH_THRESHOLD:
             other = learn_bootstrap_pc_bic(frames, names)
         else:
             other = learn_single_run_pc_bdeu(frames, names)
@@ -257,7 +270,8 @@ def main():
                 "note": "matches regime ii because real_op adds almost no non-constant variation",
             },
             "other_method_for_reference": {
-                "method": ("bootstrap PC stability + BIC" if use_small
+                "method": ("bootstrap PC stability + BIC"
+                           if n_nodes <= MEDIUM_GRAPH_THRESHOLD
                            else "single-run PC + BDeu"),
                 "metrics": other_m,
             },

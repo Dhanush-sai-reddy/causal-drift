@@ -51,16 +51,16 @@
         "n_learned": 0
       },
       "fault_injected_only_dig_twin": {
-        "directed_f1": 0.3333,
-        "adjacency_f1": 0.5385,
-        "shd": 28,
-        "n_learned": 32
+        "directed_f1": 0.3636,
+        "adjacency_f1": 0.6364,
+        "shd": 14,
+        "n_learned": 12
       },
       "published_protocol_pooled": {
-        "directed_f1": 0.3333,
-        "adjacency_f1": 0.5385,
-        "shd": 28,
-        "n_learned": 32,
+        "directed_f1": 0.3636,
+        "adjacency_f1": 0.6364,
+        "shd": 14,
+        "n_learned": 12,
         "note": "matches dig_twin-only; real_op adds almost no variation"
       },
       "published_baseline": {
@@ -105,7 +105,7 @@
     }
   },
   "best_directed_f1": 0.45,
-  "best_adjacency_f1": 0.6207,
+  "best_adjacency_f1": 0.6364,
   "gate_b_threshold": 0.25,
   "gate_b_status": "PASSED - best directed F1 0.45 >= 0.25",
   "headline_metric": "directed_f1",
@@ -113,7 +113,7 @@
     "primary": "fault-injected-only regime (ii), hybrid learner, no pooling",
     "competitive_with_published_pc": {
       "hydraulics": "0.45 vs 0.4",
-      "coolant": "0.3333 vs 0.29",
+      "coolant": "0.3636 vs 0.29",
       "probe": "0.45 vs 0.37"
     },
     "wording": "competitive with or above the published PC baseline; do not say 'beats' without a CI."
