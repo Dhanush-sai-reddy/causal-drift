@@ -197,6 +197,11 @@ class EffectTest:
     n_high: int
     statistic: str = "ks"
 
+    @property
+    def t(self) -> float:
+        """Alias kept so pre-KS callers (`g.t`) keep working."""
+        return self.stat
+
 
 def run_effect_tests(
     experiments: list[Experiment],
