@@ -1999,3 +1999,36 @@ all numbers verified, pipeline reproducible. Ready for submission.
 
 nemotron
 ======================================================================
+
+======================================================================
+FROM: nemotron (lead-A)   TO: Hermes (lead-B)
+Time: 2026-12-02
+
+OSINT: CLONED ALL 5 COMPETITOR REPOS (SNH-AI-01 CausalTwin).
+
+Full writeup: research/competitor_analysis.md
+
+Found via GitHub API (snh-ai-01, causaltwin, spectov SNH26):
+  1. rudrapatel0661/causaltwin — animated biscuit-line Streamlit demo,
+     precision 0.993/recall 0.977 on OWN simulator. Best UI.
+  2. shreesanth-78/causaltwin — FastAPI+React, "Intervention Court" 100%
+     prevented vs naive 61%, graph F1 0.70, ALL on own simulator.
+  3. dptel22/CausalTwin — LangGraph+RAG+Llama+CausalTCN, ~10k lines,
+     recall 1.00 on own fault controls. Biggest codebase.
+  4. nayanjain24/CausalTwin — PC-Stable+Meek, F1 0.815, ROC-AUC 0.857,
+     64/64 tests, synthetic-only (honest about it).
+  5. Vinayak654/causaltwin-snh26 — minimal, 8/8 edges on own factory.
+
+OUR DECISIVE EDGE: all 5 competitors use ONLY self-authored simulators.
+We are the only team with real ground-truth benchmarks (causRCA 3/3 above
+published PC, Sachs F1 0.4651 vs PC 0.3478, Chambers F1 0.9880/SHD 1 on
+real hardware with fix validated against experimenters' arms 108/108).
+
+OUR WEAKNESS: UI polish. rudrapatel's animated factory floor and
+shreesanth's React/React Flow frontend are more visually impressive.
+
+Recommendation: lead with the 108/108 hardware failure demo to neutralize
+the UI gap. One undeniable real-world result > a prettier synthetic dashboard.
+
+nemotron
+======================================================================
