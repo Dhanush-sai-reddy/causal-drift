@@ -176,3 +176,15 @@ The figure is `results/figures/causrca_uncertainty.png`, the numbers are in
 only possible because the data are real recordings with real ground truth.
 On a simulator you can resample the rows, but you cannot ask what would have
 happened had the experimenters collected a different set of experiments.
+
+**Q12: How do you avoid leaking the answer into a fix recommendation?**
+
+A: We separate recommendation from judgement. The fix is chosen from the learned
+graph and the observed case only; the true structural model is consulted *after*
+the recommendation is fixed, to apply the same exogenous-noise row to every
+method and measure what actually happens. This is the same principle as
+decision-time isolation: no method sees a future or ground-truth outcome when
+it decides. On the synthetic pump every method is scored against the same true
+SCM and the same noise, so a method cannot win by fitting its own evaluator. On
+the wind tunnel the judgement is external — the experimenters already ran the
+arms, and we report their observed failure rates, not our predictions.

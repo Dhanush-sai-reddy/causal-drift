@@ -122,6 +122,19 @@ with tabs[0]:
         c4.metric("Orientation Acc.", m.get("orientation_acc", "null"))
         st.caption("SHD = missing + extra + reversed edges (1 each). "
                    "Published baselines are labelled 'from the paper, not verified by us'.")
+        # Edge confidence bands from the stored bootstrap frequencies — no new numbers.
+        if g.confidence:
+            hi = sum(1 for v in g.confidence.values() if v >= 0.9)
+            mid = sum(1 for v in g.confidence.values() if 0.5 <= v < 0.9)
+            low = sum(1 for v in g.confidence.values() if v < 0.5)
+            import pandas as _pd
+            band_df = _pd.DataFrame([
+                {"band": "high (>=0.9)", "n_edges": hi},
+                {"band": "medium (0.5-0.9)", "n_edges": mid},
+                {"band": "low (<0.5)", "n_edges": low},
+            ])
+            st.caption("Edge stability (bootstrap frequency, read from the result JSON):")
+            st.dataframe(band_df, use_container_width=True, hide_index=True)
     else:
         st.info("No graph results found.")
 
@@ -487,6 +500,24 @@ with tabs[5]:
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
         else:
             st.write("No edge changes across the archive - the learned graph is stable.")
+
+        # Step-by-step replay: a judge can scrub through the 28 recorded steps.
+        step = st.slider("Replay step", 1, drift["n_steps"], 1,
+                         help="Each step re-learns the graph from the experiments seen so far.")
+        chosen = drift["steps"][step - 1]
+        st.write(f"**Step {chosen['step']}:** `{chosen['experiment']}` - "
+                 f"{chosen['n_edges']} edges after this experiment.")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Edges added", len(chosen["edges_added"]))
+        c2.metric("Edges removed", len(chosen["edges_removed"]))
+        c3.metric("Sign flips", len(chosen["slope_sign_flips"]))
+        if chosen["edges_added"]:
+            st.write("Added:", ", ".join(f"{a}->{b}" for a, b in chosen["edges_added"]))
+        if chosen["edges_removed"]:
+            st.write("Removed:", ", ".join(f"{a}->{b}" for a, b in chosen["edges_removed"]))
+        if chosen["slope_sign_flips"]:
+            st.write("Sign flips:", ", ".join(chosen["slope_sign_flips"]))
+
         st.caption(f"Edge stability is bootstrapped ({drift['n_boot']} resamples per step, "
                    f"seed {drift['seed']}). Full per-step edge lists and stability "
                    "values are in results/regime_drift.json.")

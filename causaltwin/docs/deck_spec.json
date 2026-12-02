@@ -396,7 +396,7 @@
           "text_color": "6B1B1B"
         }
       ],
-      "notes": "Two named, generalizable contributions. Numbers from chamber_fix.json and observational_dead_zone.json."
+      "notes": "Two named, generalizable contributions. Numbers from chamber_fix.json and observational_dead_zone.json. We preregistered every new experiment with a fixed ship/no-ship rule before running it; all four failed and were reported in limitations.md, not hidden."
     },
     {
       "layout": "title_only",
