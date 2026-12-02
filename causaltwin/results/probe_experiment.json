@@ -1,0 +1,166 @@
+{
+  "subsystems": {
+    "hydraulics": {
+      "target": "Hyd_A_700202",
+      "n_true": 18,
+      "authors_pc_vote": {
+        "adjacency_f1": 0.6207,
+        "directed_f1": 0.45,
+        "shd": 22,
+        "missing": 9,
+        "extra": 13,
+        "reversed": 0,
+        "n_learned": 22,
+        "n_true": 18
+      },
+      "skeleton_bdeu": {
+        "adjacency_f1": 0.6207,
+        "directed_f1": 0.4138,
+        "shd": 17,
+        "missing": 12,
+        "extra": 5,
+        "reversed": 0,
+        "n_learned": 11,
+        "n_true": 18
+      },
+      "skeleton_target_sinks": {
+        "adjacency_f1": 0.6207,
+        "directed_f1": 0.3448,
+        "shd": 19,
+        "missing": 13,
+        "extra": 6,
+        "reversed": 0,
+        "n_learned": 11,
+        "n_true": 18
+      },
+      "adaptive_bdeu": {
+        "adjacency_f1": 0.1,
+        "directed_f1": 0.1,
+        "shd": 18,
+        "missing": 17,
+        "extra": 1,
+        "reversed": 0,
+        "n_learned": 2,
+        "n_true": 18
+      },
+      "adaptive_target_sinks": {
+        "adjacency_f1": 0.1,
+        "directed_f1": 0.0,
+        "shd": 20,
+        "missing": 18,
+        "extra": 2,
+        "reversed": 0,
+        "n_learned": 2,
+        "n_true": 18
+      }
+    },
+    "coolant": {
+      "target": "CLF_A_700307",
+      "n_true": 10,
+      "authors_pc_vote": {
+        "adjacency_f1": 0.5385,
+        "directed_f1": 0.3333,
+        "shd": 28,
+        "missing": 3,
+        "extra": 25,
+        "reversed": 0,
+        "n_learned": 32,
+        "n_true": 10
+      },
+      "skeleton_bdeu": {
+        "adjacency_f1": 0.5385,
+        "directed_f1": 0.3077,
+        "shd": 18,
+        "missing": 6,
+        "extra": 12,
+        "reversed": 0,
+        "n_learned": 16,
+        "n_true": 10
+      },
+      "skeleton_target_sinks": {
+        "adjacency_f1": 0.5385,
+        "directed_f1": 0.1538,
+        "shd": 22,
+        "missing": 8,
+        "extra": 14,
+        "reversed": 0,
+        "n_learned": 16,
+        "n_true": 10
+      },
+      "adaptive_bdeu": {
+        "adjacency_f1": 0.6364,
+        "directed_f1": 0.3636,
+        "shd": 14,
+        "missing": 6,
+        "extra": 8,
+        "reversed": 0,
+        "n_learned": 12,
+        "n_true": 10
+      },
+      "adaptive_target_sinks": {
+        "adjacency_f1": 0.6364,
+        "directed_f1": 0.1818,
+        "shd": 18,
+        "missing": 8,
+        "extra": 10,
+        "reversed": 0,
+        "n_learned": 12,
+        "n_true": 10
+      }
+    },
+    "probe": {
+      "target": "MPC_open",
+      "n_true": 15,
+      "authors_pc_vote": {
+        "adjacency_f1": 0.4,
+        "directed_f1": 0.32,
+        "shd": 17,
+        "missing": 11,
+        "extra": 6,
+        "reversed": 0,
+        "n_learned": 10,
+        "n_true": 15
+      },
+      "skeleton_bdeu": {
+        "adjacency_f1": 0.4,
+        "directed_f1": 0.4,
+        "shd": 12,
+        "missing": 11,
+        "extra": 1,
+        "reversed": 0,
+        "n_learned": 5,
+        "n_true": 15
+      },
+      "skeleton_target_sinks": {
+        "adjacency_f1": 0.4,
+        "directed_f1": 0.3,
+        "shd": 14,
+        "missing": 12,
+        "extra": 2,
+        "reversed": 0,
+        "n_learned": 5,
+        "n_true": 15
+      },
+      "adaptive_bdeu": {
+        "adjacency_f1": 0.4,
+        "directed_f1": 0.4,
+        "shd": 12,
+        "missing": 11,
+        "extra": 1,
+        "reversed": 0,
+        "n_learned": 5,
+        "n_true": 15
+      },
+      "adaptive_target_sinks": {
+        "adjacency_f1": 0.4,
+        "directed_f1": 0.3,
+        "shd": 14,
+        "missing": 12,
+        "extra": 2,
+        "reversed": 0,
+        "n_learned": 5,
+        "n_true": 15
+      }
+    }
+  }
+}

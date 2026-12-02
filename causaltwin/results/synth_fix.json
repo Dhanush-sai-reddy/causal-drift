@@ -4,59 +4,54 @@
   "method": "each recommendation is applied as do() on the TRUE SCM using the same exogenous noise row as the original failure",
   "summary": {
     "causal": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 1.0,
       "ci_low": 1.0,
       "ci_high": 1.0,
       "mean_cost": 3.301470653802994,
       "cost_ci_low": 3.290248979503165,
-      "cost_ci_high": 3.312771957139251,
-      "n_cases": 641,
-      "method": "causal"
+      "cost_ci_high": 3.312771957139251
     },
     "correlation": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.9953198127925117,
       "ci_low": 0.9890795631825273,
       "ci_high": 1.0,
       "mean_cost": 2.292287194461565,
       "cost_ci_low": 2.2782894559881104,
-      "cost_ci_high": 2.3055508658537986,
-      "n_cases": 641,
-      "method": "correlation"
+      "cost_ci_high": 2.3055508658537986
     },
     "ml_recourse": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.056162246489859596,
       "ci_low": 0.0390015600624025,
       "ci_high": 0.0748829953198128,
       "mean_cost": 0.03000490974847092,
       "cost_ci_low": 0.02965259080459935,
-      "cost_ci_high": 0.03035290035584793,
-      "n_cases": 641,
-      "method": "ml_recourse"
+      "cost_ci_high": 0.03035290035584793
     },
     "do_nothing": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.0,
       "mean_cost": 0.0,
       "cost_ci_low": 0.0,
-      "cost_ci_high": 0.0,
-      "n_cases": 641,
-      "method": "do_nothing"
+      "cost_ci_high": 0.0
     },
     "random_lever": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.1669266770670827,
       "ci_low": 0.1372854914196568,
       "ci_high": 0.1981279251170047,
       "mean_cost": 0.11978159126365055,
       "cost_ci_low": 0.11229290171606865,
-      "cost_ci_high": 0.12711583463338533,
-      "n_cases": 641,
-      "method": "random_lever"
+      "cost_ci_high": 0.12711583463338533
     }
   },
   "lever_usage": {
@@ -232,7 +227,7 @@
   },
   "correlations_with_failure": {
     "speed": 0.2815,
-    "fan_rpm": 0.2648,
-    "valve": 0.2615
+    "valve": 0.2615,
+    "fan_rpm": 0.2648
   }
 }

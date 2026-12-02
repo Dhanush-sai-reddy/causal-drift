@@ -16,6 +16,7 @@
   },
   "fix_summary": {
     "causal": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 1.0,
       "ci_low": 1.0,
@@ -25,6 +26,7 @@
       "cost_ci_high": 3.312771957139251
     },
     "correlation": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.9953198127925117,
       "ci_low": 0.9890795631825273,
@@ -34,6 +36,7 @@
       "cost_ci_high": 2.3055508658537986
     },
     "ml_recourse": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.056162246489859596,
       "ci_low": 0.0390015600624025,
@@ -43,6 +46,7 @@
       "cost_ci_high": 0.03035290035584793
     },
     "do_nothing": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.0,
       "ci_low": 0.0,
@@ -52,6 +56,7 @@
       "cost_ci_high": 0.0
     },
     "random_lever": {
+      "n_cases": 641,
       "n": 641,
       "success_rate": 0.1669266770670827,
       "ci_low": 0.1372854914196568,
@@ -73,5 +78,5 @@
       "valve": 641
     }
   },
-  "runtime_seconds": 1299.0
+  "runtime_seconds": 1294.2
 }
