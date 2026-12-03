@@ -15,8 +15,8 @@ prepared and ready to paste. The two fields that need the user are marked
 | 7 | PROPOSED SOLUTION * | see below |
 | 8 | TECHNOLOGIES USED * | see below |
 | 9 | PPT (DRIVE LINK) * | **NEEDS YOU to upload** `causaltwin/docs/CausalTwin_SNH-AI-01.pdf` to Google Drive and share it as "anyone with the link". The PDF is 1.1 MB, 12 slides, and follows the required five-section format plus the AI-track checklist. The editable source is `causaltwin/docs/CausalTwin_SNH-AI-01.pptx`. |
-| 10 | GITHUB / SOURCE CODE REPOSITORY LINK * | `https://github.com/Dhanush-sai-reddy/causaltwin-snh26` |
-| 11 | DEMO VIDEO * | **NEEDS YOU to record** - max 5 minutes. The shot list is `docs/demo_script.md` (90-second live demo) plus the 5-minute outline below. |
+| 10 | GITHUB / SOURCE CODE REPOSITORY LINK * | `https://github.com/Dhanush-sai-reddy/causal-drift` |
+| 11 | DEMO VIDEO * | **NEEDS YOU to upload** `causaltwin/docs/final_demo.mp4` (4:43, 1920x1080, under the 5-minute limit) to Google Drive, share as "anyone with the link", and paste that link. Shot list: `docs/demo_steps.json`. |
 
 ---
 
@@ -106,7 +106,7 @@ aim for 4 minutes 30 seconds:
 | 0:55-1:20 | the dead-zone figure | "Here is something the paper does not say. During normal production eight of seventeen variables are not recorded at all. A CI test on a constant variable has no signal - so the published baselines need fault data to score at all." |
 | 1:20-2:30 | **the Hardware tab** | "Real hardware. A wind tunnel, Nature Machine Intelligence, randomised interventions, the authors' ground truth. Directed F1 0.9880, one edge wrong, and I can show you the one edge." Flip the ground-truth checkbox. |
 | 2:30-3:30 | **the red banner + the fix table** | "The correlation baseline recommends turning the microphone trim down. The experimenters already ran that arm. One hundred and eight rows. It failed one hundred and eight times." Then: "We recommend backing the load down instead. Risk 0.1245 to 0.0498, cap 0.05." |
-| 3:30-4:00 | the uncertainty figure | "We resampled our own recordings. Coolant holds in twenty of twenty. Probe holds in six of twenty - our headline was the most optimistic draw, so we publish that too." |
+| 3:30-4:00 | the uncertainty figure | "We resampled our own recordings. Coolant holds in twenty of twenty. Probe holds in six of twenty, and some resamples beat our headline, so we publish the spread too." |
 | 4:00-4:30 | the reproducibility slide in the repo | "Every number in the deck is re-derived by two verifiers that fail the build on any mismatch. It reproduces from a clean clone in five minutes." |
 | 4:30-4:45 | back to the title | "No LLM. No API key. The graph is the product." |
 
@@ -128,7 +128,7 @@ scan confirmed there are no API tokens, keys or password assignments in any
 tracked file.
 
 The repository is live and public at
-`https://github.com/Dhanush-sai-reddy/causaltwin-snh26`. It was created from a clean
+`https://github.com/Dhanush-sai-reddy/causal-drift`. It was created from a clean
 tree containing the `causaltwin` package, the documentation, the figures, the
 results, the deck (both `.pptx` and `.pdf`), the form answers and the research
 dossier. It excludes the agent coordination logs, the session state and the
