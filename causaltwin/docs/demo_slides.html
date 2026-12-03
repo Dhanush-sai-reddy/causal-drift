@@ -105,7 +105,7 @@
     <div>
       <ul>
         <li>Coolant clears the published baseline in 20 of 20 draws.</li>
-        <li>Probe clears it in 6 of 20, so our headline number is the most optimistic draw.</li>
+        <li>Probe clears it in 6 of 20; resamples reach 0.4737, above the 0.4500 headline. We publish the spread.</li>
         <li>The held-out arm scoreboard fails its preregistered ship rule: causal MAE 0.1351 against 0.1281 for correlation and 0.1155 for ML recourse.</li>
         <li>It is reported as a limitation, not as a headline. The causal predictor is the only one with positive rank correlation to observed failure.</li>
       </ul>
@@ -116,6 +116,79 @@
     </figure>
   </div>
   <div class="foot"><span>CausalTwin</span><span>results/causrca_uncertainty.json, results/arm_holdout.json</span></div>
+</section>
+
+<section class="slide" id="innovation">
+  <p class="kicker">What is actually new</p>
+  <h1>Three contributions. Two generalizable protocols, one bounded rule.</h1>
+  <div class="cols">
+    <div>
+      <h2>1. Counterfactual Arm Verification</h2>
+      <ul>
+        <li>Each method proposes a fix from its own information.</li>
+        <li>Every proposal is scored by an evaluator it did not use to choose the action.</li>
+        <li>Then the recommendation is matched to a real randomised arm that somebody actually ran.</li>
+        <li>Result: the baseline's own model says risk 0.0; its real arm of 108 rows failed 108 out of 108.</li>
+      </ul>
+      <h2 style="margin-top:24px">2. Observational dead-zone detection</h2>
+      <ul>
+        <li>Separates unidentifiable from hard to learn.</li>
+        <li>8 of 17 hydraulics nodes never recorded; 7 of the 9 present never move; 16 of 18 edges structurally unidentifiable.</li>
+        <li>F1 0.0 is the correct answer, not a broken pipeline.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>3. Size-aware learner routing</h2>
+      <ul>
+        <li>Learner chosen from node count, a structural property fixed before any score is inspected.</li>
+        <li>12 or fewer: single-run PC + BDeu. 13 to 16: bootstrap PC + BDeu vote 0.7. 17 or more: bootstrap PC + BIC vote 0.5.</li>
+        <li>A more general regime detector was tried and did not reproduce the winning choices, so it was not shipped.</li>
+      </ul>
+      <p class="note" style="margin-top:30px">Not claimed: a new optimisation algorithm, tuning on ground truth, or a new PC variant.</p>
+    </div>
+  </div>
+  <div class="foot"><span>CausalTwin</span><span>docs/innovation.md</span></div>
+</section>
+
+<section class="slide" id="limits">
+  <p class="kicker">Limits and negative results, on the record</p>
+  <h1>Sixteen limitations are documented, including the negative results.</h1>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:44px;align-items:start">
+    <div>
+      <h2>Model</h2>
+      <ul style="font-size:25px">
+        <li>Hard interventions only; no soft or partial ones.</li>
+        <li>No hidden confounders assumed.</li>
+        <li>One-slope model: the hatch sign flip is asserted in a test.</li>
+        <li>500 ms grid; OPC-UA timestamp skew may reorder changes.</li>
+        <li>Continuous states binned to 3 quantile bins.</li>
+        <li>Cost model is an operator-defined assumption.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Benchmark honesty</h2>
+      <ul style="font-size:25px">
+        <li>Headline is fault-injected only, never pooled with normal operation.</li>
+        <li>Published baselines are the authors' own CSV.</li>
+        <li>Directed F1 matches their metric to the last decimal; adjacency F1 does not, max absolute difference 0.2052, so adjacency is never a headline.</li>
+        <li>Interventional validation on causRCA is a negative result: AUROC 0.0 under an honest split.</li>
+        <li>0.988 measures effect detection, not orientation: wind-tunnel ground truth is source-sink shaped, so direction is identified by construction.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Negative results kept</h2>
+      <ul style="font-size:25px">
+        <li>GES hurt: synthetic SHD 0 to 4, Sachs directed F1 0.4651 to 0.3448.</li>
+        <li>Sachs pools all 7466 rows, including intervention conditions.</li>
+        <li>Tübingen pairs downloaded but unused: 2 variables cannot be oriented.</li>
+        <li>Held-out arm ship rule failed: causal MAE 0.1351 vs correlation 0.1281, ML 0.1155.</li>
+        <li>Statement-format lever table fails: relative percent undefined on zero-valued levers.</li>
+        <li>Regime-aware twin does not improve prediction: 0.1351 vs 0.1354, CI straddles zero.</li>
+        <li>Mock-data fallback exists in the UI and shows a banner.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>CausalTwin</span><span>docs/limitations.md</span></div>
 </section>
 
 </body>

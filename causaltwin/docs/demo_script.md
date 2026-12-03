@@ -18,7 +18,7 @@ else actually performed.
 
 | Time | What you say / do | What the screen shows |
 |------|-------------------|-----------------------|
-| 0-8s | "A standard ML model says this pump has an 82% chance of failing. It cannot tell you why, and it cannot tell you what to do." | Scoreboard: P(failure) high. |
+| 0-8s | "A standard model fixes this 5.6 percent of the time, and it cannot tell you why." | Scoreboard: ML-recourse success 0.0562. |
 | 8-22s | "Here is the causal graph learned from data, with edge thickness as confidence. Two things to notice. **Temperature** correlates with failure but has **no causal path** to it. **fan_rpm** is operator-controllable and also does nothing. Both are decoys." | Graph tab: temp and fan_rpm in gray; speed, valve, vibration, pressure as causes. |
 | 22-34s | "The true causes are vibration and pressure, driven by speed and valve. Let me ask what happens if we lower speed." | What-if tab: drag the speed slider down; P(failure) drops. The fan_rpm slider does nothing. |
 | 34-50s | "The fix engine recommends lowering speed by 30% and valve by 30%. Cost 3.62. But the real test is whether it *works*: we apply each fix to the **true pump SCM with the same exogenous noise** as the original failure. Causal fix prevents failure in **100%** of cases. Correlation prevents it in 99.5% - it picks speed, which is a genuine cause, so it nearly works. ML recourse prevents it in **5.6%**, because it picks a decoy." | Fix tab, then Scoreboard: causal 1.000 [1.000, 1.000] against the baselines. |

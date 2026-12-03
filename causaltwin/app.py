@@ -83,7 +83,7 @@ def _graph_figure(g, overlay: bool = True, highlight: set = None) -> go.Figure:
 st.set_page_config(page_title="CausalTwin", layout="wide")
 
 st.title(APP_TITLE)
-st.caption("SNH-AI-01  |  ML says 'failure is 82% likely'. CausalTwin says WHY and WHAT TO DO.")
+st.caption("SNH-AI-01  |  Learn the causal graph, ask counterfactuals, verify the fix on real hardware.")
 
 dataset = st.sidebar.selectbox(
     "Dataset", ["Synthetic", "causRCA"], index=0,
