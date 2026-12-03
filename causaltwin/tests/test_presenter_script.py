@@ -96,7 +96,31 @@ def test_verifier_passes() -> None:
 
 
 def test_the_old_unsourced_claim_is_gone() -> None:
-    text = SCRIPT.read_text()
-    assert "82 percent" not in text, (
-        "the unsourced 82 percent claim is back in the presenter script"
+    """The unsourced 82 percent claim must not appear in ANY spoken surface."""
+    surfaces = [SCRIPT, ROOT / "docs" / "demo_steps.json",
+                ROOT / "docs" / "demo_slides.html"]
+    for path in surfaces:
+        if not path.exists():
+            continue
+        assert "82 percent" not in path.read_text(), (
+            f"the unsourced 82 percent claim is back in {path.name}"
+        )
+
+
+def test_demo_walkthrough_numbers_are_sourced() -> None:
+    """The screen-recording walkthrough is a second spoken script."""
+    steps = ROOT / "docs" / "demo_steps.json"
+    if not steps.exists():
+        pytest.skip("demo walkthrough not present")
+    import json as _json
+
+    data = _json.loads(steps.read_text())
+    assert data.get("steps"), "the demo walkthrough has no steps"
+    blob = " ".join(step.get("say", "") for step in data["steps"])
+    assert "0.0595" not in blob, (
+        "the demo walkthrough still compares the conditioned probability "
+        "0.0595 with an interventional value"
+    )
+    assert "0.2596" in blob, (
+        "the demo walkthrough should use the interventional baseline"
     )

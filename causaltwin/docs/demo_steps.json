@@ -1,0 +1,268 @@
+{
+ "app_url": "http://localhost:8501",
+ "slides_url": "http://127.0.0.1:8502/causaltwin/docs/demo_slides.html",
+ "title": "CausalTwin - causal root-cause analysis with provable fixes",
+ "steps": [
+  {
+   "id": "open",
+   "view": "app",
+   "say": "A machine breaks. Correlation tells you what changed, but not what to turn. A standard model fixes this 5.6 percent of the time, and it cannot tell you why. I will show you how CausalTwin finds the cause, picks a fix, and proves it on real hardware.",
+   "actions": [
+    {
+     "type": "scroll_to",
+     "text": "Causal Graph"
+    },
+    {
+     "type": "pause",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "view": "app",
+   "say": "CausalTwin learns the causal graph from data. Edge thickness is confidence, and green edges match the ground truth. Look at temperature: it moves with failure, but it has no causal path to it. Fan rpm is operator controllable and it also does nothing. Both are decoys. On the synthetic machine the graph is recovered exactly, structural Hamming distance zero.",
+   "actions": [
+    {
+     "type": "scroll_to",
+     "text": "SHD"
+    },
+    {
+     "type": "pause",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "id": "whatif_down",
+   "view": "app",
+   "say": "Now I ask a counterfactual question. Hold speed where it is and the failure probability is 0.2596. Lower the speed by ten percent and it is 0.0746. The model cuts speed from its parents and re-queries the simulator. That is an intervention, not a correlation scrolled across a dashboard.",
+   "actions": [
+    {
+     "type": "tab",
+     "name": "2 What-if"
+    },
+    {
+     "type": "slider",
+     "label": "Change (%)",
+     "value": -10
+    },
+    {
+     "type": "pause",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "id": "whatif_up",
+   "view": "app",
+   "say": "Push speed to plus thirty percent and predicted failure goes to 0.9623. The intervention propagates through the learned graph in one direction only.",
+   "actions": [
+    {
+     "type": "slider",
+     "label": "Change (%)",
+     "value": 30
+    },
+    {
+     "type": "pause",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "id": "decoy",
+   "view": "app",
+   "say": "Now select fan rpm. It is controllable, so it looks like a lever, but it is not an ancestor of failure. P failure stays at 0.0622 at every slider position, so the fix engine excludes it. A decoy is a knob that does nothing.",
+   "actions": [
+    {
+     "type": "select",
+     "label": "Lever",
+     "value": "fan_rpm"
+    },
+    {
+     "type": "pause",
+     "ms": 700
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "view": "app",
+   "say": "The fix engine searches the controllable ancestors and picks the cheapest intervention that pushes failure risk under the cap. It lowers speed by thirty percent and valve by thirty percent. Cost 3.62. Risk goes from 0.059 to zero.",
+   "actions": [
+    {
+     "type": "tab",
+     "name": "3 Fix"
+    },
+    {
+     "type": "pause",
+     "ms": 700
+    }
+   ]
+  },
+  {
+   "id": "scoreboard",
+   "view": "app",
+   "say": "The verification runs on the true system, reusing the same noise as the original failure. The causal fix works in all 641 cases. Correlation gets 99.5 percent, because speed really is a cause. ML recourse gets 5.6 percent, because it picks a decoy.",
+   "actions": [
+    {
+     "type": "tab",
+     "name": "4 Scoreboard"
+    },
+    {
+     "type": "pause",
+     "ms": 800
+    }
+   ]
+  },
+  {
+   "id": "sachs",
+   "view": "slide",
+   "slide": "sachs",
+   "say": "A second, real dataset. Sachs 2005, single cell signalling, a published network of twenty edges. The standard PC default on the same data reaches directed F1 0.3478, with structural Hamming distance 57. CausalTwin's stability selection reaches 0.4651 and 24. Same data, same ground truth, no pooling.",
+   "actions": [
+    {
+     "type": "pause",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "id": "deadzone",
+   "view": "slide",
+   "slide": "deadzone",
+   "say": "Here is why the industrial benchmark is hard for a reason the paper does not say. Eight of the seventeen hydraulics variables are never recorded during normal production. A conditional independence test on a constant carries no signal. Zero there is the correct answer, not a broken pipeline. On fault injected data we are competitive with the published PC baseline on all three subsystems.",
+   "actions": [
+    {
+     "type": "pause",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "view": "app",
+   "say": "Now real hardware. The Causal Chambers wind tunnel, ETH Zurich, published in Nature Machine Intelligence in 2025. Twenty eight randomised experiments, thirty two measured variables, forty two ground truth edges. CausalTwin recovers forty one of them with the right direction. Directed F1 0.988, one edge wrong, and I can show you that one edge.",
+   "actions": [
+    {
+     "type": "tab",
+     "name": "5 Hardware"
+    },
+    {
+     "type": "scroll_to",
+     "text": "learned edges"
+    },
+    {
+     "type": "pause",
+     "ms": 800
+    }
+   ]
+  },
+  {
+   "id": "hardware_truth",
+   "view": "app",
+   "say": "This checkbox reveals the authors' full edge list against ours. Forty one of forty two recovered with the right direction. One missed, zero extra.",
+   "actions": [
+    {
+     "type": "checkbox",
+     "label": "Show ground truth (the authors' edge list)",
+     "value": true
+    },
+    {
+     "type": "pause",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "id": "hardware_fix",
+   "view": "app",
+   "say": "The fix engine on hardware. Failure risk at the reference arm is 0.1245. One intervention: cut inlet load from 1 to 0.406. Cost 0.60. Predicted failure 0.0498, under the five percent cap, and the predictive evaluator puts it at 0.0046.",
+   "actions": [
+    {
+     "type": "checkbox",
+     "label": "Show ground truth (the authors' edge list)",
+     "value": false
+    },
+    {
+     "type": "scroll_to",
+     "text": "Discovered fix"
+    },
+    {
+     "type": "pause",
+     "ms": 800
+    }
+   ]
+  },
+  {
+   "id": "hardware_arms",
+   "view": "app",
+   "say": "This is the part no simulator can give you. The correlation baseline recommends turning the microphone trim down. Its own model says the risk is zero. The experimenters already ran that exact arm. One hundred and eight rows. It failed one hundred and eight times out of one hundred and eight. Our recommendation was checked against the real low load arms, zero failures in two of three experiments.",
+   "actions": [
+    {
+     "type": "scroll_to",
+     "text": "The experimenters already ran"
+    },
+    {
+     "type": "pause",
+     "ms": 1200
+    }
+   ]
+  },
+  {
+   "id": "uncertainty",
+   "view": "slide",
+   "slide": "uncertainty",
+   "say": "Honesty about the limits. We resampled our own fault injected recordings, twenty draws each. Coolant clears the published baseline in twenty of twenty draws. Probe clears it in six of twenty, so our headline number is the most optimistic draw, and we publish that too. The held out arm scoreboard fails its preregistered ship rule, and we say so.",
+   "actions": [
+    {
+     "type": "pause",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "id": "repro",
+   "view": "app",
+   "say": "The graph is not frozen. CausalTwin re-discovers it as new experiments arrive, and this replay shows each window. Every number in this video is re-derived from result JSON files by three verifiers that fail the build on any mismatch. There is no language model in the pipeline, no API key, and no model download.",
+   "actions": [
+    {
+     "type": "tab",
+     "name": "6 Live view"
+    },
+    {
+     "type": "pause",
+     "ms": 600
+    },
+    {
+     "type": "slider",
+     "label": "Replay step",
+     "value": 28
+    },
+    {
+     "type": "pause",
+     "ms": 800
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "view": "app",
+   "say": "One caveat, stated plainly. The wind tunnel identifies direction by construction, so it measures effect detection, not structure discovery. The graph is the product. The fix is the proof. The baseline's advice was not a theory. It was an experiment. They ran it, and it failed one hundred and eight times out of one hundred and eight.",
+   "actions": [
+    {
+     "type": "tab",
+     "name": "5 Hardware"
+    },
+    {
+     "type": "scroll_to",
+     "text": "learned edges"
+    },
+    {
+     "type": "pause",
+     "ms": 800
+    }
+   ]
+  }
+ ]
+}

@@ -24,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 SCRIPT = ROOT / "docs" / "presenter_script_kokoro.md"
+DEMO_STEPS = ROOT / "docs" / "demo_steps.json"
+DEMO_SLIDES = ROOT / "docs" / "demo_slides.html"
 
 FAILURES: list[str] = []
 CHECKED: int = 0
@@ -71,6 +73,8 @@ def main() -> int:
     dead = load("observational_dead_zone.json")
     published = load("published_baselines.json")
     whatif_res = load("synth_whatif.json")
+    arm_holdout = load("arm_holdout.json")
+    regime_holdout = load("regime_holdout.json")
 
     summary = fix.get("summary", {})
     dfix = demo.get("fix", {})
@@ -167,6 +171,20 @@ def main() -> int:
     check("the baseline arm failure rate (1.0)",
           (worst or {}).get("observed_p_fail"), 1.0)
 
+    # ---- the held-out arm scoreboard, which FAILS its ship rule ------
+    ah = arm_holdout.get("metrics", {})
+    check("held-out arm: causal MAE (0.1351)", ah.get("causal", {}).get("mae"), 0.1351)
+    check("held-out arm: correlation MAE (0.1281)",
+          ah.get("correlation", {}).get("mae"), 0.1281)
+    check("held-out arm: ML recourse MAE (0.1155)",
+          ah.get("ml_recourse", {}).get("mae"), 0.1155)
+    # The slide says this fails the preregistered ship rule. If a later run
+    # ever passes it, the slide is wrong and this must fail.
+    ship = arm_holdout.get("ship_rule", arm_holdout.get("preregistered_ship_rule", {}))
+    if isinstance(ship, dict) and "passed" in ship:
+        check("the held-out arm ship rule still fails, as the slides say",
+              ship.get("passed"), False)
+
     # ---- the recording resampling ------------------------------------
     if unc.get("subsystems"):
         check("coolant holds in 20 of 20 resamples",
@@ -194,13 +212,38 @@ def main() -> int:
             known.add(round(float(obj) * 100, 1))
 
     for blob in (fix, demo, graph, sachs, chamber, cfix, unc, dead, published,
-                 whatif_res):
+                 whatif_res, arm_holdout, regime_holdout):
         collect(blob)
 
     say_lines = [ln for ln in text.splitlines() if ln.strip().startswith("SAY:")]
     if not say_lines:
         FAILURES.append("no SAY lines found in the script")
-    for line in say_lines:
+
+    # The screen-recording walkthrough is a second spoken script and had the
+    # same two defects: the unsourced 82 percent and the mixed estimand. It
+    # is checked here for the same reason.
+    demo_lines: list[str] = []
+    if DEMO_STEPS.exists():
+        demo = json.loads(DEMO_STEPS.read_text())
+        for step in demo.get("steps", []):
+            demo_lines.append(f"SAY: {step.get('say', '')}")
+    else:
+        FAILURES.append(f"missing demo walkthrough: {DEMO_STEPS}")
+
+    # The HTML slides are the third spoken surface. Their numbers have to
+    # come from the result files as well.
+    slide_lines: list[str] = []
+    if DEMO_SLIDES.exists():
+        html = DEMO_SLIDES.read_text()
+        # Strip CSS and JS first: their numeric values are colours, sizes
+        # and timings, not claims anyone will say out loud.
+        html = re.sub(r"<style\b.*?</style>", " ", html, flags=re.S | re.I)
+        html = re.sub(r"<script\b.*?</script>", " ", html, flags=re.S | re.I)
+        text = re.sub(r"<[^>]+>", " ", html)
+        slide_lines = [f"SAY: {text}"]
+    else:
+        FAILURES.append(f"missing demo slides: {DEMO_SLIDES}")
+    for line in say_lines + demo_lines + slide_lines:
         for token in re.findall(r"\d+\.\d+", line):
             value = float(token)
             CHECKED += 1
@@ -210,7 +253,10 @@ def main() -> int:
                     f"value: {line.strip()[:90]}"
                 )
 
-    print(f"checked {CHECKED} claims across {len(say_lines)} spoken lines")
+    print(
+        f"checked {CHECKED} claims across {len(say_lines)} spoken lines "
+        f"and {len(demo_lines)} demo steps and {len(slide_lines)} slide set"
+    )
     if FAILURES:
         print(f"\n{len(FAILURES)} FAILURES:")
         for failure in FAILURES:
