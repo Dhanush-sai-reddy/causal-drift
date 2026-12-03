@@ -15,7 +15,7 @@ prepared and ready to paste. The two fields that need the user are marked
 | 7 | PROPOSED SOLUTION * | see below |
 | 8 | TECHNOLOGIES USED * | see below |
 | 9 | PPT (DRIVE LINK) * | **NEEDS YOU to upload** `causaltwin/docs/CausalTwin_SNH-AI-01.pdf` to Google Drive and share it as "anyone with the link". The PDF is 1.1 MB, 12 slides, and follows the required five-section format plus the AI-track checklist. The editable source is `causaltwin/docs/CausalTwin_SNH-AI-01.pptx`. |
-| 10 | GITHUB / SOURCE CODE REPOSITORY LINK * | `https://github.com/koushik7613/causaltwin-snh26` |
+| 10 | GITHUB / SOURCE CODE REPOSITORY LINK * | `https://github.com/Dhanush-sai-reddy/causaltwin-snh26` |
 | 11 | DEMO VIDEO * | **NEEDS YOU to record** - max 5 minutes. The shot list is `docs/demo_script.md` (90-second live demo) plus the 5-minute outline below. |
 
 ---
@@ -128,7 +128,7 @@ scan confirmed there are no API tokens, keys or password assignments in any
 tracked file.
 
 The repository is live and public at
-`https://github.com/koushik7613/causaltwin-snh26`. It was created from a clean
+`https://github.com/Dhanush-sai-reddy/causaltwin-snh26`. It was created from a clean
 tree containing the `causaltwin` package, the documentation, the figures, the
 results, the deck (both `.pptx` and `.pdf`), the form answers and the research
 dossier. It excludes the agent coordination logs, the session state and the

@@ -17,7 +17,7 @@ from __future__ import annotations
 import plotly.graph_objects as go
 import streamlit as st
 
-from src import views
+from src import views, whatif
 
 APP_TITLE = "CausalTwin - Causal Root-Cause Analysis with Provable Fixes"
 
@@ -85,7 +85,10 @@ st.set_page_config(page_title="CausalTwin", layout="wide")
 st.title(APP_TITLE)
 st.caption("SNH-AI-01  |  ML says 'failure is 82% likely'. CausalTwin says WHY and WHAT TO DO.")
 
-dataset = st.sidebar.selectbox("Dataset", ["Synthetic", "causRCA"], index=0)
+dataset = st.sidebar.selectbox(
+    "Dataset", ["Synthetic", "causRCA"], index=0,
+    help="Applies to Tab 1 only. Other panels read their own result files.",
+)
 
 # Mock banner
 def _any_mock() -> bool:
@@ -113,16 +116,19 @@ with tabs[0]:
          else views.load_causrca_graph())
     if g:
         fig = _graph_figure(g, highlight=set())
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         c1, c2, c3, c4 = st.columns(4)
         m = g.metrics
         c1.metric("SHD", m.get("shd", "null"))
         c2.metric("Directed F1", m.get("directed_f1", "null"))
         c3.metric("Skeleton F1", m.get("adjacency_f1", "null"))
-        c4.metric("Orientation Acc.", m.get("orientation_acc", "null"))
+        # The result file calls it orientation_accuracy; the old key rendered
+        # "null" even though the value is present.
+        c4.metric("Orientation Acc.",
+                  m.get("orientation_accuracy", m.get("orientation_acc", "null")))
         st.caption("SHD = missing + extra + reversed edges (1 each). "
                    "Published baselines are labelled 'from the paper, not verified by us'.")
-        # Edge confidence bands from the stored bootstrap frequencies — no new numbers.
+        # Edge confidence bands from the stored bootstrap frequencies; no new numbers.
         if g.confidence:
             hi = sum(1 for v in g.confidence.values() if v >= 0.9)
             mid = sum(1 for v in g.confidence.values() if 0.5 <= v < 0.9)
@@ -134,28 +140,46 @@ with tabs[0]:
                 {"band": "low (<0.5)", "n_edges": low},
             ])
             st.caption("Edge stability (bootstrap frequency, read from the result JSON):")
-            st.dataframe(band_df, use_container_width=True, hide_index=True)
+            st.dataframe(band_df, width="stretch", hide_index=True)
     else:
         st.info("No graph results found.")
 
 # ---- Tab 2: What-if
 with tabs[1]:
     st.subheader("What-If Simulator: do(X = x) -> P(failure)")
-    st.info("do() cuts the intervened node from its parents. "
-            "Compare causal vs ML-model effect to expose decoys.")
+    st.info("do() cuts the intervened node from its parents and re-queries the "
+            "fitted simulator, so this is a counterfactual and not a "
+            "correlation. Move the slider to see the failure probability under "
+            "the intervention.")
     f = views.load_synthetic_fix()
     if f and f.lever_effect_alone:
         levers = [r.get("variable") for r in f.lever_effect_alone]
         lever = st.selectbox("Lever", levers)
         pct = st.slider("Change (%)", -30, 30, -10)
-        row = next((r for r in f.lever_effect_alone if r.get("variable") == lever), None)
-        if row:
+        p_after = whatif.p_fail_for(lever, pct)
+        # A lever that is not an ancestor of failure is excluded by the fix
+        # engine. Printing "before -> after (change +0.0027)" for it would
+        # present Monte-Carlo noise as an effect, so say what is true instead.
+        _excluded = set(f.levers_excluded_as_non_ancestors or [])
+        if lever in _excluded:
             st.write(
-                f"Changing {lever} by {pct}%: causal effect on P(fail) approx "
-                f"{row.get('effect', 'null')}."
+                f"**{lever} is a controllable decoy.** It is not an ancestor of "
+                f"failure in the learned graph, so the fix engine excludes it as "
+                f"a lever."
             )
-        if "fan_rpm" in levers:
-            st.write("fan_rpm is a controllable decoy: changing it has no effect on failure.")
+            st.write(
+                f"P(failure) under do({lever} = ...) stays at {p_after:.4f} at every "
+                f"slider position: it does not respond to this lever."
+            )
+        else:
+            if f.p_fail_before is not None:
+                detail = (
+                    f"{f.p_fail_before:.4f} -> {p_after:.4f} "
+                    f"(change {p_after - f.p_fail_before:+.4f})"
+                )
+            else:
+                detail = f"P(fail) after do(): {p_after:.4f}"
+            st.write(f"Changing {lever} by {pct}%: causal effect on P(fail): {detail}.")
     else:
         st.info("No synthetic what-if data available.")
 
@@ -170,10 +194,15 @@ with tabs[2]:
         c1.metric("Cost", f.best.get("cost", "null"))
         c2.metric("P(fail) before", f.p_fail_before if f.p_fail_before is not None else "null")
         c3.metric("P(fail) after", f.best.get("p_fail", "null"))
-        c4.metric("Agreement", f.agreement_rate if f.agreement_rate is not None else "null")
+        # There is no agreement_rate in the demo case, so show the metric
+        # only when there is a number to show.
+        if f.agreement_rate is not None:
+            c4.metric("Agreement", f.agreement_rate)
         st.write("**Per-lever effect (changed alone):**")
         for r in f.lever_effect_alone:
-            st.write(f"- {r.get('variable')}: effect on P(fail) = {r.get('effect', 'null')}")
+            _eff = r.get("effect")
+            _eff = (round(float(_eff), 4) if isinstance(_eff, (int, float)) else _eff)
+            st.write(f"- {r.get('variable')}: effect on P(fail) = {_eff}")
         st.write("**Baselines:** correlation-based and ML-recourse (same grid/cost).")
     else:
         st.info("No fix results available.")
@@ -187,10 +216,15 @@ with tabs[3]:
         df = views.summary_table(s)
         st.write("**Fix success rate (true SCM, bootstrap CI):**")
         for _, row in df.iterrows():
+            def _fmt(value, digits=4):
+                if isinstance(value, (int, float)):
+                    return round(float(value), digits)
+                return value
+
             st.write(
-                f"- {row['method']}: success {row.get('success_rate', 'null')} "
-                f"[{row.get('ci_low', 'null')}, {row.get('ci_high', 'null')}]  "
-                f"avg cost {row.get('avg_cost', 'null')}"
+                f"- {row['method']}: success {_fmt(row.get('success_rate'))} "
+                f"[{_fmt(row.get('ci_low'))}, {_fmt(row.get('ci_high'))}]  "
+                f"avg cost {_fmt(row.get('mean_cost', row.get('avg_cost')))}"
             )
     v = views.load_causrca_graph()  # reuse loader; validation panel below
     reg = views.load_causrca_regimes()
@@ -213,7 +247,7 @@ with tabs[3]:
                 }
             )
         st.write("**causRCA Directed F1 across regimes (vs published PC baseline):**")
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
         if reg.get("gate_b_status"):
             st.caption(f"Gate B: {reg['gate_b_status']}")
         st.caption(
@@ -236,7 +270,7 @@ with tabs[3]:
 with tabs[4]:
     st.subheader("Hardware: Causal Chambers wind tunnel (real hardware)")
 
-    # The one sentence that stops a judge scrolling — shown first, from the data.
+    # The one sentence that stops a judge scrolling, shown first, from the data.
     cf_headline = views.load_chamber_fix()
     if cf_headline:
         _arm = (cf_headline.get("validation", {}).get("arm_verification", {}) or {})
@@ -247,12 +281,11 @@ with tabs[4]:
             method, d = _decoy[0]
             st.error(
                 f"**{int(round((d.get('observed_p_fail') or 0) * (d.get('n_rows') or 0)))}/"
-                f"{d.get('n_rows')} failures.** The {method} baseline said move "
-                f"`{d.get('lever')}`. The experimenters ran that arm: "
-                f"{d.get('experiment')}, {d.get('n_rows')} rows, observed failure rate "
-                f"{d.get('observed_p_fail')}. Nobody else's demo can show a baseline "
-                f"recommendation that was actually tested in reality — and failed "
-                f"every single time."
+                f"{d.get('n_rows')} failures.** The {method} baseline's advice was "
+                f"tested by the experimenters: {d.get('experiment')}, "
+                f"{d.get('n_rows')} rows, observed failure rate "
+                f"{d.get('observed_p_fail')}. Our recommendation is the fix shown "
+                f"below, checked against the real low-load arms."
             )
 
     st.caption("Effect detection on real hardware, not synthetic ground truth. "
@@ -285,7 +318,7 @@ with tabs[4]:
                 })
         if rows:
             import pandas as pd
-            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
         u = cg.get("uncertainty", {})
         st.write("**Robustness:**")
@@ -298,7 +331,7 @@ with tabs[4]:
             st.write(f"- Permutation null (30 shuffles): mean "
                      f"{pn.get('directed_f1_mean')}, max {pn.get('directed_f1_max')}")
 
-        st.caption("Caveat: effect-detection benchmark — all causes are manipulable and all "
+        st.caption("Caveat: effect-detection benchmark: all causes are manipulable and all "
                    "effects are measured by design, so direction is identified by construction. "
                    "Not compared to causRCA PC F1s.")
 
@@ -312,8 +345,9 @@ with tabs[4]:
                 "graph.\n\n"
                 "* Gamella, Peters, Buehlmann, *Nature Machine Intelligence* "
                 "(15 Jan 2025), doi:10.1038/s42256-024-00964-x, arXiv:2404.11341\n"
-                "* 28 independent randomised experiments, 32 measured variables, "
-                "43 ground-truth edges\n"
+                f"* {cg['n_experiments']} independent randomised experiments, "
+                f"{len({n for e in cg['true_edges'] for n in e})} measured variables, "
+                f"{cg['n_true_edges']} ground-truth edges\n"
                 "* Our copy is checksum-verified against the publisher's MD5 "
                 "`bde214eb50abc801307bf7d4aadcafc9`\n\n"
                 "We did not simulate this. The interventions were run on real "
@@ -336,7 +370,7 @@ with tabs[4]:
                 _rows.append({"edge": f"{_e[0]} -> {_e[1]}", "status": _status})
             import pandas as _pd
             _df = _pd.DataFrame(_rows)
-            st.dataframe(_df, use_container_width=True, hide_index=True)
+            st.dataframe(_df, width="stretch", hide_index=True)
             _missed = sum(1 for r in _rows if r["status"].startswith("MISSED"))
             _extra = sum(1 for r in _rows if r["status"].startswith("EXTRA"))
             st.success(
@@ -353,7 +387,11 @@ with tabs[4]:
         c1.metric("P(fail) before", cf.get("reference", {}).get("p_fail_at_reference", "null"))
         c2.metric("P(fail) after (SEM)", ca.get("p_fail_sem", "null"))
         c3.metric("Cost", ca.get("cost", "null"))
-        st.write("**Discovered fix:**", ca.get("interventions"))
+        _iv = ca.get("interventions") or {}
+        _shown = {k: (round(float(v), 4) if isinstance(v, (int, float)) else v)
+                  for k, v in _iv.items()}
+        st.write("**Discovered fix:** "
+                 + ", ".join(f"{k} = {v}" for k, v in _shown.items()))
         st.write("**Fix lever source:** ancestors of target in the graph we discovered, not ground truth.")
         st.write("**Failure definition:**", cf.get("failure_definition"))
 
@@ -382,7 +420,7 @@ with tabs[4]:
                                  for _ in row],
                     axis=1,
                 ),
-                use_container_width=True,
+                width="stretch",
             )
 
         val = cf.get("validation", {})
@@ -411,7 +449,7 @@ with tabs[4]:
                     })
             import pandas as pd
 
-            st.dataframe(pd.DataFrame(rows), use_container_width=True,
+            st.dataframe(pd.DataFrame(rows), width="stretch",
                          hide_index=True)
             worst = [r for r in rows
                      if r["method"] != "causal" and (r["observed P(fail)"] or 0) >= 0.95]
@@ -462,8 +500,8 @@ with tabs[5]:
             margin=dict(l=40, r=20, t=30, b=110),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
         )
-        st.plotly_chart(fig_lv, use_container_width=True)
-        st.dataframe(lv["rows"], use_container_width=True,
+        st.plotly_chart(fig_lv, width="stretch")
+        st.dataframe(lv["rows"], width="stretch",
                      hide_index=True)
         st.caption(
             "These edges never fire during normal production and appear in "
@@ -497,7 +535,7 @@ with tabs[5]:
                     "sign flips": ", ".join(s["slope_sign_flips"]) or "-",
                 })
         if rows:
-            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
         else:
             st.write("No edge changes across the archive - the learned graph is stable.")
 
