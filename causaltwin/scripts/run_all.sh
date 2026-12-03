@@ -44,6 +44,9 @@ run_stream_a() {
   log "=== Stream A: synthetic pump (run_synth.py) ==="
   local start=$(date +%s)
   PYTHONWARNINGS=ignore "$PY" causaltwin/scripts/run_synth.py
+  # Freeze the what-if sweep so the numbers spoken on camera and shown in the
+  # UI live in a file instead of being recomputed on demand.
+  PYTHONWARNINGS=ignore "$PY" causaltwin/scripts/run_whatif_sweep.py
   log "Stream A done in $(( $(date +%s) - start ))s"
 }
 
@@ -62,14 +65,26 @@ run_extra_benchmarks() {
   log "Extra benchmarks done"
 }
 
+run_verify() {
+  # Every number quoted in the docs, the chamber write-up and the presenter
+  # script is re-derived from results/*.json here. A mismatch fails the run.
+  log "=== Verify: every quoted number is re-derivable ==="
+  PYTHONWARNINGS=ignore "$PY" causaltwin/scripts/verify_doc_claims.py
+  PYTHONWARNINGS=ignore "$PY" causaltwin/scripts/verify_chamber_claims.py
+  PYTHONWARNINGS=ignore "$PY" causaltwin/scripts/verify_presenter_script.py
+  log "Verify done"
+}
+
 case "${1:-all}" in
   a) run_stream_a ;;
   b) run_stream_b_regimes ;;
   c) run_extra_benchmarks ;;
+  v) run_verify ;;
   all|*)
     run_stream_a
     run_stream_b_regimes
     run_extra_benchmarks
+    run_verify
     ;;
 esac
 log "ALL DONE. Results in causaltwin/results/"

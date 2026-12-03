@@ -172,14 +172,28 @@ with tabs[1]:
                 f"slider position: it does not respond to this lever."
             )
         else:
+            # The before-value has to be the SAME estimand as the after-value,
+            # otherwise the "change" mixes an observational conditional
+            # probability with an interventional marginal probability and the
+            # difference is not an effect. The causal baseline is therefore
+            # do(lever = its current value): same do(), same noise draws.
+            p_base = whatif.p_fail_for(lever, 0.0)
+            detail = (
+                f"{p_base:.4f} -> {p_after:.4f} "
+                f"(change {p_after - p_base:+.4f})"
+            )
+            st.write(
+                f"Changing {lever} by {pct}%: P(fail) under do({lever} = ...): {detail}."
+            )
             if f.p_fail_before is not None:
-                detail = (
-                    f"{f.p_fail_before:.4f} -> {p_after:.4f} "
-                    f"(change {p_after - f.p_fail_before:+.4f})"
+                st.write(
+                    f"Conditioned on the observed readings of this case the "
+                    f"failure probability is {f.p_fail_before:.4f}. That number "
+                    f"describes what already happened; it cannot tell you what "
+                    f"will happen when you turn the knob. The causal number "
+                    f"above can, because it re-queries the simulator with "
+                    f"{lever} cut from its parents."
                 )
-            else:
-                detail = f"P(fail) after do(): {p_after:.4f}"
-            st.write(f"Changing {lever} by {pct}%: causal effect on P(fail): {detail}.")
     else:
         st.info("No synthetic what-if data available.")
 

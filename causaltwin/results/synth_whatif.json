@@ -1,0 +1,90 @@
+{
+  "case_row": 6,
+  "target": "failure",
+  "reference_p_fail": 0.062192,
+  "deltas_percent": [
+    -30.0,
+    -10.0,
+    0.0,
+    10.0,
+    30.0
+  ],
+  "levers": [
+    {
+      "lever": "fan_rpm",
+      "points": [
+        {
+          "pct": -30.0,
+          "p_fail": 0.062192
+        },
+        {
+          "pct": -10.0,
+          "p_fail": 0.062192
+        },
+        {
+          "pct": 0.0,
+          "p_fail": 0.062192
+        },
+        {
+          "pct": 10.0,
+          "p_fail": 0.062192
+        },
+        {
+          "pct": 30.0,
+          "p_fail": 0.062192
+        }
+      ]
+    },
+    {
+      "lever": "speed",
+      "points": [
+        {
+          "pct": -30.0,
+          "p_fail": 0.001389
+        },
+        {
+          "pct": -10.0,
+          "p_fail": 0.074625
+        },
+        {
+          "pct": 0.0,
+          "p_fail": 0.259641
+        },
+        {
+          "pct": 10.0,
+          "p_fail": 0.573314
+        },
+        {
+          "pct": 30.0,
+          "p_fail": 0.962326
+        }
+      ]
+    },
+    {
+      "lever": "valve",
+      "points": [
+        {
+          "pct": -30.0,
+          "p_fail": 0.021574
+        },
+        {
+          "pct": -10.0,
+          "p_fail": 0.096745
+        },
+        {
+          "pct": 0.0,
+          "p_fail": 0.174705
+        },
+        {
+          "pct": 10.0,
+          "p_fail": 0.281467
+        },
+        {
+          "pct": 30.0,
+          "p_fail": 0.548739
+        }
+      ]
+    }
+  ],
+  "note": "P(failure) under do(lever changed by pct) on the synthetic demo case, computed with the same common random numbers so the comparison is paired. The simulator seeds its RNG inside p_fail, so every point is comparable to every other."
+}
