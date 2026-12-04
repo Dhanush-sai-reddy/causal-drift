@@ -237,6 +237,13 @@ def load_causrca_graph() -> GraphView | None:
     # Read edges from results/causrca_regimes.json (per-subsystem data)
     regimes = _load("causrca_regimes.json")
     hydraulics = regimes.get("subsystems", {}).get("hydraulics", {}) if regimes else {}
+    headline_metrics = (
+        payload.get("per_subsystem", {})
+        .get("hydraulics", {})
+        .get("fault_injected_only_dig_twin", {})
+    )
+    # causrca_graph.json stores metrics directly on this regime object; the
+    # `metrics` child belongs to causrca_regimes.json's different schema.
 
     learned_edges = []
     true_edges = []
@@ -274,7 +281,7 @@ def load_causrca_graph() -> GraphView | None:
         controllable=controllable,
         decoys=set(),
         target=target,
-        metrics=payload.get("per_subsystem", {}).get("hydraulics", {}).get("fault_injected_only_dig_twin", {}).get("metrics", {}) or {},
+        metrics=headline_metrics or {},
         is_mock=is_mock,
     )
 
