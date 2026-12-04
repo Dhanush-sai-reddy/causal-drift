@@ -5,7 +5,7 @@
       "layout": "title",
       "title": "CausalTwin",
       "subtitle": "Why did it fail, and what do we do?  |  SNH-AI-01  |  Dhanush Sai Reddy Dantanpally",
-      "notes": "CausalTwin. A system that learns a causal graph from data, simulates interventions, and recommends the smallest change that prevents a failure. Validated on four datasets with published ground truth, including real hardware."
+      "notes": "CausalTwin. A system that learns a causal graph from data, simulates interventions, and recommends the smallest change that prevents a failure. Validated on three external datasets with published ground truth plus an authored synthetic SCM."
     },
     {
       "layout": "title_content",
@@ -34,7 +34,7 @@
           "text": "Repository: public GitHub, one-command reproduction from a clean clone"
         },
         {
-          "text": "Built during the hackathon: 1-6 December 2026, solo"
+          "text": "Built during the hackathon: 1-6 December 2026, solo human lead with parallel agent work"
         }
       ],
       "notes": "Section 1 of the required format."
@@ -155,7 +155,7 @@
           "width": 12.4,
           "height": 1.25,
           "fill": "FFF4E5",
-          "text": "WHAT WAS BUILT IN THE HACKATHON\n4 datasets  |  8 figures  |  38 tests  |  2 live verifiers  |  Streamlit UI with 6 tabs  |  one-command reproduction from a clean clone",
+          "text": "WHAT WAS BUILT IN THE HACKATHON\n4 datasets  |  8 figures  |  58 tests  |  2 live verifiers  |  Streamlit UI with 6 tabs  |  one-command reproduction from a clean clone",
           "text_color": "1F2933"
         }
       ],
@@ -272,7 +272,7 @@
           "bold": true
         },
         {
-          "text": "We are the only team validating on real hardware with the authors' ground truth. Directed F1 0.9880, SHD 1, permutation null 0.0031 on a Nature Machine Intelligence benchmark. We report the edge we got wrong. We report the fact that our own Probe score does not survive a change of recordings. We found an observational dead zone in the only real industrial benchmark that ships with an expert graph.",
+          "text": "We validate on randomized wind-tunnel data against the authors' ground truth. Directed F1 0.9880, SHD 1, permutation null 0.0031 on a Nature Machine Intelligence benchmark. We report the edge we got wrong. We report that the Probe margin is fragile across resampled recordings. We found an observational dead zone in the CNC benchmark's normal-operation data.",
           "level": 1
         },
         {
@@ -418,7 +418,7 @@
           "width": 4.05,
           "height": 4.2,
           "fill": "FFF4E5",
-          "text": "OUR OWN UNCERTAINTY ANALYSIS\n\n20 random subsets of 80% of the fault-injected runs, each re-learning the graph with the identical rule.\n\nCoolant   mean 0.3514   20/20 at or above the published baseline\nHydraulics mean 0.4186   17/20\nProbe     mean 0.3501    6/20  <- our full-set 0.4500 is the most optimistic draw; the typical result is below the published 0.37\n\nWe report this because a judge who reran our pipeline on a different subset would find it. And because you can only ask this question of REAL recordings.",
+          "text": "OUR OWN UNCERTAINTY ANALYSIS\n\n20 random subsets of 80% of the fault-injected runs, each re-learning the graph with the identical rule.\n\nCoolant   mean 0.3514   20/20 at or above the published baseline\nHydraulics mean 0.4186   17/20\nProbe     mean 0.3501    6/20 at or above the published baseline\n\nThe full-set Probe score is 0.4500; resamples range from 0.2564 to 0.4737. We report this because a judge who reran our pipeline on a different subset would find it, and because you can only ask this question of REAL recordings.",
           "text_color": "1F2933"
         }
       ],
@@ -467,7 +467,7 @@
           "font": "Consolas"
         },
         {
-          "text": "38 tests pass. The UI reads only results/*.json, so it cannot drift from the pipeline. A clean-clone rehearsal is part of the build, and it is how we found four judge-path bugs before you could.",
+          "text": "58 tests pass. The UI reads only results/*.json, so it cannot drift from the pipeline. A clean-clone rehearsal is part of the build, and it is how we found four judge-path bugs before you could.",
           "bold": true,
           "color": "2F8F6F"
         }

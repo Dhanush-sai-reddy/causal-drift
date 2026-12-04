@@ -244,7 +244,8 @@ add more. Four, and this is the one to watch: we resampled the recordings to
 see how much of the margin survives a different set of fault runs, and the
 answer is subsystem-specific. Coolant holds in 20 of 20 resamples.
 Hydraulics holds in 17 of 20. Probe holds in only 6 of 20 - our full-set
-0.45 is the single most optimistic draw, and the typical result is 0.35
+The full-set score is 0.45; resamples range from 0.2564 to 0.4737, with 6 of 20
+at or above the published 0.37 baseline.
 against a published 0.37. That is the next slide.
 
 ---
@@ -345,7 +346,8 @@ methods are nearly indistinguishable, and only one of them can tell you why.
 **Talk track (40 s):** Twenty random subsets of 80 percent of the
 fault-injected runs, each re-learning the graph with the identical rule.
 Coolant's win holds every time. Hydraulics' holds 17 times out of 20.
-Probe's holds 6 times out of 20: our headline 0.45 is the most optimistic
+Probe holds 6 times out of 20: our full-set score is 0.45, while the resamples
+range from 0.2564 to 0.4737
 draw in the distribution and the typical result is 0.35, below the published
 0.37.
 

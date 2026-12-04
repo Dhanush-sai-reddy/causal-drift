@@ -237,12 +237,12 @@ def build() -> Path:
         ["Project title", "CausalTwin - root-cause analysis and minimal-intervention recommendation for machinery"],
         ["Registration ID", "SNH-S2KKXFR2"],
         ["Repository", "Public GitHub - one-command reproduction from a clean clone"],
-        ["Built during", "1-6 December 2026, solo"],
+        ["Built during", "1-6 December 2026, solo human lead with parallel agent work"],
     ]
     table(s, 0.55, 1.4, 12.25, 4.0, rows, [3.0, 9.25], font_size=13)
     text(s, 0.55, 5.7, 12.25, 1.0, [
-        [("Four datasets with published ground truth, including real hardware:  ", 13, INK, False),
-         ("causRCA, Causal Chambers wind tunnel, Sachs 2005, and a synthetic SCM.",
+        [("Three external datasets with published ground truth, plus our synthetic SCM:  ", 13, INK, False),
+         ("causRCA, Causal Chambers wind tunnel, Sachs 2005, and a synthetic SCM we authored.",
           13, INK, True)],
     ])
     footer(s, 2)
@@ -312,7 +312,7 @@ def build() -> Path:
     rect(s, 6.8, 3.35, 6.0, 1.32, LIGHT, radius=True)
     text(s, 7.05, 3.48, 5.5, 0.32, [("WHAT WAS BUILT DURING THE HACKATHON", 12, INK, True)])
     text(s, 7.05, 3.84, 5.5, 0.75,
-         [("4 datasets  -  8 figures  -  38 tests  -  2 live claim verifiers  -  "
+         [("4 datasets  -  8 figures  -  58 tests  -  2 live claim verifiers  -  "
            "Streamlit UI with 6 tabs  -  a 12-slide deck  -  one-command "
            "reproduction from a clean clone", 11, INK, False)], line_spacing=1.08)
 
@@ -434,13 +434,13 @@ def build() -> Path:
     rect(s, 6.8, 1.3, 6.0, 2.5, MINT, radius=True)
     text(s, 7.05, 1.45, 5.5, 0.34, [("KEY DIFFERENTIATORS / INNOVATION", 13, GREENINK, True)])
     bullets(s, 7.05, 1.86, 5.5, 1.85, [
-        ("The only team validating on real hardware with the authors' ground "
+        ("Real randomized wind-tunnel data checked against the authors' ground "
          "truth: directed F1 0.9880, SHD 1", 0, 11, GREENINK, False),
         ("We report the single edge we got wrong", 0, 11, GREENINK, True),
-        ("We report that our own Probe score does not survive a change of "
+        ("We report that the Probe margin is fragile across resampled "
          "recordings", 0, 11, GREENINK, True),
-        ("We found an observational dead zone in the only real industrial "
-         "benchmark with an expert graph", 0, 11, GREENINK, False),
+        ("We found an observational dead zone in the CNC benchmark's "
+         "normal-operation data", 0, 11, GREENINK, False),
     ])
     rect(s, 0.55, 4.05, 12.25, 2.35, CREAM, radius=True)
     text(s, 0.8, 4.2, 11.8, 0.34, [("DEMO FLOW OVERVIEW - WHAT THE JURY SHOULD NOTICE", 13, AMBER, True)])
@@ -522,8 +522,8 @@ def build() -> Path:
          f"{u['hydraulics']['n_at_or_above_published_pc']}/20", 0, 10.5, INK, False),
         (f"Probe      mean {u['probe']['resample_directed_f1_mean']:.4f}   "
          f"{u['probe']['n_at_or_above_published_pc']}/20", 0, 10.5, REDINK, True),
-        ("Our full-set probe score of 0.4500 is the most optimistic draw in the "
-         "distribution; the typical result is below the published 0.37.", 0, 10.5,
+        ("Our full-set probe score is 0.4500; resamples range from 0.2564 to "
+         "0.4737, with 6 of 20 at or above the published 0.37.", 0, 10.5,
          REDINK, False),
         ("We report this because a judge who reran our pipeline on a different "
          "subset would find it - and because you can only ask this question of "
@@ -555,7 +555,7 @@ def build() -> Path:
           "two verifiers that exit non-zero on any mismatch:", 11, INK, False)],
         [("verify_doc_claims.py", 11, GREEN, True)],
         [("verify_chamber_claims.py", 11, GREEN, True)],
-        [("38 tests pass. The UI reads only results/*.json, so it cannot drift "
+        [("58 tests pass. The UI reads only results/*.json, so it cannot drift "
           "from the pipeline.", 11, INK, False)],
     ], line_spacing=1.08)
     rect(s, 0.55, 4.6, 12.3, 1.85, MINT, radius=True)

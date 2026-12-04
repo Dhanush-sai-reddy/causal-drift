@@ -245,7 +245,8 @@ quoted number stops matching the result files.
   - Recording-level resampling (20 subsets of 80% of the fault runs):
     hydraulics mean 0.4186, at/above published 17/20; coolant mean 0.3514,
     20/20; **probe mean 0.3501, only 6/20** - our full-set probe score is the
-    most optimistic draw and the typical result is below the published 0.37.
+    resamples range from 0.2564 to 0.4737; only 6 of 20 reach the published
+    0.37 baseline.
     We report this rather than quote the point estimate alone.
   - Probe:      directedF1 real_op=0.2609 dig_twin=0.3200 pooled=0.3200 published PC=0.3704 → below
   - (Skeleton/adjacency F1 is higher but is NOT comparable to the paper; it is

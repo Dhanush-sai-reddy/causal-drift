@@ -119,17 +119,26 @@
     {
       "id": "scoreboard",
       "view": "app",
-      "say": "On the CNC data, fault-injected runs recover useful structure: we are above the published PC baseline on two of three subsystems. Normal production alone is near constant, so the graph cannot be recovered from those recordings.",
+      "say": "On the synthetic pump, we test each recommendation on the true system with the same noise as the original case. The causal fix succeeds in all 641 cases. Correlation reaches 99.5 percent; ML recourse only 5.6 percent.",
       "actions": [
         {
           "type": "tab",
           "name": "4 Scoreboard"
         },
-        { "type": "scroll_to", "text": "causRCA Directed F1" },
+        { "type": "scroll_to", "text": "Fix success rate" },
         {
           "type": "pause",
           "ms": 1200
         }
+      ]
+    },
+    {
+      "id": "cnc_scoreboard",
+      "view": "app",
+      "say": "On the CNC benchmark, fault-injected data is above the published PC baseline on two of three subsystems. Normal production is near constant, so it cannot support the same graph recovery.",
+      "actions": [
+        { "type": "scroll_to", "text": "causRCA Directed F1" },
+        { "type": "pause", "ms": 1200 }
       ]
     },
     {
@@ -148,7 +157,7 @@
       "id": "innovation",
       "view": "slide",
       "slide": "innovation",
-      "say": "These are separate real-data checks: a molecular signalling network, industrial CNC recordings, and now a physical wind tunnel.",
+      "say": "Our main innovation is counterfactual arm verification: compare a recommended fix with real interventions already run. We also audit when observational data cannot identify a graph, and choose established learners by subsystem size. We do not claim a new PC algorithm.",
       "actions": [
         {
           "type": "pause",

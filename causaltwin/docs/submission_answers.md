@@ -16,7 +16,7 @@ prepared and ready to paste. The two fields that need the user are marked
 | 8 | TECHNOLOGIES USED * | see below |
 | 9 | PPT (DRIVE LINK) * | **NEEDS YOU to upload** `causaltwin/docs/CausalTwin_SNH-AI-01.pdf` to Google Drive and share it as "anyone with the link". The PDF is 1.1 MB, 12 slides, and follows the required five-section format plus the AI-track checklist. The editable source is `causaltwin/docs/CausalTwin_SNH-AI-01.pptx`. |
 | 10 | GITHUB / SOURCE CODE REPOSITORY LINK * | `https://github.com/Dhanush-sai-reddy/causal-drift` |
-| 11 | DEMO VIDEO * | **NEEDS YOU to upload** `causaltwin/docs/final_demo.mp4` (4:43, 1920x1080, under the 5-minute limit) to Google Drive, share as "anyone with the link", and paste that link. Shot list: `docs/demo_steps.json`. |
+| 11 | DEMO VIDEO * | **NEEDS YOU to upload** `causaltwin/docs/final_demo.mp4` (4:48, 1920x1080, under the 5-minute limit) to Google Drive, share as "anyone with the link", and paste that link. Shot list: `docs/demo_steps.json`. |
 
 ---
 
@@ -60,8 +60,8 @@ recommends the smallest change that prevents a failure.
    candidate levers come from the graph we discovered, so controllable decoys
    are excluded automatically.
 
-Validated on four datasets with published ground truth, none of which we
-wrote:
+Validated on three external datasets with published ground truth, plus a
+synthetic SCM we authored:
   - Causal Chambers wind tunnel (real hardware, Nature Machine Intelligence
     2025): directed F1 0.9880, SHD 1, permutation null 0.0031.
   - causRCA CNC lathe (expert graph from the dataset): at or above the

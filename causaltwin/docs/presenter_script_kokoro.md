@@ -70,7 +70,7 @@ ACTION: point at the red banner and the arm verification table. Pause two second
 
 ## 3:30-3:50: uncertainty, including the loss
 
-SAY: "I resampled our own recordings. Coolant holds in 20 of 20 draws. Probe holds in 6 of 20, so our headline is the most optimistic draw and we publish that too. The held out arm scoreboard fails its preregistered ship rule. These are limitations, and they are on the scoreboard."
+SAY: "I resampled our own recordings. Coolant clears the published baseline in 20 of 20 draws. Probe does so in 6 of 20; its resamples range from 0.2564 to 0.4737 around our full-set 0.4500. The held-out arm scoreboard fails its preregistered ship rule. These are limitations, and they are on the scoreboard."
 
 ACTION: show uncertainty figure and limitations.
 
