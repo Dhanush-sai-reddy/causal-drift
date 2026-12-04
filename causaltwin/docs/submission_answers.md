@@ -15,7 +15,7 @@ prepared and ready to paste. The two fields that need the user are marked
 | 7 | PROPOSED SOLUTION * | see below |
 | 8 | TECHNOLOGIES USED * | see below |
 | 9 | PPT (DRIVE LINK) * | **NEEDS YOU to upload** `causaltwin/docs/CausalTwin_SNH-AI-01.pdf` to Google Drive and share it as "anyone with the link". The PDF is 1.1 MB, 12 slides, and follows the required five-section format plus the AI-track checklist. The editable source is `causaltwin/docs/CausalTwin_SNH-AI-01.pptx`. |
-| 10 | GITHUB / SOURCE CODE REPOSITORY LINK * | `https://github.com/Dhanush-sai-reddy/causaltwin-snh26` |
+| 10 | GITHUB / SOURCE CODE REPOSITORY LINK * | `https://github.com/Dhanush-sai-reddy/causal-drift` (public) |
 | 11 | DEMO VIDEO * | **NEEDS YOU to upload** `causaltwin/docs/final_demo.mp4` (4:48, 1920x1080, under the 5-minute limit) to Google Drive, share as "anyone with the link", and paste that link. Shot list: `docs/demo_steps.json`. |
 
 ---
@@ -120,20 +120,12 @@ video. Say the 108/108 number slowly; it is the moment the video exists for.
 
 ## Publishing note
 
-The public GitHub repository is created from a clean tree that contains the
-`causaltwin` package, the documentation, the figures, the results, the deck
-and the research dossier. It deliberately excludes the agent coordination
-logs, the session state and the internal handoff notes. Before publishing, a
-scan confirmed there are no API tokens, keys or password assignments in any
-tracked file.
+The source repository for the submission is
+`https://github.com/Dhanush-sai-reddy/causal-drift` (public). The similarly
+named `causaltwin-snh26` repository is private; do not submit that URL.
 
-The repository is live and public at
-`https://github.com/Dhanush-sai-reddy/causaltwin-snh26`. It was created from a clean
-tree containing the `causaltwin` package, the documentation, the figures, the
-results, the deck (both `.pptx` and `.pdf`), the form answers and the research
-dossier. It excludes the agent coordination logs, the session state and the
-internal handoff notes. A scan confirmed there are no API tokens, keys or
-password assignments in any published file.
-
-The deck PDF is committed to the repo as well as being uploaded to Drive, so
-the jury can download it from either place.
+The PDF and demo video are committed to the source repository. The form still
+requires a Google Drive link for the PDF and a demo video link. Upload both
+files to Drive, set access to “Anyone with the link” as a viewer, and test both
+links in a signed-out/private browser window before submitting. Do not treat
+the GitHub copies as a substitute for the required form links.
