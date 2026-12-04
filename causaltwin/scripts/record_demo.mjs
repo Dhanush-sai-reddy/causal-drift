@@ -136,7 +136,12 @@ async function setSlider(page, label, target) {
 }
 
 async function selectOption(page, label, value) {
-  const combo = page.locator(`input[role="combobox"][aria-label="${label}"]`).first();
+  let combo = page.locator(`input[role="combobox"][aria-label="${label}"]`).first();
+  if (!(await combo.count())) {
+    combo = page.getByText(label, { exact: true }).locator("..")
+      .locator("..")
+      .locator('[role="combobox"] input').first();
+  }
   if (!(await combo.count())) throw new Error(`combobox not found: ${label}`);
   await combo.scrollIntoViewIfNeeded();
   const box = await combo.boundingBox();
@@ -144,24 +149,16 @@ async function selectOption(page, label, value) {
   await combo.click();
   await page.waitForTimeout(400);
 
-  const option = page.getByRole("option").filter({ hasText: value }).first();
-  if (await option.count()) {
-    const ob = await option.boundingBox();
-    if (ob) await smoothMove(page, ob.x + ob.width / 2, ob.y + ob.height / 2);
-    await option.click();
-  } else {
-    await combo.fill(value);
-    await page.waitForTimeout(400);
-    await page.keyboard.press("Enter");
-  }
-  await page.waitForTimeout(500);
-  const now = await combo.inputValue().catch(() => "");
-  if (now && now !== value) {
-    // React Aria keeps the typed text until an option is chosen.
-    const opt2 = page.getByRole("option").filter({ hasText: value }).first();
-    if (await opt2.count()) await opt2.click();
-  }
+  await combo.fill(value);
+  await page.waitForTimeout(250);
+  const option = page.getByRole("option", { name: value, exact: true }).first();
+  if (await option.count()) await option.click();
+  else await page.keyboard.press("Enter");
   await page.waitForTimeout(400);
+  const selected = await combo.inputValue().catch(() => "");
+  if (selected && selected !== value) {
+    throw new Error(`select ${label}: wanted ${value}, still shows ${selected}`);
+  }
   return { type: "select", label, value };
 }
 
@@ -230,11 +227,13 @@ console.log(`page ready in ${offset.toFixed(2)}s; video starts ${offset.toFixed(
 
 const report = [];
 let onSlides = false;
-
+let previousStepEnd = t0;
 for (const step of steps) {
-  const due = t0 + step.start * 1000;
-  const wait = due - Date.now();
-  if (wait > 0) await page.waitForTimeout(wait);
+  // Keep the UI and the concatenated voiceover in lockstep. A slow Streamlit
+  // rerun must extend the video beat instead of causing subsequent actions to
+  // pile up and race through the hardware view.
+  const due = Math.max(t0 + step.start * 1000, previousStepEnd);
+  if (due > Date.now()) await page.waitForTimeout(due - Date.now());
 
   const log = { id: step.id, view: step.view, actions: [] };
   if (step.view === "slide") {
@@ -271,6 +270,15 @@ for (const step of steps) {
         log.actions.push({ type: "checkbox", ...action });
       } else if (action.type === "scroll_to") {
         await scrollToText(page, action.text);
+        if (action.wait_for) {
+          await page.waitForFunction((needle) => {
+            return Array.from(document.querySelectorAll("body *")).some((node) => {
+              if (node.children.length > 3 || !(node.textContent || "").includes(needle)) return false;
+              const rect = node.getBoundingClientRect();
+              return rect.width > 0 && rect.height > 0 && node.offsetParent !== null;
+            });
+          }, action.wait_for, { timeout: 10000 });
+        }
       } else if (action.type === "scroll") {
         await page.mouse.move(1200, 600);
         await page.mouse.wheel(0, action.y);
@@ -283,6 +291,7 @@ for (const step of steps) {
   }
   console.log(`  step ${step.id} (${step.duration}s)`);
   report.push(log);
+  previousStepEnd = Math.max(Date.now(), due + step.duration * 1000);
 }
 
 // Hold the last frame for a beat.

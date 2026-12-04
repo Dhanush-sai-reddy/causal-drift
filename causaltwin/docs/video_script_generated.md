@@ -3,7 +3,7 @@
 This is generated from `docs/demo_steps.json`. Do not edit it by hand and do not treat it as a second script: the stage script is `docs/presenter_script_kokoro.md`. Both are checked by `scripts/verify_presenter_script.py`.
 
 **Voice:** Kokoro-82M (af_heart), pace 1.22. Generated from `docs/demo_steps.json` by `scripts/make_presenter_audio.py`.
-**Length:** about 4.6 minutes of narration.
+**Length:** about 4.3 minutes of narration.
 **Rule:** every number comes from a result JSON. Say "competitive with", not "beats", for the published baselines.
 
 ## Step 01: open
@@ -37,17 +37,19 @@ ACTION: {"type": "pause", "ms": 600}
 
 ## Step 05: teaser
 
-SAY: "Here is the result we are working toward. The baseline's advice was tested by the experimenters: one hundred and eight rows, one hundred and eight failures. I will show you why."
+SAY: "Now the real data. First, the CNC lathe benchmark: this graph is learned from fault-injected recordings, with the observational-only dead zone kept separate."
 
-ACTION: {"type": "tab", "name": "5 Hardware"}
-ACTION: {"type": "scroll_to", "text": "108/108 failures"}
-ACTION: {"type": "pause", "ms": 700}
-ACTION: {"type": "tab", "name": "2 What-if"}
+ACTION: {"type": "select", "label": "Dataset", "value": "causRCA"}
+ACTION: {"type": "tab", "name": "1 Graph"}
+ACTION: {"type": "scroll_to", "text": "Directed F1"}
+ACTION: {"type": "pause", "ms": 1000}
 
 ## Step 06: decoy
 
 SAY: "Now select fan rpm. It is controllable, so it looks like a lever, but it is not an ancestor of failure. P failure stays at 0.0622 at every slider position, so the fix engine excludes it."
 
+ACTION: {"type": "select", "label": "Dataset", "value": "Synthetic"}
+ACTION: {"type": "tab", "name": "2 What-if"}
 ACTION: {"type": "select", "label": "Lever", "value": "fan_rpm"}
 ACTION: {"type": "pause", "ms": 700}
 
@@ -60,32 +62,33 @@ ACTION: {"type": "pause", "ms": 700}
 
 ## Step 08: scoreboard
 
-SAY: "The verification runs on the true system, reusing the same noise as the original failure. The causal fix works in all 641 cases. Correlation gets 99.5 percent. ML recourse gets 5.6 percent, because it picks a decoy."
+SAY: "On the CNC data, fault-injected runs recover useful structure: we are above the published PC baseline on two of three subsystems. Normal production alone is near constant, so the graph cannot be recovered from those recordings."
 
 ACTION: {"type": "tab", "name": "4 Scoreboard"}
-ACTION: {"type": "pause", "ms": 800}
+ACTION: {"type": "scroll_to", "text": "causRCA Directed F1"}
+ACTION: {"type": "pause", "ms": 1200}
 
 ## Step 09: sachs
 
-SAY: "A second real dataset: Sachs 2005, single cell signalling, a published network of twenty edges. The standard PC default on the same data reaches directed F1 0.3478, with structural Hamming distance 57. CausalTwin's stability selection reaches 0.4651 and 24."
+SAY: "Second, Sachs single-cell signalling. On the same measurements and published network, our stability-selected PC reaches directed F1 0.4651 versus 0.3478 for the standard PC default; SHD falls from 57 to 24."
 
 ACTION: {"type": "pause", "ms": 400}
 
 ## Step 10: innovation
 
-SAY: "Three contributions, named on this slide: counterfactual arm verification, dead-zone detection, and size-aware learner routing."
+SAY: "These are separate real-data checks: a molecular signalling network, industrial CNC recordings, and now a physical wind tunnel."
 
 ACTION: {"type": "pause", "ms": 400}
 
 ## Step 11: deadzone
 
-SAY: "Dead-zone detection explains why the industrial benchmark is hard for a reason the paper does not say. Eight of the seventeen hydraulics variables are never recorded in normal production, and seven of the nine present ones never move. Sixteen of eighteen expert edges are structurally unidentifiable from that data. A conditional independence test on a constant carries no signal, so zero here is correct, not broken."
+SAY: "The CNC limitation matters: eight of seventeen hydraulics variables never appear in normal production, and seven of the nine present variables never move. We report that regime as unidentifiable, rather than claiming a successful graph from constant data."
 
 ACTION: {"type": "pause", "ms": 400}
 
 ## Step 12: hardware
 
-SAY: "Real hardware now: the Causal Chambers wind tunnel, ETH Zurich, published in 2025. Twenty eight randomised experiments, thirty two variables, forty two ground truth edges. CausalTwin recovers forty one with the right direction. Directed F1 0.988, one edge wrong."
+SAY: "Now the third real dataset: the Causal Chambers wind tunnel at ETH Zurich. From twenty eight randomised experiments, our effect test recovers 41 of 42 published edges, with directed F1 0.988. This tests effects; direction is identified by the experiment design."
 
 ACTION: {"type": "tab", "name": "5 Hardware"}
 ACTION: {"type": "scroll_to", "text": "learned edges"}
@@ -108,7 +111,7 @@ ACTION: {"type": "pause", "ms": 800}
 
 ## Step 15: hardware_arms
 
-SAY: "This is Counterfactual Arm Verification. Each method proposes a fix from its own information, but every proposal is scored by a model it did not use to choose it, then matched against a real randomised arm. The correlation baseline's own model says the risk is zero. One hundred and eight rows, and it failed every single one. Our fix was checked against the real low load arms: zero failures in two of three."
+SAY: "Here is the real intervention check. The correlation baseline predicts zero risk for its recommendation. The experimenters ran that arm: all 108 rows failed. Our lower-load recommendation was checked against real low-load arms, with zero failures in two of three experiments."
 
 ACTION: {"type": "scroll_to", "text": "The experimenters already ran"}
 ACTION: {"type": "pause", "ms": 1200}

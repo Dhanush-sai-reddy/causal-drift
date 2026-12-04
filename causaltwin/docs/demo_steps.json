@@ -72,23 +72,14 @@
     {
       "id": "teaser",
       "view": "app",
-      "say": "Here is the result we are working toward. The baseline's advice was tested by the experimenters: one hundred and eight rows, one hundred and eight failures. I will show you why.",
+      "say": "Now the real data. First, the CNC lathe benchmark: this graph is learned from fault-injected recordings, with the observational-only dead zone kept separate.",
       "actions": [
-        {
-          "type": "tab",
-          "name": "5 Hardware"
-        },
-        {
-          "type": "scroll_to",
-          "text": "108/108 failures"
-        },
+        { "type": "select", "label": "Dataset", "value": "causRCA" },
+        { "type": "tab", "name": "1 Graph" },
+        { "type": "scroll_to", "text": "Directed F1" },
         {
           "type": "pause",
-          "ms": 700
-        },
-        {
-          "type": "tab",
-          "name": "2 What-if"
+          "ms": 1000
         }
       ]
     },
@@ -97,6 +88,8 @@
       "view": "app",
       "say": "Now select fan rpm. It is controllable, so it looks like a lever, but it is not an ancestor of failure. P failure stays at 0.0622 at every slider position, so the fix engine excludes it.",
       "actions": [
+        { "type": "select", "label": "Dataset", "value": "Synthetic" },
+        { "type": "tab", "name": "2 What-if" },
         {
           "type": "select",
           "label": "Lever",
@@ -126,15 +119,16 @@
     {
       "id": "scoreboard",
       "view": "app",
-      "say": "The verification runs on the true system, reusing the same noise as the original failure. The causal fix works in all 641 cases. Correlation gets 99.5 percent. ML recourse gets 5.6 percent, because it picks a decoy.",
+      "say": "On the CNC data, fault-injected runs recover useful structure: we are above the published PC baseline on two of three subsystems. Normal production alone is near constant, so the graph cannot be recovered from those recordings.",
       "actions": [
         {
           "type": "tab",
           "name": "4 Scoreboard"
         },
+        { "type": "scroll_to", "text": "causRCA Directed F1" },
         {
           "type": "pause",
-          "ms": 800
+          "ms": 1200
         }
       ]
     },
@@ -142,7 +136,7 @@
       "id": "sachs",
       "view": "slide",
       "slide": "sachs",
-      "say": "A second real dataset: Sachs 2005, single cell signalling, a published network of twenty edges. The standard PC default on the same data reaches directed F1 0.3478, with structural Hamming distance 57. CausalTwin's stability selection reaches 0.4651 and 24.",
+      "say": "Second, Sachs single-cell signalling. On the same measurements and published network, our stability-selected PC reaches directed F1 0.4651 versus 0.3478 for the standard PC default; SHD falls from 57 to 24.",
       "actions": [
         {
           "type": "pause",
@@ -154,7 +148,7 @@
       "id": "innovation",
       "view": "slide",
       "slide": "innovation",
-      "say": "Three contributions, named on this slide: counterfactual arm verification, dead-zone detection, and size-aware learner routing.",
+      "say": "These are separate real-data checks: a molecular signalling network, industrial CNC recordings, and now a physical wind tunnel.",
       "actions": [
         {
           "type": "pause",
@@ -166,7 +160,7 @@
       "id": "deadzone",
       "view": "slide",
       "slide": "deadzone",
-      "say": "Dead-zone detection explains why the industrial benchmark is hard for a reason the paper does not say. Eight of the seventeen hydraulics variables are never recorded in normal production, and seven of the nine present ones never move. Sixteen of eighteen expert edges are structurally unidentifiable from that data. A conditional independence test on a constant carries no signal, so zero here is correct, not broken.",
+      "say": "The CNC limitation matters: eight of seventeen hydraulics variables never appear in normal production, and seven of the nine present variables never move. We report that regime as unidentifiable, rather than claiming a successful graph from constant data.",
       "actions": [
         {
           "type": "pause",
@@ -177,7 +171,7 @@
     {
       "id": "hardware",
       "view": "app",
-      "say": "Real hardware now: the Causal Chambers wind tunnel, ETH Zurich, published in 2025. Twenty eight randomised experiments, thirty two variables, forty two ground truth edges. CausalTwin recovers forty one with the right direction. Directed F1 0.988, one edge wrong.",
+      "say": "Now the third real dataset: the Causal Chambers wind tunnel at ETH Zurich. From twenty eight randomised experiments, our effect test recovers 41 of 42 published edges, with directed F1 0.988. This tests effects; direction is identified by the experiment design.",
       "actions": [
         {
           "type": "tab",
@@ -232,7 +226,7 @@
     {
       "id": "hardware_arms",
       "view": "app",
-      "say": "This is Counterfactual Arm Verification. Each method proposes a fix from its own information, but every proposal is scored by a model it did not use to choose it, then matched against a real randomised arm. The correlation baseline's own model says the risk is zero. One hundred and eight rows, and it failed every single one. Our fix was checked against the real low load arms: zero failures in two of three.",
+      "say": "Here is the real intervention check. The correlation baseline predicts zero risk for its recommendation. The experimenters ran that arm: all 108 rows failed. Our lower-load recommendation was checked against real low-load arms, with zero failures in two of three experiments.",
       "actions": [
         {
           "type": "scroll_to",
